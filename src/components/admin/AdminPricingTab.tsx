@@ -121,7 +121,7 @@ export function AdminPricingTab() {
             Pricing &amp; Promo Settings (USD)
           </h2>
           <p className="mt-1 text-xs text-zinc-400">
-            Updates sync immediately to the Landing Page, Learning Workspace, and Stripe Checkout USD pricing.
+            Updates sync immediately to the Landing Page, Learning Workspace, and Lemon Squeezy USD checkout.
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export function AdminPricingTab() {
                 className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono tabular-nums text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
               />
               <p className="mt-1 text-[11px] text-zinc-500">
-                Active USD checkout amount charged via Stripe while the promo is live.
+                Active USD checkout amount charged via Lemon Squeezy while the promo is live.
               </p>
             </div>
           </div>
@@ -355,7 +355,7 @@ export function AdminPricingTab() {
             <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
             <span>
               Global USD payments are processed securely via{' '}
-              <strong className="text-zinc-200">Stripe Checkout</strong> (Cards, Apple Pay, Google Pay, Link).
+              <strong className="text-zinc-200">Lemon Squeezy</strong> (Cards, PayPal, Apple Pay, Google Pay).
             </span>
           </div>
           <div className="flex items-start gap-2">

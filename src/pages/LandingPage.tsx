@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Which payment methods are supported worldwide?',
-    a: 'Payments are processed securely in USD via Stripe using Visa, Mastercard, American Express, Apple Pay, Google Pay, and Stripe Link from almost any country.',
+    a: 'Payments are processed securely in USD via Lemon Squeezy using Visa, Mastercard, American Express, PayPal, Apple Pay, and Google Pay from almost any country.',
   },
   {
     q: 'Does it work on mobile and include new tricks?',

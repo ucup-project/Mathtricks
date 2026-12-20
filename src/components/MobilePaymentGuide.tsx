@@ -13,12 +13,12 @@ export function MobilePaymentGuide({ isLocalPreview = false }: MobilePaymentGuid
         </div>
         <div className="min-w-0">
           <p className="text-xs font-semibold text-zinc-100">
-            Cards, Apple Pay &amp; Google Pay (USD)
+            Cards, PayPal, Apple Pay &amp; Google Pay (USD)
           </p>
           <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
             {isLocalPreview
-              ? 'Local Preview Mode — instant simulated USD Stripe payment for testing.'
-              : 'Pay securely worldwide in USD with Visa, Mastercard, Amex, Apple Pay, Google Pay, or Stripe Link.'}
+              ? 'Local Preview Mode — instant simulated USD Lemon Squeezy payment for testing.'
+              : 'Pay securely worldwide in USD via Lemon Squeezy using Visa, Mastercard, PayPal, Apple Pay, or Google Pay.'}
           </p>
         </div>
       </div>
@@ -39,7 +39,7 @@ export function MobilePaymentGuide({ isLocalPreview = false }: MobilePaymentGuid
             <span className="font-mono text-[10px] font-bold text-emerald-400 mt-0.5 shrink-0">
               2.
             </span>
-            <span>Complete checkout securely on Stripe with card or 1-tap wallet.</span>
+            <span>Complete checkout securely on Lemon Squeezy with card, PayPal, or 1-tap wallet.</span>
           </li>
           <li className="flex items-start gap-2">
             <span className="font-mono text-[10px] font-bold text-emerald-400 mt-0.5 shrink-0">

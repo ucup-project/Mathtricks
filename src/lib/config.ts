@@ -10,19 +10,11 @@ function sanitizePixelId(val: unknown): string {
 }
 
 export const APP_CONFIG = {
-  supabaseUrl: sanitizeEnv(env.VITE_SUPABASE_URL),
-  supabaseAnonKey: sanitizeEnv(env.VITE_SUPABASE_ANON_KEY),
-  stripePublishableKey: sanitizeEnv(env.VITE_STRIPE_PUBLISHABLE_KEY),
+  lemonSqueezyStoreId: sanitizeEnv(env.VITE_LEMON_SQUEEZY_STORE_ID),
   lifetimePrice: Number(sanitizeEnv(env.VITE_LIFETIME_PRICE)) || 9,
   originalPrice: Number(sanitizeEnv(env.VITE_ORIGINAL_PRICE)) || 29,
   metaPixelId: sanitizePixelId(env.VITE_META_PIXEL_ID),
   tiktokPixelId: sanitizePixelId(env.VITE_TIKTOK_PIXEL_ID),
 };
 
-export const IS_SUPABASE_CONFIGURED = Boolean(
-  APP_CONFIG.supabaseUrl && APP_CONFIG.supabaseAnonKey
-);
-
-export const IS_STRIPE_CONFIGURED = Boolean(APP_CONFIG.stripePublishableKey);
-
-export const IS_LOCAL_PREVIEW = !IS_SUPABASE_CONFIGURED;
+export const IS_LEMON_SQUEEZY_CONFIGURED = Boolean(APP_CONFIG.lemonSqueezyStoreId);

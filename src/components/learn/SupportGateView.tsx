@@ -172,7 +172,7 @@ export function SupportGateView({
             <CreditCard className="h-4 w-4 shrink-0" />
             <span>
               {submitting
-                ? 'Opening Stripe Checkout...'
+                ? 'Opening Lemon Squeezy...'
                 : parsedAmount >= MIN_SUPPORT_AMOUNT
                   ? `Support ${formatUsd(parsedAmount)} & Unlock All Tricks`
                   : 'Enter Support Amount ($1 min)'}
@@ -182,7 +182,7 @@ export function SupportGateView({
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-zinc-500">
             <span className="inline-flex items-center gap-1">
               <Lock className="h-3 w-3" />
-              Secured by Stripe (USD)
+              Secured by Lemon Squeezy (USD)
             </span>
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="h-3 w-3" />

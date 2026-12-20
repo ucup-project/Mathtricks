@@ -162,7 +162,7 @@ export function CheckoutModal() {
               <CreditCard className="w-4 h-4 shrink-0" />
               <span>
                 {submitting
-                  ? 'Opening Stripe Checkout...'
+                  ? 'Opening Lemon Squeezy...'
                   : parsedAmount >= MIN_SUPPORT_AMOUNT
                     ? isAlreadyLifetime
                       ? `Support Us — ${formatUsd(parsedAmount)}`
@@ -174,7 +174,7 @@ export function CheckoutModal() {
             <div className="flex items-center justify-center gap-4 text-[11px] text-zinc-500">
               <span className="inline-flex items-center gap-1">
                 <Lock className="w-3 h-3" />
-                Secured by Stripe
+                Secured by Lemon Squeezy
               </span>
               <span className="inline-flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />

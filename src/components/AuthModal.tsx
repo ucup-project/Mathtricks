@@ -7,14 +7,13 @@ import {
   ExternalLink,
   Loader2,
   Mail,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { copyTextToClipboard, detectInAppBrowser } from '../utils/browser';
 import { GoogleIcon } from './GoogleIcon';
 
-type AuthMode = 'signin' | 'signup' | 'magic';
+type AuthMode = 'signin' | 'signup';
 
 export function AuthModal() {
   const {
@@ -22,9 +21,9 @@ export function AuthModal() {
     authRedirectPath,
     setAuthModalOpen,
     isLocalPreview,
+    googleOAuthEnabled,
     signInWithEmail,
     signUpWithEmail,
-    signInWithMagicLink,
     signInWithGoogle,
     pushToast,
   } = useApp();
@@ -38,13 +37,11 @@ export function AuthModal() {
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [infoMsg, setInfoMsg] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     if (!authModalOpen) return;
     setErrorMsg('');
-    setInfoMsg('');
     setCopiedLink(false);
 
     function onKeyDown(e: KeyboardEvent) {
@@ -57,6 +54,8 @@ export function AuthModal() {
   }, [authModalOpen, setAuthModalOpen, submitting]);
 
   if (!authModalOpen) return null;
+
+  const showGoogleSection = isLocalPreview || googleOAuthEnabled;
 
   async function handleCopyLink() {
     const ok = await copyTextToClipboard(window.location.href);
@@ -80,7 +79,6 @@ export function AuthModal() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrorMsg('');
-    setInfoMsg('');
     setSubmitting(true);
 
     try {
@@ -91,32 +89,13 @@ export function AuthModal() {
           return;
         }
         navigate(authRedirectPath);
-      } else if (mode === 'signup') {
+      } else {
         const res = await signUpWithEmail(email, password, fullName);
         if (!res.ok) {
           setErrorMsg(res.error || 'Unable to create an account with email.');
           return;
         }
-        if (res.needsConfirmation) {
-          setInfoMsg(
-            `A confirmation link has been sent to ${email.trim()}. Open your inbox to enter the learning workspace.`
-          );
-          return;
-        }
         navigate(authRedirectPath);
-      } else {
-        const res = await signInWithMagicLink(email, authRedirectPath);
-        if (!res.ok) {
-          setErrorMsg(res.error || 'Unable to send sign-in link.');
-          return;
-        }
-        if (isLocalPreview) {
-          navigate(authRedirectPath);
-        } else {
-          setInfoMsg(
-            `An instant sign-in link has been sent to ${email.trim()}. Check your inbox (or spam folder) and click the link.`
-          );
-        }
       }
     } finally {
       setSubmitting(false);
@@ -153,7 +132,7 @@ export function AuthModal() {
             {mode === 'signup' ? 'Create Your Account' : 'Sign In to Your Account'}
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Use email to sign in smoothly from Instagram, TikTok, or any browser worldwide.
+            Use email &amp; password to sign in smoothly from Instagram, TikTok, or any browser worldwide.
           </p>
         </div>
 
@@ -192,12 +171,12 @@ export function AuthModal() {
           </div>
         )}
 
-        {/* Primary Method: Email Auth */}
+        {/* Primary Method: Email + Password Auth */}
         <div className="mt-5">
           <div
             role="tablist"
             aria-label="Choose email sign-in method"
-            className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-800 bg-[#09090B] p-1"
+            className="grid grid-cols-2 gap-1 rounded-xl border border-zinc-800 bg-[#09090B] p-1"
           >
             <button
               type="button"
@@ -206,7 +185,6 @@ export function AuthModal() {
               onClick={() => {
                 setMode('signin');
                 setErrorMsg('');
-                setInfoMsg('');
               }}
               className={`rounded-lg py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 mode === 'signin'
@@ -223,7 +201,6 @@ export function AuthModal() {
               onClick={() => {
                 setMode('signup');
                 setErrorMsg('');
-                setInfoMsg('');
               }}
               className={`rounded-lg py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 mode === 'signup'
@@ -232,23 +209,6 @@ export function AuthModal() {
               }`}
             >
               Sign Up
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'magic'}
-              onClick={() => {
-                setMode('magic');
-                setErrorMsg('');
-                setInfoMsg('');
-              }}
-              className={`rounded-lg py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
-                mode === 'magic'
-                  ? 'bg-zinc-800 text-zinc-100'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              Email Link
             </button>
           </div>
 
@@ -296,46 +256,35 @@ export function AuthModal() {
               />
             </div>
 
-            {mode !== 'magic' && (
-              <div>
-                <label
-                  htmlFor="auth-password"
-                  className="block text-xs font-medium text-zinc-300 mb-1"
-                >
-                  Password
-                </label>
-                <input
-                  id="auth-password"
-                  type="password"
-                  required
-                  minLength={6}
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  placeholder={mode === 'signup' ? 'Minimum 6 characters' : 'Enter your password'}
-                  className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
-                />
-              </div>
-            )}
-
-            {mode === 'magic' && (
-              <p className="text-[11px] text-zinc-400 leading-relaxed">
-                No password required — we will email you a one-click sign-in link directly to your inbox.
-              </p>
-            )}
+            <div>
+              <label
+                htmlFor="auth-password"
+                className="block text-xs font-medium text-zinc-300 mb-1"
+              >
+                Password
+              </label>
+              <input
+                id="auth-password"
+                type="password"
+                required
+                minLength={6}
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (errorMsg) setErrorMsg('');
+                }}
+                placeholder={mode === 'signup' ? 'Minimum 6 characters' : 'Enter your password'}
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
 
             {errorMsg && (
-              <p role="alert" className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+              <p
+                role="alert"
+                className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"
+              >
                 {errorMsg}
-              </p>
-            )}
-
-            {infoMsg && (
-              <p role="status" className="rounded-lg border border-emerald-500/35 bg-emerald-500/10 px-3 py-2.5 text-xs text-emerald-200 leading-relaxed">
-                {infoMsg}
               </p>
             )}
 
@@ -355,11 +304,6 @@ export function AuthModal() {
                   <Mail className="h-4 w-4" />
                   <span>Sign Up &amp; Start Learning</span>
                 </>
-              ) : mode === 'magic' ? (
-                <>
-                  <Sparkles className="h-4 w-4" />
-                  <span>Send Sign-In Link</span>
-                </>
               ) : (
                 <>
                   <Mail className="h-4 w-4" />
@@ -370,44 +314,47 @@ export function AuthModal() {
           </form>
         </div>
 
-        {/* Divider */}
-        <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-zinc-800" />
-          <span className="text-[11px] font-medium text-zinc-500">or</span>
-          <div className="h-px flex-1 bg-zinc-800" />
-        </div>
+        {/* Secondary Method: Google OAuth Popup */}
+        {showGoogleSection && (
+          <>
+            <div className="my-5 flex items-center gap-3">
+              <div className="h-px flex-1 bg-zinc-800" />
+              <span className="text-[11px] font-medium text-zinc-500">or</span>
+              <div className="h-px flex-1 bg-zinc-800" />
+            </div>
 
-        {/* Secondary Method: Google OAuth */}
-        {inAppInfo.isInAppBrowser ? (
-          <div className="space-y-2">
-            <button
-              type="button"
-              onClick={() => void handleCopyLink()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
-            >
-              <ExternalLink className="h-4 w-4 text-zinc-400" />
-              <span>Copy Link to Sign In with Google in Chrome/Safari</span>
-            </button>
-            <p className="text-center text-[11px] text-zinc-500">
-              Tap the three dots (⋮ / •••) in the corner and choose &ldquo;Open in Browser&rdquo;.
-            </p>
-          </div>
-        ) : (
-          <button
-            type="button"
-            disabled={submitting}
-            onClick={() => void signInWithGoogle(authRedirectPath)}
-            data-testid="auth-google-btn"
-            className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-zinc-700 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-100 disabled:opacity-60 transition-colors"
-          >
-            <GoogleIcon className="h-4 w-4 shrink-0" />
-            <span>Continue with Google</span>
-          </button>
+            {inAppInfo.isInAppBrowser ? (
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={() => void handleCopyLink()}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
+                >
+                  <ExternalLink className="h-4 w-4 text-zinc-400" />
+                  <span>Copy Link to Sign In with Google in Chrome/Safari</span>
+                </button>
+                <p className="text-center text-[11px] text-zinc-500">
+                  Tap the three dots (⋮ / •••) in the corner and choose &ldquo;Open in Browser&rdquo;.
+                </p>
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => void signInWithGoogle(authRedirectPath)}
+                data-testid="auth-google-btn"
+                className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-zinc-700 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-100 disabled:opacity-60 transition-colors"
+              >
+                <GoogleIcon className="h-4 w-4 shrink-0" />
+                <span>Continue with Google</span>
+              </button>
+            )}
+          </>
         )}
 
         {isLocalPreview && (
           <p className="mt-4 text-center text-[11px] text-zinc-500">
-            Local Preview Mode: any email signs in immediately without server verification.
+            Local Preview Mode: connect MONGODB_URI in Settings &gt; Secrets to enable live database persistence.
           </p>
         )}
       </div>

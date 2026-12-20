@@ -4,13 +4,11 @@ import { useApp } from '../../context/AppContext';
 import { formatDate, formatUsd } from '../../utils/course';
 
 const PAYMENT_LABEL: Record<string, string> = {
+  lemonsqueezy: 'Lemon Squeezy (Card / PayPal)',
   card: 'Credit / Debit Card',
+  paypal: 'PayPal',
   apple_pay: 'Apple Pay',
   google_pay: 'Google Pay',
-  link: 'Stripe Link',
-  paypal: 'PayPal',
-  stripe: 'Stripe Checkout',
-  stripe_checkout: 'Stripe Checkout',
   us_bank_account: 'Bank Transfer',
   sepa_debit: 'SEPA Direct Debit',
 };
@@ -121,14 +119,14 @@ export function AdminTransactionsTab() {
         )}
       </section>
 
-      {/* Stripe Transactions History Table */}
+      {/* Lemon Squeezy Transactions History Table */}
       <section className="rounded-2xl border border-zinc-800 bg-[#111217] overflow-hidden">
         <div className="border-b border-zinc-800 px-6 py-4">
           <h2 className="text-base font-bold text-zinc-100">
-            Stripe Payment History ({transactions.length})
+            Lemon Squeezy Payment History ({transactions.length})
           </h2>
           <p className="text-xs text-zinc-400 mt-0.5">
-            Transactions update automatically via Stripe webhook when USD payments settle.
+            Transactions update automatically via Lemon Squeezy webhook when USD payments settle.
           </p>
         </div>
 

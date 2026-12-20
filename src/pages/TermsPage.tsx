@@ -21,7 +21,7 @@ const TERMS_SECTIONS: TermsSection[] = [
   {
     title: '2. User Accounts & Email / Google Authentication',
     paragraphs: [
-      'Account access on MathTricks uses official authentication via Email (Password or Magic Link) or Google OAuth. Each account is intended for personal learning by a single individual.',
+      'Account access on MathTricks uses official authentication via Email & Password or Google OAuth. Each account is intended for personal learning by a single individual.',
     ],
     bullets: [
       'You are responsible for keeping your password and connected Email or Google account credentials secure.',
@@ -41,9 +41,9 @@ const TERMS_SECTIONS: TermsSection[] = [
     ],
   },
   {
-    title: '4. Stripe USD Payments & Refund Policy',
+    title: '4. Lemon Squeezy USD Payments & Refund Policy',
     paragraphs: [
-      'All payments are processed securely in USD through Stripe (supporting major Credit/Debit Cards, Apple Pay, Google Pay, and Stripe Link). Lifetime Member access is activated automatically once Stripe confirms your payment.',
+      'All payments are processed securely in USD through Lemon Squeezy as our Merchant of Record (supporting major Credit/Debit Cards, PayPal, Apple Pay, and Google Pay, with applicable local sales tax/VAT handled automatically). Lifetime Member access is activated automatically once your payment is confirmed.',
     ],
     bullets: [
       'Because MathTricks provides instant digital access to the entire video library upon payment confirmation, completed orders are generally non-refundable.',
@@ -71,7 +71,7 @@ const TERMS_SECTIONS: TermsSection[] = [
     title: '7. Updates to Terms & Official Contact',
     paragraphs: [
       'MathTricks may update these Terms of Service from time to time to reflect service improvements or legal requirements. The latest version will always be published on this page.',
-      'If you have questions about these terms, need account assistance, or want to verify a Stripe USD transaction, please reach out to us at support@mathtricks.app.',
+      'If you have questions about these terms, need account assistance, or want to verify a Lemon Squeezy USD transaction, please reach out to us at support@mathtricks.app.',
     ],
   },
 ];

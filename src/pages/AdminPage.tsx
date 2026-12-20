@@ -144,7 +144,7 @@ export function AdminPage() {
             MathTricks Overview &amp; Management
           </h1>
           <p className="mt-1 text-sm text-zinc-400">
-            Track member metrics, manage trick videos, module categories, USD Stripe payments, and user feedback.
+            Track member metrics, manage trick videos, module categories, USD Lemon Squeezy payments, and user feedback.
           </p>
         </div>
 
