@@ -1,18 +1,14 @@
 import crypto from 'node:crypto';
+import { getJwtSecret } from './auth.ts';
 
 const STATE_TTL_MS = 10 * 60 * 1000; // 10 minutes
-const MAX_PENDING_STATES = 1000;
-
-interface PendingStateEntry {
-  nonceHash: string;
-  expiresAt: number;
-}
+const MAX_USED_JTIS = 2000;
 
 const globalOAuth = globalThis as typeof globalThis & {
-  __mtOAuthPendingStates?: Map<string, PendingStateEntry>;
+  __mtOAuthUsedJtis?: Map<string, number>;
 };
 
-const pendingStates = (globalOAuth.__mtOAuthPendingStates ??= new Map());
+const usedJtis = (globalOAuth.__mtOAuthUsedJtis ??= new Map());
 
 export const STATE_COOKIE_NAME = 'oauth_state_nonce';
 export const SESSION_COOKIE_NAME = 'mt_session';
@@ -83,41 +79,104 @@ function sha256Hex(value: string): string {
   return crypto.createHash('sha256').update(value, 'utf8').digest('hex');
 }
 
-export function createOAuthState(): { state: string; nonce: string } {
-  const now = Date.now();
-  for (const [key, entry] of pendingStates.entries()) {
-    if (entry.expiresAt <= now) pendingStates.delete(key);
-  }
-  while (pendingStates.size >= MAX_PENDING_STATES) {
-    const oldestKey = pendingStates.keys().next().value;
-    if (!oldestKey) break;
-    pendingStates.delete(oldestKey);
-  }
-
-  const state = crypto.randomBytes(32).toString('hex');
-  const nonce = crypto.randomBytes(32).toString('hex');
-  pendingStates.set(state, {
-    nonceHash: sha256Hex(nonce),
-    expiresAt: now + STATE_TTL_MS,
-  });
-  return { state, nonce };
+function base64UrlEncode(input: Buffer | string): string {
+  const buf = typeof input === 'string' ? Buffer.from(input, 'utf8') : input;
+  return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 }
 
+function base64UrlDecode(input: string): Buffer {
+  const normalized = input.replace(/-/g, '+').replace(/_/g, '/');
+  const padLen = (4 - (normalized.length % 4)) % 4;
+  return Buffer.from(normalized + '='.repeat(padLen), 'base64');
+}
+
+function markJtiUsed(jti: string, expiresAt: number): void {
+  const now = Date.now();
+  for (const [key, exp] of usedJtis.entries()) {
+    if (exp <= now) usedJtis.delete(key);
+  }
+  while (usedJtis.size >= MAX_USED_JTIS) {
+    const oldestKey = usedJtis.keys().next().value;
+    if (!oldestKey) break;
+    usedJtis.delete(oldestKey);
+  }
+  usedJtis.set(jti, expiresAt);
+}
+
+/**
+ * Creates a stateless, HMAC-signed, browser-cookie-bound OAuth state token.
+ * Works reliably across both Node servers and multi-instance Vercel serverless functions.
+ */
+export function createOAuthState(): { state: string; nonce: string } {
+  const now = Date.now();
+  const nonce = crypto.randomBytes(32).toString('hex');
+  const jti = crypto.randomBytes(16).toString('hex');
+  const payload = {
+    jti,
+    nonceHash: sha256Hex(nonce),
+    exp: now + STATE_TTL_MS,
+  };
+  const payloadB64 = base64UrlEncode(JSON.stringify(payload));
+  const sig = crypto
+    .createHmac('sha256', getJwtSecret())
+    .update(`oauth_state.${payloadB64}`, 'utf8')
+    .digest();
+  return {
+    state: `${payloadB64}.${base64UrlEncode(sig)}`,
+    nonce,
+  };
+}
+
+/**
+ * Verifies the HMAC-signed OAuth state against the browser-bound cookie nonce,
+ * enforcing single-use replay rejection and expiry window.
+ */
 export function consumeOAuthState(
   incomingState: string | undefined,
   cookieNonce: string | undefined
 ): boolean {
   if (!incomingState || !cookieNonce) return false;
-  const entry = pendingStates.get(incomingState);
-  if (!entry) return false;
-  pendingStates.delete(incomingState); // Single-use
-  if (entry.expiresAt <= Date.now()) return false;
+  const parts = incomingState.split('.');
+  if (parts.length !== 2) return false;
+  const [payloadB64, sigB64] = parts;
+  if (!payloadB64 || !sigB64) return false;
 
-  const expectedBuf = Buffer.from(entry.nonceHash, 'utf8');
-  const actualBuf = Buffer.from(sha256Hex(cookieNonce), 'utf8');
-  return (
-    expectedBuf.length === actualBuf.length && crypto.timingSafeEqual(expectedBuf, actualBuf)
-  );
+  try {
+    const expectedSig = crypto
+      .createHmac('sha256', getJwtSecret())
+      .update(`oauth_state.${payloadB64}`, 'utf8')
+      .digest();
+    const providedSig = base64UrlDecode(sigB64);
+    if (expectedSig.length !== providedSig.length) return false;
+    if (!crypto.timingSafeEqual(expectedSig, providedSig)) return false;
+
+    const decoded = JSON.parse(base64UrlDecode(payloadB64).toString('utf8')) as {
+      jti?: string;
+      nonceHash?: string;
+      exp?: number;
+    };
+    if (
+      typeof decoded.jti !== 'string' ||
+      typeof decoded.nonceHash !== 'string' ||
+      typeof decoded.exp !== 'number'
+    ) {
+      return false;
+    }
+
+    if (usedJtis.has(decoded.jti)) return false;
+    // Mark single-use immediately before checking nonce so failed attempts cannot be retried
+    markJtiUsed(decoded.jti, decoded.exp);
+
+    if (decoded.exp <= Date.now()) return false;
+
+    const expectedBuf = Buffer.from(decoded.nonceHash, 'utf8');
+    const actualBuf = Buffer.from(sha256Hex(cookieNonce), 'utf8');
+    return (
+      expectedBuf.length === actualBuf.length && crypto.timingSafeEqual(expectedBuf, actualBuf)
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function renderOAuthCallbackHtml(success: boolean, errorMessage?: string): string {
@@ -126,8 +185,12 @@ export function renderOAuthCallbackHtml(success: boolean, errorMessage?: string)
     : { type: 'OAUTH_AUTH_ERROR', error: errorMessage || 'Google authentication failed' };
   const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
   const statusText = success
-    ? 'Signed in to MathTricks. This window will close automatically.'
+    ? 'Signed in to MathTricks. Redirecting...'
     : 'Sign-in could not be completed. You can close this window and try again.';
+  const fallbackHref = success
+    ? '/learn'
+    : `/?auth_error=${encodeURIComponent(errorMessage || 'Google authentication failed')}`;
+  const safeFallbackHref = JSON.stringify(fallbackHref).replace(/</g, '\\u003c');
 
   return `<!doctype html>
 <html lang="en">
@@ -143,7 +206,7 @@ export function renderOAuthCallbackHtml(success: boolean, errorMessage?: string)
           window.opener.postMessage(msg, window.location.origin);
           window.close();
         } else {
-          window.location.href = '/learn';
+          window.location.href = ${safeFallbackHref};
         }
       })();
     </script>

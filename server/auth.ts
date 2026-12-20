@@ -29,7 +29,7 @@ const globalAuth = globalThis as typeof globalThis & {
   __mtEphemeralJwtSecret?: string;
 };
 
-function getJwtSecret(): string {
+export function getJwtSecret(): string {
   const configured = (process.env['JWT_SECRET'] || '').trim();
   if (configured.length >= 16) {
     return configured;

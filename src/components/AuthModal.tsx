@@ -93,6 +93,10 @@ export function AuthModal() {
         }
         navigate(authRedirectPath);
       }
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Something went wrong while signing in. Please try again.'
+      );
     } finally {
       setSubmitting(false);
     }

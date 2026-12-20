@@ -2,8 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/api/dodo/webhook",
+      "destination": "/api/dodo/webhook"
+    },
+    {
       "source": "/api/(.*)",
-      "destination": "/api/$1"
+      "destination": "/api/index"
+    },
+    {
+      "source": "/auth/callback",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/auth/callback/",
+      "destination": "/api/index"
     },
     {
       "source": "/(.*)",

@@ -1,33 +1,13 @@
 import 'dotenv/config';
 import http from 'node:http';
 import path from 'node:path';
-import cookieParser from 'cookie-parser';
 import express from 'express';
-import { handleDodoWebhook } from './server/dodoHandlers.ts';
-import { registerApiRoutes } from './server/routes.ts';
+import { createApiApp } from './server/app.ts';
 
 async function startServer() {
-  const app = express();
+  const app = createApiApp();
   const httpServer = http.createServer(app);
   const port = Number(process.env['PORT'] || 3000);
-
-  // Trust reverse proxy headers (X-Forwarded-Proto, X-Forwarded-Host) for Secure cookies
-  app.set('trust proxy', 1);
-
-  // Mount Dodo Payments webhook with raw body parser BEFORE express.json() for exact Standard Webhooks HMAC verification
-  app.post(
-    '/api/dodo/webhook',
-    express.raw({ type: '*/*', limit: '1mb' }),
-    (req, res) => {
-      void handleDodoWebhook(req, res);
-    }
-  );
-
-  app.use(express.json({ limit: '2mb' }));
-  app.use(cookieParser());
-
-  // Mount MongoDB API & OAuth routes
-  registerApiRoutes(app);
 
   if (process.env['NODE_ENV'] !== 'production') {
     const { createServer: createViteServer } = await import('vite');

@@ -62,7 +62,15 @@ export async function apiRequest<T>(
       return { ok: false, status: res.status, error: message };
     }
 
-    return { ok: true, status: res.status, data: (payload ?? {}) as T };
+    if (!isJson || payload === null) {
+      return {
+        ok: false,
+        status: res.status,
+        error: 'Backend API endpoint is unreachable. Please verify server deployment.',
+      };
+    }
+
+    return { ok: true, status: res.status, data: payload as T };
   } catch (err) {
     return {
       ok: false,

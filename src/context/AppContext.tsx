@@ -310,19 +310,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     await loadBootstrap();
   }, [loadBootstrap]);
 
-  // Handle Dodo Payments checkout return query params (?checkout=success or ?checkout=cancelled)
+  // Handle Dodo Payments checkout return (?checkout=...) & Google OAuth error (?auth_error=...)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const checkoutStatus = params.get('checkout');
     const orderId = params.get('order_id') ?? undefined;
-    if (!checkoutStatus) return;
+    const authError = params.get('auth_error');
+    if (!checkoutStatus && !authError) return;
 
     params.delete('checkout');
     params.delete('order_id');
+    params.delete('auth_error');
     const cleanQuery = params.toString();
     const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
     window.history.replaceState({}, '', cleanUrl);
+
+    if (authError) {
+      pushToast({
+        type: 'error',
+        title: 'Google sign-in failed',
+        description: authError,
+      });
+    }
 
     if (checkoutStatus === 'success') {
       void (async () => {
@@ -392,12 +402,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [loadBootstrap, pushToast, stopOAuthPolling]);
 
   // =========================================================================
-  // Auth Actions (MongoDB Email/Password + Google OAuth Popup)
+  // Auth Actions (MongoDB Email/Password + Google OAuth)
   // =========================================================================
   const signInWithGoogle = useCallback(
     async (_redirectPath = '/learn') => {
+      const isInIframe = (() => {
+        try {
+          return window.self !== window.top;
+        } catch {
+          return true;
+        }
+      })();
+
+      // Inside iframes (e.g. preview), open popup synchronously during user click so Safari does not block it
+      let popup: Window | null = null;
+      if (isInIframe) {
+        popup = window.open('about:blank', 'google_oauth_popup', 'width=540,height=680');
+        if (!popup) {
+          pushToast({
+            type: 'error',
+            title: 'Popup blocked',
+            description: 'Please allow popups for this site to continue with Google.',
+          });
+          return;
+        }
+      }
+
       const res = await apiRequest<{ url: string }>('/api/auth/google/url');
       if (!res.ok || !res.data.url) {
+        if (popup && !popup.closed) popup.close();
         pushToast({
           type: 'error',
           title: 'Google sign-in unavailable',
@@ -408,32 +441,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const popup = window.open(res.data.url, 'google_oauth_popup', 'width=540,height=680');
-      if (!popup) {
-        pushToast({
-          type: 'error',
-          title: 'Popup blocked',
-          description: 'Please allow popups for this site to continue with Google.',
-        });
+      // Standalone browser tab (Safari iOS/iPadOS/macOS, Chrome, Vercel production): direct redirect avoids popup blockers
+      if (!isInIframe) {
+        window.location.assign(res.data.url);
         return;
       }
 
-      oauthPopupRef.current = popup;
-      stopOAuthPolling();
-      oauthPollRef.current = window.setInterval(async () => {
-        if (!popup.closed) return;
+      if (popup) {
+        popup.location.href = res.data.url;
+        oauthPopupRef.current = popup;
         stopOAuthPolling();
-        oauthPopupRef.current = null;
-        const booted = await loadBootstrap();
-        if (booted?.user) {
-          setAuthModalOpen(false);
-          pushToast({
-            type: 'success',
-            title: 'Signed in with Google',
-            description: `Welcome, ${booted.user.full_name}.`,
-          });
-        }
-      }, 500);
+        oauthPollRef.current = window.setInterval(async () => {
+          if (!popup.closed) return;
+          stopOAuthPolling();
+          oauthPopupRef.current = null;
+          const booted = await loadBootstrap();
+          if (booted?.user) {
+            setAuthModalOpen(false);
+            pushToast({
+              type: 'success',
+              title: 'Signed in with Google',
+              description: `Welcome, ${booted.user.full_name}.`,
+            });
+          }
+        }, 500);
+      }
     },
     [loadBootstrap, pushToast, stopOAuthPolling]
   );
@@ -451,12 +483,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: 'Password must be at least 6 characters.' };
       }
 
-      const res = await apiRequest<{ user: Profile; token?: string }>('/api/auth/login', {
+      const res = await apiRequest<{ user?: Profile; token?: string }>('/api/auth/login', {
         method: 'POST',
         body: { email, password },
       });
-      if (!res.ok) {
-        return { ok: false, error: res.error };
+      if (!res.ok || !res.data.user) {
+        return {
+          ok: false,
+          error: !res.ok ? res.error : 'Unable to sign in. Please check server configuration.',
+        };
       }
       if (res.data.token) {
         setInMemoryAuthToken(res.data.token);
@@ -489,12 +524,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       const displayName = deriveNameFromEmail(email, fullName);
 
-      const res = await apiRequest<{ user: Profile; token?: string }>('/api/auth/signup', {
+      const res = await apiRequest<{ user?: Profile; token?: string }>('/api/auth/signup', {
         method: 'POST',
         body: { email, password, fullName: displayName },
       });
-      if (!res.ok) {
-        return { ok: false, error: res.error };
+      if (!res.ok || !res.data.user) {
+        return {
+          ok: false,
+          error: !res.ok ? res.error : 'Unable to create account. Please check server configuration.',
+        };
       }
       if (res.data.token) {
         setInMemoryAuthToken(res.data.token);
