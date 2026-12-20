@@ -61,9 +61,9 @@ export function SupportGateView({
 
   const cardContent = (
     <div className="w-full max-w-xl mx-auto">
-      <div className="rounded-2xl border border-emerald-500/30 bg-[#111217]/75 backdrop-blur-sm p-5 sm:p-7 shadow-2xl">
+      <div className="rounded-2xl border border-emerald-500/30 bg-[#111217] p-5 sm:p-7 shadow-2xl">
         <div className="text-center">
-          <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-400">
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
             <Heart className="h-3.5 w-3.5" />
             <span>Pay What You Want · Lifetime Access</span>
           </div>
@@ -77,7 +77,7 @@ export function SupportGateView({
               : 'One Step Away from Unlocking All Tricks'}
           </h1>
 
-          <p className="mt-2 text-[15px] text-zinc-400 leading-relaxed">
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
             {categoryName ? (
               <>
                 Part of the <span className="font-semibold text-zinc-200">{categoryName}</span> module.{' '}
@@ -89,7 +89,7 @@ export function SupportGateView({
           </p>
 
           {/* Dynamic Social Proof Strip */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[13px] text-zinc-300">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-zinc-300">
             {publicStats.total_lifetime_members > 0 && (
               <>
                 <span className="inline-flex items-center gap-1.5 font-medium">
@@ -110,14 +110,14 @@ export function SupportGateView({
 
         {embedded && freeTricksCount > 0 && onTryFreeTrick && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5">
-            <span className="text-[13px] text-zinc-300">
+            <span className="text-xs text-zinc-300">
               Want to sample our teaching style first? There are{' '}
               <strong className="text-emerald-400">{freeTricksCount} free tricks</strong> ready to watch.
             </span>
             <button
               type="button"
               onClick={onTryFreeTrick}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-[13px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap shrink-0"
             >
               <Play className="h-3 w-3" />
               <span>Try Free</span>
@@ -141,7 +141,7 @@ export function SupportGateView({
           {/* Account & Benefits Summary */}
           <div className="rounded-xl border border-zinc-800 bg-[#09090B] p-4 space-y-3">
             {user && (
-              <div className="flex items-center justify-between gap-2 text-[13px] border-b border-zinc-800/80 pb-2.5">
+              <div className="flex items-center justify-between gap-2 text-xs border-b border-zinc-800/80 pb-2.5">
                 <span className="text-zinc-400">Account</span>
                 <span className="font-semibold text-zinc-100 truncate max-w-[230px]">
                   {user.email}
@@ -149,7 +149,7 @@ export function SupportGateView({
               </div>
             )}
 
-            <ul className="space-y-1.5 text-[13px] text-zinc-300">
+            <ul className="space-y-1.5 text-xs text-zinc-300">
               <li className="flex items-center gap-2">
                 <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                 <span>Instant access to all {tricks.length} short video tricks</span>
@@ -171,7 +171,7 @@ export function SupportGateView({
             type="submit"
             disabled={submitting}
             data-testid="support-gate-pay-btn"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-4 text-[15px] sm:text-base font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-4 text-sm sm:text-base font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
           >
             <CreditCard className="h-4 w-4 shrink-0" />
             <span>
@@ -183,7 +183,7 @@ export function SupportGateView({
             </span>
           </button>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-zinc-500">
             <span className="inline-flex items-center gap-1">
               <Lock className="h-3 w-3" />
               Secured by Dodo Payments (USD)
@@ -194,7 +194,7 @@ export function SupportGateView({
             </span>
           </div>
 
-          <p className="text-center text-xs text-zinc-400">
+          <p className="text-center text-[11px] text-zinc-500">
             By continuing, you agree to our{' '}
             <Link
               to="/terms"
@@ -215,7 +215,7 @@ export function SupportGateView({
 
   return (
     <div className="min-h-screen overflow-x-clip bg-transparent text-zinc-100 flex flex-col">
-      <header className="sticky top-0 z-40 h-16 border-b border-zinc-800 bg-[#09090B]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-16 border-b border-zinc-800 bg-[#09090B]/55 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <BrandLogo compactMobile />
           <UserMenu compact />
