@@ -80,9 +80,9 @@ export function TermsPage() {
   const { user, openAuthModal } = useApp();
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#09090B] text-zinc-100 flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-transparent text-zinc-100 flex flex-col">
       {/* Sticky Minimal Header */}
-      <header className="sticky top-0 z-40 h-16 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 h-16 border-b border-zinc-800/80 bg-[#09090B]/55 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-6">
           <BrandLogo compactMobile />
 
@@ -90,7 +90,7 @@ export function TermsPage() {
             {user && (
               <Link
                 to="/learn"
-                className="hidden sm:inline-flex items-center rounded-lg border border-zinc-800 bg-[#111217] px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-zinc-700 hover:text-white transition-colors whitespace-nowrap"
+                className="hidden sm:inline-flex items-center rounded-lg border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm px-3 py-2 text-[13px] font-semibold text-zinc-200 hover:border-zinc-700 hover:text-white transition-colors whitespace-nowrap"
               >
                 Back to Workspace
               </Link>
@@ -104,7 +104,7 @@ export function TermsPage() {
         <div className="mb-6">
           <Link
             to={user ? '/learn' : '/'}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
+            className="inline-flex items-center gap-1.5 text-[13px] sm:text-[15px] font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>{user ? 'Back to Learning Workspace' : 'Back to Home'}</span>
@@ -112,15 +112,15 @@ export function TermsPage() {
         </div>
 
         {/* Title Card */}
-        <section className="rounded-2xl border border-zinc-800 bg-[#111217] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-emerald-400">
+        <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-emerald-400">
             <FileText className="h-4 w-4" />
             <span>Legal Document</span>
           </div>
           <h1 className="mt-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-100">
             Terms &amp; Conditions (Terms of Service)
           </h1>
-          <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed">
+          <p className="mt-2.5 text-[15px] text-zinc-400 leading-relaxed">
             Applies to all users and Lifetime Members of the{' '}
             <span className="text-zinc-200 font-semibold">MathTricks</span> learning platform.
             Last updated: December 2026.
@@ -132,16 +132,16 @@ export function TermsPage() {
           {TERMS_SECTIONS.map((section) => (
             <section
               key={section.title}
-              className="rounded-2xl border border-zinc-800/90 bg-[#111217] p-5 sm:p-7"
+              className="rounded-2xl border border-zinc-800/90 bg-[#111217]/75 backdrop-blur-sm p-5 sm:p-7"
             >
               <h2 className="text-base sm:text-lg font-bold text-zinc-100">{section.title}</h2>
-              <div className="mt-3 space-y-3 text-sm text-zinc-300 leading-relaxed">
+              <div className="mt-3 space-y-3 text-[15px] text-zinc-300 leading-relaxed">
                 {section.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
               </div>
               {section.bullets && section.bullets.length > 0 && (
-                <ul className="mt-3.5 space-y-2 border-t border-zinc-800/80 pt-3.5 text-sm text-zinc-400 leading-relaxed list-disc pl-5">
+                <ul className="mt-3.5 space-y-2 border-t border-zinc-800/80 pt-3.5 text-[15px] text-zinc-400 leading-relaxed list-disc pl-5">
                   {section.bullets.map((bullet, idx) => (
                     <li key={idx}>{bullet}</li>
                   ))}
@@ -156,10 +156,10 @@ export function TermsPage() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-zinc-100">
+              <p className="text-[15px] font-semibold text-zinc-100">
                 Ready to master fast math tricks?
               </p>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-[13px] text-zinc-400">
                 Watch free previews immediately or unlock lifetime access with pay-what-you-want USD support.
               </p>
             </div>
@@ -167,7 +167,7 @@ export function TermsPage() {
           {user ? (
             <Link
               to="/learn"
-              className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-2.5 text-xs sm:text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-2.5 text-[13px] sm:text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
             >
               Go to Workspace
             </Link>
@@ -175,7 +175,7 @@ export function TermsPage() {
             <button
               type="button"
               onClick={() => openAuthModal('/learn')}
-              className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-2.5 text-xs sm:text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-5 py-2.5 text-[13px] sm:text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
             >
               Sign In &amp; Start Learning
             </button>
@@ -183,8 +183,8 @@ export function TermsPage() {
         </div>
       </main>
 
-      <footer className="border-t border-zinc-800/80 bg-[#09090B] py-8">
-        <div className="mx-auto flex max-w-5xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6 text-xs text-zinc-500">
+      <footer className="border-t border-zinc-800/80 bg-[#09090B]/60 py-8">
+        <div className="mx-auto flex max-w-5xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6 text-[13px] text-zinc-400">
           <span>© 2026 MathTricks. All rights reserved.</span>
           <div className="flex items-center gap-5">
             {!user && (
