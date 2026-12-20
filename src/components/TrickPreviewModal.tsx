@@ -64,7 +64,7 @@ export function TrickPreviewModal({
 
         {/* Header */}
         <div className="pr-10">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-[13px]">
             <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/35 px-2 py-0.5 font-bold text-emerald-300">
               <Play className="h-3 w-3 fill-emerald-300" />
               Free Preview
@@ -85,7 +85,7 @@ export function TrickPreviewModal({
             {trick.title}
           </h2>
           {trick.description && (
-            <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <p className="mt-1 text-[13px] sm:text-[15px] text-zinc-400 leading-relaxed">
               {trick.description}
             </p>
           )}
@@ -102,14 +102,14 @@ export function TrickPreviewModal({
         {/* Conversion CTA Banner */}
         <div className="mt-6 rounded-xl border border-emerald-500/35 bg-gradient-to-r from-emerald-500/12 via-emerald-500/8 to-[#09090B] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+            <p className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-400">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Lifetime Full Access · Updated Daily</span>
             </p>
-            <p className="mt-1 text-sm sm:text-base font-bold text-zinc-100">
+            <p className="mt-1 text-[15px] sm:text-base font-bold text-zinc-100">
               Loved this trick? Unlock all {totalTricks}+ tricks forever →
             </p>
-            <p className="mt-0.5 text-xs text-zinc-400">
+            <p className="mt-0.5 text-[13px] text-zinc-400">
               Sign up in 30 seconds with Email or Google, then pay what you want in USD (starting at $1).
             </p>
           </div>
@@ -117,7 +117,7 @@ export function TrickPreviewModal({
             type="button"
             onClick={onUnlockAll}
             data-testid="preview-modal-unlock-cta"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
           >
             <span>Unlock All Tricks</span>
             <ArrowRight className="h-4 w-4" />

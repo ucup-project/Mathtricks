@@ -48,10 +48,10 @@ export function SupportAmountInput({
       {/* Quick Suggestion Presets */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-semibold text-zinc-200">
+          <span className="text-[13px] font-semibold text-zinc-200">
             Choose a Support Amount (Optional)
           </span>
-          <span className="text-[11px] text-zinc-500">
+          <span className="text-xs text-zinc-400">
             $1 USD min
           </span>
         </div>
@@ -82,7 +82,7 @@ export function SupportAmountInput({
                 <span className="text-base font-extrabold font-mono tabular-nums tracking-tight">
                   {formatUsd(preset)}
                 </span>
-                <span className="mt-0.5 text-[11px] text-zinc-400">
+                <span className="mt-0.5 text-xs text-zinc-400">
                   {preset === 5
                     ? 'Starter & full access'
                     : preset === 9
@@ -101,7 +101,7 @@ export function SupportAmountInput({
       <div>
         <label
           htmlFor={inputId}
-          className="block text-xs font-medium text-zinc-400 mb-1.5"
+          className="block text-[13px] font-medium text-zinc-400 mb-1.5"
         >
           Or enter any custom amount in USD
         </label>
@@ -125,18 +125,18 @@ export function SupportAmountInput({
               onChangeRaw(sanitizeSupportAmountInput(e.target.value));
             }}
             placeholder="Enter any amount (min $1)"
-            className="w-full bg-transparent text-base font-extrabold font-mono text-zinc-100 placeholder:text-sm placeholder:font-normal placeholder:font-sans placeholder:text-zinc-600 focus:outline-none tabular-nums"
+            className="w-full bg-transparent text-base font-extrabold font-mono text-zinc-100 placeholder:text-[15px] placeholder:font-normal placeholder:font-sans placeholder:text-zinc-600 focus:outline-none tabular-nums"
           />
-          <span className="text-xs font-mono font-semibold text-zinc-500 ml-2 select-none">
+          <span className="text-[13px] font-mono font-semibold text-zinc-400 ml-2 select-none">
             USD
           </span>
         </div>
         {error ? (
-          <p role="alert" className="mt-1.5 text-xs text-rose-400 font-medium">
+          <p role="alert" className="mt-1.5 text-[13px] text-rose-400 font-medium">
             {error}
           </p>
         ) : (
-          <p className="mt-1.5 text-[11px] text-zinc-400 leading-relaxed">
+          <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
             Pay what you want ($1 minimum) — one-time payment unlocks lifetime access.
           </p>
         )}

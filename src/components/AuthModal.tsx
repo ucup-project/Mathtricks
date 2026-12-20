@@ -125,20 +125,20 @@ export function AuthModal() {
         </button>
 
         <div className="pr-8">
-          <p className="text-xs font-semibold text-emerald-400">
+          <p className="text-[13px] font-semibold text-emerald-400">
             Access the MathTricks Workspace
           </p>
           <h2 id="auth-modal-title" className="mt-1 text-xl font-bold text-zinc-100">
             {mode === 'signup' ? 'Create Your Account' : 'Sign In to Your Account'}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          <p className="mt-1 text-[13px] sm:text-[15px] text-zinc-400 leading-relaxed">
             Use email &amp; password to sign in smoothly from Instagram, TikTok, or any browser worldwide.
           </p>
         </div>
 
         {/* In-App Browser Friendly Warning (Instagram / TikTok / Facebook / LINE) */}
         {inAppInfo.isInAppBrowser && (
-          <div className="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs">
+          <div className="mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-[13px]">
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
               <div className="min-w-0 flex-1 space-y-2">
@@ -152,7 +152,7 @@ export function AuthModal() {
                 <button
                   type="button"
                   onClick={() => void handleCopyLink()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-[#09090B]/70 px-3 py-1.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-[#09090B]/70 px-3 py-1.5 text-[13px] font-semibold text-amber-200 hover:bg-amber-500/20 transition-colors whitespace-nowrap"
                 >
                   {copiedLink ? (
                     <>
@@ -186,7 +186,7 @@ export function AuthModal() {
                 setMode('signin');
                 setErrorMsg('');
               }}
-              className={`rounded-lg py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`rounded-lg py-2 text-[13px] font-semibold transition-colors whitespace-nowrap ${
                 mode === 'signin'
                   ? 'bg-zinc-800 text-zinc-100'
                   : 'text-zinc-400 hover:text-zinc-200'
@@ -202,7 +202,7 @@ export function AuthModal() {
                 setMode('signup');
                 setErrorMsg('');
               }}
-              className={`rounded-lg py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+              className={`rounded-lg py-2 text-[13px] font-semibold transition-colors whitespace-nowrap ${
                 mode === 'signup'
                   ? 'bg-zinc-800 text-zinc-100'
                   : 'text-zinc-400 hover:text-zinc-200'
@@ -217,7 +217,7 @@ export function AuthModal() {
               <div>
                 <label
                   htmlFor="auth-fullname"
-                  className="block text-xs font-medium text-zinc-300 mb-1"
+                  className="block text-[13px] font-medium text-zinc-300 mb-1"
                 >
                   Display Name (optional)
                 </label>
@@ -229,7 +229,7 @@ export function AuthModal() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             )}
@@ -237,7 +237,7 @@ export function AuthModal() {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium text-zinc-300 mb-1"
+                className="block text-[13px] font-medium text-zinc-300 mb-1"
               >
                 Email Address
               </label>
@@ -252,14 +252,14 @@ export function AuthModal() {
                   if (errorMsg) setErrorMsg('');
                 }}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium text-zinc-300 mb-1"
+                className="block text-[13px] font-medium text-zinc-300 mb-1"
               >
                 Password
               </label>
@@ -275,14 +275,14 @@ export function AuthModal() {
                   if (errorMsg) setErrorMsg('');
                 }}
                 placeholder={mode === 'signup' ? 'Minimum 6 characters' : 'Enter your password'}
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
             {errorMsg && (
               <p
                 role="alert"
-                className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-300"
+                className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-[13px] text-rose-300"
               >
                 {errorMsg}
               </p>
@@ -292,7 +292,7 @@ export function AuthModal() {
               type="submit"
               disabled={submitting}
               data-testid="auth-email-submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
             >
               {submitting ? (
                 <>
@@ -317,7 +317,7 @@ export function AuthModal() {
         {/* Secondary Method: Google OAuth Popup */}
         <div className="my-5 flex items-center gap-3">
           <div className="h-px flex-1 bg-zinc-800" />
-          <span className="text-[11px] font-medium text-zinc-500">or</span>
+          <span className="text-xs font-medium text-zinc-400">or</span>
           <div className="h-px flex-1 bg-zinc-800" />
         </div>
 
@@ -326,12 +326,12 @@ export function AuthModal() {
             <button
               type="button"
               onClick={() => void handleCopyLink()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-3 text-[13px] sm:text-[15px] font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
             >
               <ExternalLink className="h-4 w-4 text-zinc-400" />
               <span>Copy Link to Sign In with Google in Chrome/Safari</span>
             </button>
-            <p className="text-center text-[11px] text-zinc-500">
+            <p className="text-center text-xs text-zinc-400">
               Tap the three dots (⋮ / •••) in the corner and choose &ldquo;Open in Browser&rdquo;.
             </p>
           </div>
@@ -341,7 +341,7 @@ export function AuthModal() {
             disabled={submitting}
             onClick={() => void signInWithGoogle(authRedirectPath)}
             data-testid="auth-google-btn"
-            className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-zinc-700 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-100 disabled:opacity-60 transition-colors"
+            className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-zinc-700 bg-white px-4 py-3 text-[15px] font-semibold text-zinc-950 hover:bg-zinc-100 disabled:opacity-60 transition-colors"
           >
             <GoogleIcon className="h-4 w-4 shrink-0" />
             <span>Continue with Google</span>

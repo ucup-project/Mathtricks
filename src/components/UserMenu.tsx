@@ -47,7 +47,7 @@ export function UserMenu({ compact = false }: UserMenuProps) {
           type="button"
           onClick={() => openAuthModal('/learn')}
           className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-700 bg-[#111217] ${
-            compact ? 'px-2.5 py-1.5 text-xs sm:px-3.5 sm:py-2 sm:text-sm' : 'px-3.5 py-2 text-sm'
+            compact ? 'px-2.5 py-1.5 text-[13px] sm:px-3.5 sm:py-2 sm:text-[15px]' : 'px-3.5 py-2 text-[15px]'
           } font-medium text-zinc-100 hover:border-emerald-500/50 hover:bg-zinc-800/80 transition-colors whitespace-nowrap shrink-0`}
         >
           <UserIcon className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -88,15 +88,15 @@ export function UserMenu({ compact = false }: UserMenuProps) {
             className="h-7 w-7 rounded-full object-cover border border-zinc-700"
           />
         ) : (
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-semibold text-emerald-300">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[13px] font-semibold text-emerald-300">
             {getInitials(user.full_name)}
           </span>
         )}
         <span className="hidden sm:flex flex-col items-start text-left leading-tight max-w-[130px]">
-          <span className="text-xs font-semibold text-zinc-100 truncate w-full">
+          <span className="text-[13px] font-semibold text-zinc-100 truncate w-full">
             {user.full_name}
           </span>
-          <span className={`text-[11px] font-medium ${statusColor}`}>{statusLabel}</span>
+          <span className={`text-xs font-medium ${statusColor}`}>{statusLabel}</span>
         </span>
         <ChevronDown className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
       </button>
@@ -107,9 +107,9 @@ export function UserMenu({ compact = false }: UserMenuProps) {
           className="absolute right-0 top-full mt-2 w-72 rounded-xl border border-zinc-800 bg-[#111217] p-2 shadow-2xl z-50"
         >
           <div className="px-3 py-2.5 border-b border-zinc-800/80">
-            <p className="text-sm font-semibold text-zinc-100 truncate">{user.full_name}</p>
-            <p className="text-xs text-zinc-400 truncate mt-0.5">{user.email}</p>
-            <div className="mt-2 flex items-center gap-1.5 text-xs font-medium">
+            <p className="text-[15px] font-semibold text-zinc-100 truncate">{user.full_name}</p>
+            <p className="text-[13px] text-zinc-400 truncate mt-0.5">{user.email}</p>
+            <div className="mt-2 flex items-center gap-1.5 text-[13px] font-medium">
               {user.role === 'admin' ? (
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               ) : user.is_lifetime ? (
@@ -127,7 +127,7 @@ export function UserMenu({ compact = false }: UserMenuProps) {
                 to="/admin"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-emerald-300 hover:bg-emerald-500/10 transition-colors"
+                className="flex w-full items-center rounded-lg px-3 py-2 text-[15px] font-medium text-emerald-300 hover:bg-emerald-500/10 transition-colors"
               >
                 <span>Admin Dashboard</span>
               </Link>
@@ -143,7 +143,7 @@ export function UserMenu({ compact = false }: UserMenuProps) {
                 await signOut();
                 navigate('/');
               }}
-              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/80 hover:text-white transition-colors"
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-[15px] text-zinc-300 hover:bg-zinc-800/80 hover:text-white transition-colors"
             >
               <LogOut className="w-4 h-4 text-zinc-400" />
               <span>Sign Out</span>

@@ -25,16 +25,16 @@ export function ToastContainer() {
             <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-zinc-100">{toast.title}</p>
+            <p className="text-[15px] font-semibold text-zinc-100">{toast.title}</p>
             {toast.description && (
-              <p className="mt-0.5 text-xs text-zinc-400 leading-relaxed">{toast.description}</p>
+              <p className="mt-0.5 text-[13px] text-zinc-400 leading-relaxed">{toast.description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={() => dismissToast(toast.id)}
             aria-label="Dismiss notification"
-            className="rounded-md p-1 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 transition-colors"
+            className="rounded-md p-1 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

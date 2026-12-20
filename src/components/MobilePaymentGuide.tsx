@@ -8,21 +8,21 @@ export function MobilePaymentGuide() {
           <CreditCard className="h-4 w-4" />
         </div>
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-zinc-100">
+          <p className="text-[13px] font-semibold text-zinc-100">
             Cards, Apple Pay, Google Pay &amp; Global Methods (USD)
           </p>
-          <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+          <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">
             Pay securely worldwide in USD via Dodo Payments using Visa, Mastercard, Apple Pay, Google Pay, and local payment methods.
           </p>
         </div>
       </div>
 
       <div className="rounded-lg border border-zinc-800/80 bg-[#111217] px-3 py-2.5">
-        <p className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-200 mb-1.5">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-200 mb-1.5">
           <Globe className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
           <span>How global checkout works:</span>
         </p>
-        <ol className="space-y-1 text-[11px] text-zinc-400 leading-relaxed">
+        <ol className="space-y-1 text-xs text-zinc-400 leading-relaxed">
           <li className="flex items-start gap-2">
             <span className="font-mono text-[10px] font-bold text-emerald-400 mt-0.5 shrink-0">
               1.

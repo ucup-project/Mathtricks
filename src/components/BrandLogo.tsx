@@ -26,7 +26,7 @@ export function BrandLogo({ to, compactMobile = false }: BrandLogoProps) {
           aria-hidden="true"
           className={`flex ${
             compactMobile ? 'h-7 w-7 sm:h-8 sm:w-8' : 'h-8 w-8'
-          } items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-sm font-semibold shrink-0`}
+          } items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-[15px] font-semibold shrink-0`}
         >
           π
         </span>
