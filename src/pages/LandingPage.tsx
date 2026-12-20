@@ -1,18 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import {
-  ArrowDown,
-  ArrowRight,
-  BookOpen,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Layers,
-  Lock,
-  Play,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowRight, ChevronDown, Lock, Play } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { TrickPreviewModal } from '../components/TrickPreviewModal';
 import { UserMenu } from '../components/UserMenu';
@@ -43,6 +31,49 @@ const FAQ_ITEMS = [
     a: 'Absolutely. MathTricks is built for phones, tablets, and desktops, and every new short math trick added daily is automatically included in your lifetime access.',
   },
 ];
+
+const METHOD_STEPS = [
+  {
+    n: '01',
+    title: 'Watch',
+    body: 'A focused 1–2 minute video works through one technique, from the first step to the final answer.',
+  },
+  {
+    n: '02',
+    title: 'Solve',
+    body: 'Enter your own answer in the checker beneath the video and get immediate feedback on whether you understood it.',
+  },
+  {
+    n: '03',
+    title: 'Track',
+    body: 'Mark each lesson complete and follow your progress across every module of the curriculum.',
+  },
+];
+
+function SectionHeader({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <div className="max-w-2xl">
+      <p className="eyebrow">{eyebrow}</p>
+      <h2
+        className="mt-3 text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
+        style={{ textWrap: 'balance' }}
+      >
+        {title}
+      </h2>
+      {description && (
+        <p className="mt-3 text-[15px] leading-relaxed text-zinc-400 sm:text-base">{description}</p>
+      )}
+    </div>
+  );
+}
 
 export function LandingPage() {
   const { user, loading, categories, tricks, publicStats, openAuthModal } = useApp();
@@ -88,186 +119,201 @@ export function LandingPage() {
   }
 
   const displayTrickCount = Math.max(orderedTricks.length, publicStats.total_tricks);
+  const outlineModules = orderedCategories
+    .filter((cat) => (trickCountByCategory.get(cat.id) ?? 0) > 0)
+    .slice(0, 6);
+  const hiddenModuleCount = Math.max(
+    0,
+    orderedCategories.filter((cat) => (trickCountByCategory.get(cat.id) ?? 0) > 0).length -
+      outlineModules.length
+  );
+
+  const facts = [
+    { label: 'Modules', value: orderedCategories.length > 0 ? String(orderedCategories.length) : '—' },
+    { label: 'Video lessons', value: displayTrickCount > 0 ? String(displayTrickCount) : '—' },
+    { label: 'Free previews', value: String(freeTricksCount) },
+    { label: 'Access', value: 'Lifetime' },
+  ];
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#09090B] text-zinc-100">
-      {/* 1. Sticky Minimal Navbar */}
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-[#09090B]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-6">
+      {/* Header */}
+      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-[#09090B]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="min-w-0">
             <BrandLogo compactMobile />
           </div>
 
           <nav
             aria-label="Main navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400"
+            className="hidden items-center gap-8 text-sm text-zinc-400 md:flex"
           >
-            <a href="#tricks-list" className="hover:text-zinc-100 transition-colors whitespace-nowrap">
-              Tricks Catalog
+            <a href="#tricks-list" className="whitespace-nowrap transition-colors hover:text-zinc-100">
+              Curriculum
             </a>
-            <a href="#benefits" className="hover:text-zinc-100 transition-colors whitespace-nowrap">
-              Why MathTricks
+            <a href="#method" className="whitespace-nowrap transition-colors hover:text-zinc-100">
+              Method
             </a>
-            <a href="#faq" className="hover:text-zinc-100 transition-colors whitespace-nowrap">
+            <a href="#faq" className="whitespace-nowrap transition-colors hover:text-zinc-100">
               FAQ
             </a>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <UserMenu compact />
           </div>
         </div>
       </header>
 
       <main>
-        {/* 2. Hero Section */}
-        <section className="relative overflow-hidden border-b border-zinc-800/70">
-          {/* Animated Green Aurora Background */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <div className="hero-aurora-ribbon-a absolute -top-28 -left-1/4 h-[380px] sm:h-[460px] w-[95%] sm:w-[75%] rounded-full" />
-            <div className="hero-aurora-ribbon-b absolute -top-16 -right-1/4 h-[360px] sm:h-[440px] w-[90%] sm:w-[72%] rounded-full" />
-            <div className="hero-aurora-core absolute top-8 left-1/2 h-[300px] sm:h-[360px] w-[85%] sm:w-[60%] rounded-full" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#09090B]/30 to-[#09090B]" />
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-24">
-            <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
+        {/* Hero */}
+        <section className="border-b border-zinc-800">
+          <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Structured mathematics</p>
               <h1
-                className="text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-100 leading-[1.14]"
+                className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-zinc-100 sm:text-5xl lg:text-[56px]"
                 style={{ textWrap: 'balance' }}
               >
-                Master 100+ Fast <span className="text-emerald-400">Math Tricks</span> Without Reading Thick, Boring Textbooks
+                Build real fluency in mathematics.
               </h1>
-
-              <p className="mt-4 sm:mt-5 text-[15px] sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-                Every shortcut is taught in crisp 1–2 minute videos organized cleanly by topic.{' '}
-                {freeTricksCount > 0 ? (
-                  <>
-                    Try <span className="text-emerald-400 font-semibold">{freeTricksCount} free tricks</span> right now, then unlock lifetime access with{' '}
-                    <span className="text-zinc-200 font-semibold">pay-what-you-want USD support</span>.
-                  </>
-                ) : (
-                  <>
-                    Unlock every lesson forever with{' '}
-                    <span className="text-zinc-200 font-semibold">pay-what-you-want USD support</span>.
-                  </>
-                )}
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                Short, focused video lessons organised into clear modules. Every lesson ends with
+                an answer check, so you know you have understood a technique before you move on.
               </p>
+              {freeTricksCount > 0 && (
+                <p className="mt-3 max-w-xl text-sm text-zinc-500">
+                  Start with {freeTricksCount} free preview {freeTricksCount === 1 ? 'lesson' : 'lessons'} — no
+                  payment required.
+                </p>
+              )}
 
-              <div className="mt-7 sm:mt-8 flex w-full justify-center">
+              <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <button
                   type="button"
                   onClick={() => openAuthModal('/learn')}
-                  className="btn-emerald-glow inline-flex w-4/5 sm:w-[320px] items-center justify-center gap-2 rounded-full border border-emerald-500/50 bg-[#111217] px-8 py-3.5 text-sm sm:text-base font-semibold text-zinc-100 hover:bg-zinc-800/80 transition-colors text-center sm:whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
                 >
-                  <span>Try It Now →</span>
+                  <span>Start learning</span>
+                  <ArrowRight className="h-4 w-4" />
                 </button>
+                <a
+                  href="#tricks-list"
+                  className="inline-flex items-center justify-center gap-2 px-2 py-3 text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+                >
+                  View the curriculum
+                </a>
               </div>
-
-              {/* Dynamic Info Strip */}
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-zinc-400">
-                {displayTrickCount > 0 ? (
-                  <span className="tabular-nums">
-                    <strong className="font-mono text-zinc-100 mr-1">{displayTrickCount}</strong>
-                    video tricks
-                  </span>
-                ) : (
-                  <span className="text-zinc-200 font-medium">Short Video Lessons</span>
-                )}
-                <span className="text-zinc-700" aria-hidden="true">
-                  ·
-                </span>
-                <span className="font-medium text-emerald-400">Updated Daily</span>
-                <span className="text-zinc-700" aria-hidden="true">
-                  ·
-                </span>
-                <span>Pay in USD · Lifetime Access</span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  document
-                    .getElementById('tricks-list')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="group mt-7 inline-flex flex-col items-center gap-1.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-emerald-300 transition-colors cursor-pointer"
-              >
-                <span>Browse all math tricks</span>
-                <ArrowDown className="h-4 w-4 text-emerald-400 transition-transform duration-200 group-hover:translate-y-1" />
-              </button>
             </div>
+
+            {/* Curriculum outline */}
+            <aside
+              aria-label="Curriculum outline"
+              className="self-start rounded-xl border border-zinc-800 bg-[#111217] lg:col-span-5"
+            >
+              <div className="flex items-center justify-between border-b border-zinc-800 px-5 py-4">
+                <p className="text-sm font-semibold text-zinc-100">Curriculum outline</p>
+                <p className="font-mono text-xs tabular-nums text-zinc-500">
+                  {displayTrickCount > 0 ? `${displayTrickCount} lessons` : 'In preparation'}
+                </p>
+              </div>
+
+              {outlineModules.length === 0 ? (
+                <p className="px-5 py-8 text-sm text-zinc-500">
+                  New modules are being prepared.
+                </p>
+              ) : (
+                <ol className="divide-y divide-zinc-800">
+                  {outlineModules.map((cat, idx) => (
+                    <li key={cat.id} className="flex items-center gap-4 px-5 py-3.5">
+                      <span className="font-mono text-xs tabular-nums text-zinc-500">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-sm text-zinc-200">{cat.name}</span>
+                      <span className="font-mono text-xs tabular-nums text-zinc-500">
+                        {trickCountByCategory.get(cat.id) ?? 0}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {hiddenModuleCount > 0 && (
+                <p className="border-t border-zinc-800 px-5 py-3 text-xs text-zinc-500">
+                  + {hiddenModuleCount} more {hiddenModuleCount === 1 ? 'module' : 'modules'}
+                </p>
+              )}
+            </aside>
+          </div>
+
+          {/* Facts */}
+          <div className="border-t border-zinc-800">
+            <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-zinc-800 lg:grid-cols-4 lg:border-x lg:border-zinc-800">
+              {facts.map((fact) => (
+                <div key={fact.label} className="bg-[#09090B] px-4 py-6 sm:px-6">
+                  <dt className="text-xs text-zinc-500">{fact.label}</dt>
+                  <dd className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-zinc-100">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* 3. Dynamic Math Tricks Catalog */}
-        <section id="tricks-list" className="scroll-mt-16 border-b border-zinc-800/70 py-20">
+        {/* Method */}
+        <section id="method" className="scroll-mt-16 border-b border-zinc-800 py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Updated daily</span>
-                </p>
-                <h2
-                  className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100"
-                  style={{ textWrap: 'balance' }}
-                >
-                  Fast Math Tricks Ready to Master
-                </h2>
-                <p className="mt-2.5 text-base text-zinc-400 leading-relaxed">
-                  {freeTricksCount > 0 ? (
-                    <>
-                      Click any lesson marked{' '}
-                      <span className="text-emerald-400 font-semibold">Free Preview</span> to watch immediately &amp; test your answer. New lessons are{' '}
-                      <span className="text-emerald-400 font-medium">added every day</span>.
-                    </>
-                  ) : (
-                    <>
-                      Every lesson below unlocks permanently as soon as you sign in and support — new tricks are{' '}
-                      <span className="text-emerald-400 font-medium">added every day</span>.
-                    </>
-                  )}
-                </p>
-              </div>
+            <SectionHeader
+              eyebrow="Method"
+              title="One technique per lesson. Verified before you continue."
+              description="Short lessons keep the focus on a single idea. The answer checker turns watching into practice."
+            />
 
-              <div className="flex items-center gap-4 text-xs sm:text-sm text-zinc-400 tabular-nums shrink-0">
-                <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <Layers className="h-4 w-4 text-emerald-400" />
-                  {orderedCategories.length} Modules
-                </span>
-                <span className="text-zinc-700" aria-hidden="true">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <BookOpen className="h-4 w-4 text-emerald-400" />
-                  {orderedTricks.length} Video Tricks
-                </span>
-              </div>
-            </div>
+            <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-zinc-800 bg-zinc-800 md:grid-cols-3">
+              {METHOD_STEPS.map((step) => (
+                <li key={step.n} className="bg-[#111217] p-6 sm:p-8">
+                  <span className="font-mono text-xs tabular-nums text-emerald-400">{step.n}</span>
+                  <h3 className="mt-4 text-lg font-semibold text-zinc-100">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-            {/* Category Filter Bar */}
+        {/* Curriculum */}
+        <section id="tricks-list" className="scroll-mt-16 border-b border-zinc-800 py-16 sm:py-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <SectionHeader
+              eyebrow="Curriculum"
+              title="Every lesson, organised by module."
+              description={
+                freeTricksCount > 0
+                  ? 'Open any lesson marked Free preview to watch it and test the answer checker. New lessons are added daily.'
+                  : 'Every lesson unlocks permanently once you sign in and support the project. New lessons are added daily.'
+              }
+            />
+
+            {/* Module tabs */}
             {orderedCategories.length > 0 && (
               <div
                 role="tablist"
-                aria-label="Filter trick modules"
-                className="mt-8 flex items-center gap-2 overflow-x-auto pb-2"
+                aria-label="Filter lessons by module"
+                className="mt-10 flex items-center gap-6 overflow-x-auto border-b border-zinc-800"
               >
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeCategoryId === 'all'}
                   onClick={() => setActiveCategoryId('all')}
-                  className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`-mb-px shrink-0 whitespace-nowrap border-b-2 pb-3 text-sm font-medium transition-colors ${
                     activeCategoryId === 'all'
-                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
-                      : 'border border-zinc-800 bg-[#111217] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                      ? 'border-emerald-500 text-zinc-100'
+                      : 'border-transparent text-zinc-500 hover:text-zinc-300'
                   }`}
                 >
-                  All ({orderedTricks.length})
+                  All <span className="ml-1 font-mono text-xs tabular-nums">{orderedTricks.length}</span>
                 </button>
                 {orderedCategories.map((cat) => {
                   const count = trickCountByCategory.get(cat.id) ?? 0;
@@ -280,225 +326,123 @@ export function LandingPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveCategoryId(cat.id)}
-                      className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                      className={`-mb-px shrink-0 whitespace-nowrap border-b-2 pb-3 text-sm font-medium transition-colors ${
                         active
-                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
-                          : 'border border-zinc-800 bg-[#111217] text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+                          ? 'border-emerald-500 text-zinc-100'
+                          : 'border-transparent text-zinc-500 hover:text-zinc-300'
                       }`}
                     >
-                      {cat.name} ({count})
+                      {cat.name}{' '}
+                      <span className="ml-1 font-mono text-xs tabular-nums">{count}</span>
                     </button>
                   );
                 })}
               </div>
             )}
 
-            {/* Trick List Grid */}
+            {/* Lesson list */}
             {visibleTricks.length === 0 ? (
-              <div className="mt-6 rounded-2xl border border-zinc-800 bg-[#111217] p-10 text-center">
+              <div className="mt-8 rounded-xl border border-zinc-800 bg-[#111217] p-10 text-center">
                 <p className="text-sm font-medium text-zinc-300">
                   {orderedTricks.length === 0
-                    ? 'New math tricks are being prepared.'
-                    : 'No tricks available in this module yet.'}
+                    ? 'New lessons are being prepared.'
+                    : 'No lessons available in this module yet.'}
                 </p>
-                <p className="mt-1 text-xs text-zinc-500">
-                  Fresh math shortcuts are being added every day.
-                </p>
+                <p className="mt-1 text-xs text-zinc-500">New lessons are added every day.</p>
               </div>
             ) : (
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <ul className="divide-y divide-zinc-800 border-b border-zinc-800">
                 {visibleTricks.map((trick, idx) => {
                   const cat = categoryMap.get(trick.category_id);
                   const isFreePreview = Boolean(trick.is_free);
                   return (
-                    <button
-                      key={trick.id}
-                      type="button"
-                      data-testid={isFreePreview ? `free-trick-card-${trick.id}` : `locked-trick-card-${trick.id}`}
-                      onClick={() => {
-                        if (isFreePreview) {
-                          setPreviewTrick(trick);
-                        } else {
-                          openAuthModal('/learn');
+                    <li key={trick.id}>
+                      <button
+                        type="button"
+                        data-testid={
+                          isFreePreview ? `free-trick-card-${trick.id}` : `locked-trick-card-${trick.id}`
                         }
-                      }}
-                      className={`group flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all ${
-                        isFreePreview
-                          ? 'border-emerald-500/45 bg-emerald-500/[0.04] hover:border-emerald-400 hover:bg-emerald-500/[0.08]'
-                          : 'border-zinc-800/90 bg-[#111217] hover:border-emerald-500/40 hover:bg-zinc-900/80'
-                      }`}
-                    >
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-bold transition-colors tabular-nums ${
-                          isFreePreview
-                            ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                            : 'border-zinc-800 bg-[#09090B] text-zinc-400 group-hover:border-emerald-500/40 group-hover:text-emerald-400'
-                        }`}
+                        onClick={() => {
+                          if (isFreePreview) {
+                            setPreviewTrick(trick);
+                          } else {
+                            openAuthModal('/learn');
+                          }
+                        }}
+                        className="group grid w-full grid-cols-[2rem_1fr_auto] items-center gap-x-4 py-4 text-left transition-colors hover:bg-[#111217] sm:grid-cols-[3rem_1fr_auto_1.25rem] sm:px-3"
                       >
-                        {isFreePreview ? (
-                          <Play className="h-3.5 w-3.5 fill-emerald-300 ml-0.5" />
-                        ) : (
-                          String(idx + 1).padStart(2, '0')
-                        )}
-                      </span>
+                        <span className="font-mono text-xs tabular-nums text-zinc-500">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <p className="text-sm font-semibold text-zinc-100 leading-snug group-hover:text-white transition-colors">
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium leading-snug text-zinc-100 sm:text-[15px]">
                             {trick.title}
-                          </p>
-                          {isFreePreview && (
-                            <span className="inline-flex items-center rounded bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-zinc-950 whitespace-nowrap">
-                              Free Preview
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                          <span className="text-emerald-400/90 font-medium">
+                          </span>
+                          <span className="mt-0.5 block truncate text-xs text-zinc-500">
                             {cat?.name ?? 'Math Module'}
                           </span>
-                          <span aria-hidden="true" className="text-zinc-700">
-                            ·
-                          </span>
-                          {isFreePreview ? (
-                            <span className="font-medium text-emerald-300">
-                              Click to watch &amp; check your answer live
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-zinc-400">
-                              <Lock className="h-3 w-3 text-zinc-500" />
-                              Lifetime Access
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                        </span>
 
-                      <ArrowRight className="h-4 w-4 text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
-                    </button>
+                        {isFreePreview ? (
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-emerald-400">
+                            <Play className="h-3 w-3 fill-emerald-400" />
+                            Free preview
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-zinc-500">
+                            <Lock className="h-3 w-3" />
+                            Members
+                          </span>
+                        )}
+
+                        <ArrowRight className="hidden h-4 w-4 text-zinc-600 transition-all group-hover:translate-x-0.5 group-hover:text-emerald-400 sm:block" />
+                      </button>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             )}
-
-            {/* Inline Conversion Strip */}
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-[#111217] p-5 sm:p-6">
-              <div>
-                <p className="text-sm sm:text-base font-bold text-zinc-100">
-                  {displayTrickCount > 0
-                    ? `Ready to unlock all ${displayTrickCount} video tricks + daily updates?`
-                    : 'Ready to unlock every video trick + daily updates?'}
-                </p>
-                <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-                  Pay what you want in USD ($1 minimum) — one-time payment, lifetime access.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => openAuthModal('/learn')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Unlock Lifetime Access</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
           </div>
         </section>
 
-        {/* 4. Problem vs Solution */}
-        <section id="benefits" className="scroll-mt-16 border-b border-zinc-800/70 py-20">
+        {/* Access */}
+        <section className="border-b border-zinc-800 py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-emerald-400">Why MathTricks?</p>
-              <h2
-                className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100"
-                style={{ textWrap: 'balance' }}
-              >
-                Stop Wasting Hours on Long, Dry Textbook Chapters
-              </h2>
-              <p className="mt-3 text-base text-zinc-400 leading-relaxed">
-                See the difference between traditional textbook memorization and learning through curated short-form math shortcuts.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              {/* Old Way */}
-              <div className="rounded-2xl border border-zinc-800 bg-[#111217] p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-zinc-300">The Old Way (Heavy Textbooks)</h3>
-                    <BookOpen className="w-5 h-5 text-zinc-500" />
-                  </div>
-                  <p className="mt-1.5 text-sm text-zinc-500">
-                    Buried in walls of theory that take forever to apply.
-                  </p>
-
-                  <ul className="mt-6 space-y-4 text-sm text-zinc-400">
-                    <li className="flex items-start gap-3">
-                      <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                      <span>Hundreds of dense pages before you ever see a practical shortcut.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                      <span>Clunky formulas that are easy to blank out on under timed exams.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                      <span>Takes hours of reading just to master a single calculation pattern.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                      <span>Hard to review quickly on the go right before a test or interview.</span>
-                    </li>
-                  </ul>
-                </div>
+            <div className="grid gap-8 rounded-xl border border-zinc-800 bg-[#111217] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="eyebrow">Access</p>
+                <h2
+                  className="mt-3 text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Lifetime access, priced by you.
+                </h2>
+                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-zinc-400">
+                  Pay what you want in USD, starting from $1. One payment unlocks every lesson,
+                  including those added later. No subscription.
+                </p>
               </div>
-
-              {/* MathTricks Way */}
-              <div className="rounded-2xl border border-emerald-500/35 bg-[#111217] p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-zinc-100">The MathTricks Way</h3>
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                  </div>
-                  <p className="mt-1.5 text-sm text-emerald-400/90">
-                    Straight to the pattern, cleanly organized, and effortless to revisit anytime.
-                  </p>
-
-                  <ul className="mt-6 space-y-4 text-sm text-zinc-200">
-                    <li className="flex items-start gap-3">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Focused 1–2 minute videos that jump straight into worked examples.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Practical mental math &amp; algebra shortcuts built for exams and everyday speed.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Instant answer checker right beneath each video to lock in the technique.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Accessible anywhere on mobile, tablet, or desktop with Email or Google sign-in.</span>
-                    </li>
-                  </ul>
-                </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('/learn')}
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+                >
+                  <span>Unlock lifetime access</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 5. FAQ Accordion */}
-        <section id="faq" className="scroll-mt-16 py-20">
+        {/* FAQ */}
+        <section id="faq" className="scroll-mt-16 py-16 sm:py-24">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <div className="text-center">
-              <p className="text-sm font-semibold text-emerald-400">Frequently Asked Questions</p>
-              <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100">
-                Got Questions? We Have Answers
-              </h2>
-            </div>
+            <SectionHeader eyebrow="FAQ" title="Frequently asked questions" />
 
-            <div className="mt-10 divide-y divide-zinc-800 rounded-2xl border border-zinc-800 bg-[#111217]">
+            <div className="mt-10 divide-y divide-zinc-800 border-y border-zinc-800">
               {FAQ_ITEMS.map((item, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
@@ -507,21 +451,17 @@ export function LandingPage() {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4.5 text-left hover:bg-zinc-800/30 transition-colors"
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left"
                     >
-                      <span className="text-sm sm:text-base font-semibold text-zinc-100">
-                        {item.q}
-                      </span>
+                      <span className="text-sm font-medium text-zinc-100 sm:text-base">{item.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-emerald-400' : ''
+                        className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180 text-emerald-400' : 'text-zinc-500'
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 text-sm text-zinc-400 leading-relaxed">
-                        {item.a}
-                      </div>
+                      <div className="pb-6 pr-8 text-sm leading-relaxed text-zinc-400">{item.a}</div>
                     )}
                   </div>
                 );
@@ -531,34 +471,35 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* 6. Minimal Footer */}
-      <footer className="border-t border-zinc-800/80 bg-[#09090B] py-10 pb-20 sm:pb-10">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-4 sm:px-6">
+      {/* Footer */}
+      <footer className="border-t border-zinc-800 bg-[#09090B] py-10 pb-20 sm:pb-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
           <div>
             <BrandLogo to="/" />
-            <p className="mt-2 text-sm text-zinc-400">
-              Master fast math tricks through concise short videos — try free previews, unlock lifetime access in USD.
+            <p className="mt-2 max-w-sm text-sm text-zinc-500">
+              Structured math lessons in short videos. Try the free previews, then unlock lifetime
+              access in USD.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-5 text-sm">
+          <div className="flex flex-wrap items-center gap-6 text-sm">
             <Link
               to="/terms"
-              className="text-zinc-400 hover:text-zinc-200 transition-colors whitespace-nowrap"
+              className="whitespace-nowrap text-zinc-400 transition-colors hover:text-zinc-200"
             >
               Terms &amp; Conditions
             </Link>
             <button
               type="button"
               onClick={() => openAuthModal('/learn')}
-              className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap"
+              className="whitespace-nowrap font-medium text-emerald-400 transition-colors hover:text-emerald-300"
             >
-              Start Learning →
+              Start learning →
             </button>
           </div>
         </div>
       </footer>
 
-      {/* Interactive Free Trick Preview Modal */}
+      {/* Free lesson preview modal */}
       <TrickPreviewModal
         trick={previewTrick}
         categoryName={previewTrick ? categoryMap.get(previewTrick.category_id)?.name : undefined}
