@@ -20,7 +20,6 @@ export function AuthModal() {
     authModalOpen,
     authRedirectPath,
     setAuthModalOpen,
-    isLocalPreview,
     googleOAuthEnabled,
     signInWithEmail,
     signUpWithEmail,
@@ -55,7 +54,7 @@ export function AuthModal() {
 
   if (!authModalOpen) return null;
 
-  const showGoogleSection = isLocalPreview || googleOAuthEnabled;
+  const showGoogleSection = googleOAuthEnabled;
 
   async function handleCopyLink() {
     const ok = await copyTextToClipboard(window.location.href);
@@ -228,7 +227,7 @@ export function AuthModal() {
                   maxLength={60}
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Emma Carter"
+                  placeholder="Your name"
                   className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
@@ -352,11 +351,6 @@ export function AuthModal() {
           </>
         )}
 
-        {isLocalPreview && (
-          <p className="mt-4 text-center text-[11px] text-zinc-500">
-            Local Preview Mode: connect MONGODB_URI in Settings &gt; Secrets to enable live database persistence.
-          </p>
-        )}
       </div>
     </div>
   );

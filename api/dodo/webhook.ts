@@ -1,4 +1,4 @@
-import { handleDodoWebhook } from '../../server/dodoHandlers';
+import { handleDodoWebhook } from '../../server/dodoHandlers.ts';
 
 export const config = {
   api: {

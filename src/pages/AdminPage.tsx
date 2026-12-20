@@ -25,13 +25,11 @@ export function AdminPage() {
   const {
     user,
     loading,
-    isLocalPreview,
     categories,
     tricks,
     members,
     transactions,
     feedbacks,
-    switchPreviewRole,
   } = useApp();
 
   const [activeTab, setActiveTab] = useState<AdminTab>('tricks');
@@ -95,16 +93,6 @@ export function AdminPage() {
                 <ArrowLeft className="h-4 w-4" />
                 <span>{user ? 'Back to Learning Workspace' : 'Back to Home'}</span>
               </Link>
-
-              {isLocalPreview && (
-                <button
-                  type="button"
-                  onClick={() => switchPreviewRole('admin')}
-                  className="w-full rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
-                >
-                  Sign in as Admin (Local Preview Mode)
-                </button>
-              )}
             </div>
           </div>
         </main>

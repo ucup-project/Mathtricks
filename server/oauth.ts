@@ -17,9 +17,28 @@ const pendingStates = (globalOAuth.__mtOAuthPendingStates ??= new Map());
 export const STATE_COOKIE_NAME = 'oauth_state_nonce';
 export const SESSION_COOKIE_NAME = 'mt_session';
 
-export function getAppUrl(): string {
-  const raw = (process.env['APP_URL'] || 'http://localhost:3000').trim();
-  return raw.replace(/\/+$/, '');
+export function getAppUrl(req?: {
+  headers?: Record<string, string | string[] | undefined>;
+  secure?: boolean;
+}): string {
+  const configured = (process.env['APP_URL'] || '').trim();
+  if (configured && /^https?:\/\//i.test(configured)) {
+    return configured.replace(/\/+$/, '');
+  }
+
+  if (req?.headers) {
+    const fwdHost = req.headers['x-forwarded-host'] || req.headers['host'];
+    const fwdProto = req.headers['x-forwarded-proto'];
+    const host = Array.isArray(fwdHost) ? fwdHost[0] : fwdHost;
+    const proto = Array.isArray(fwdProto)
+      ? fwdProto[0]
+      : fwdProto || (req.secure ? 'https' : 'http');
+    if (host) {
+      return `${proto}://${host}`.replace(/\/+$/, '');
+    }
+  }
+
+  return 'http://localhost:3000';
 }
 
 export function getExpectedOrigin(): string {
@@ -53,8 +72,11 @@ export function isAllowedRequestOrigin(
   return false;
 }
 
-export function getRedirectUri(callbackPath = '/auth/callback'): string {
-  return `${getAppUrl()}${callbackPath}`;
+export function getRedirectUri(
+  callbackPath = '/auth/callback',
+  req?: { headers?: Record<string, string | string[] | undefined>; secure?: boolean }
+): string {
+  return `${getAppUrl(req)}${callbackPath}`;
 }
 
 function sha256Hex(value: string): string {

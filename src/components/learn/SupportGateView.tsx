@@ -37,7 +37,7 @@ export function SupportGateView({
   freeTricksCount = 0,
   onTryFreeTrick,
 }: SupportGateViewProps) {
-  const { user, categories, tricks, publicStats, isLocalPreview, startPayment } = useApp();
+  const { user, categories, tricks, publicStats, startPayment } = useApp();
   const [rawAmount, setRawAmount] = useState(String(RECOMMENDED_PRESET_AMOUNT));
   const [amountError, setAmountError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -90,16 +90,20 @@ export function SupportGateView({
 
           {/* Dynamic Social Proof Strip */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-zinc-300">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <Users className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-              <span className="font-mono font-bold text-white tabular-nums">
-                {publicStats.total_lifetime_members.toLocaleString('en-US')}+
-              </span>
-              <span className="text-zinc-400">learners worldwide</span>
-            </span>
-            <span className="text-zinc-700" aria-hidden="true">
-              ·
-            </span>
+            {publicStats.total_lifetime_members > 0 && (
+              <>
+                <span className="inline-flex items-center gap-1.5 font-medium">
+                  <Users className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  <span className="font-mono font-bold text-white tabular-nums">
+                    {publicStats.total_lifetime_members.toLocaleString('en-US')}+
+                  </span>
+                  <span className="text-zinc-400">learners worldwide</span>
+                </span>
+                <span className="text-zinc-700" aria-hidden="true">
+                  ·
+                </span>
+              </>
+            )}
             <span className="font-medium text-emerald-400">Updated Daily</span>
           </div>
         </div>
@@ -161,7 +165,7 @@ export function SupportGateView({
             </ul>
           </div>
 
-          <MobilePaymentGuide isLocalPreview={isLocalPreview} />
+          <MobilePaymentGuide />
 
           <button
             type="submit"

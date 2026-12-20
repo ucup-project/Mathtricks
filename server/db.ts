@@ -1,5 +1,4 @@
 import { MongoClient, type Collection, type Db } from 'mongodb';
-import { SEED_CATEGORIES, SEED_TRICKS } from '../src/data/seedData';
 import type {
   AppSettings,
   Category,
@@ -7,8 +6,8 @@ import type {
   Trick,
   UserFeedback,
   UserProgress,
-} from '../src/types';
-import type { UserDoc } from './auth';
+} from '../src/types/index.ts';
+import type { UserDoc } from './auth.ts';
 
 export interface AppSettingsDoc extends AppSettings {
   id: string;
@@ -82,7 +81,7 @@ export async function getDb(): Promise<Db> {
   const db = client.db(getMongoDbName());
 
   if (!globalMongo.__mtMongoInitialized) {
-    globalMongo.__mtMongoInitialized = ensureIndexesAndSeed(db).catch((err) => {
+    globalMongo.__mtMongoInitialized = ensureIndexes(db).catch((err) => {
       globalMongo.__mtMongoInitialized = undefined;
       throw err;
     });
@@ -105,7 +104,7 @@ export async function getCollections(): Promise<MongoCollections> {
   };
 }
 
-async function ensureIndexesAndSeed(db: Db): Promise<void> {
+async function ensureIndexes(db: Db): Promise<void> {
   const users = db.collection<UserDoc>('users');
   const categories = db.collection<Category>('categories');
   const tricks = db.collection<Trick>('tricks');
@@ -127,17 +126,6 @@ async function ensureIndexesAndSeed(db: Db): Promise<void> {
     userFeedback.createIndex({ created_at: -1 }),
     appSettings.createIndex({ id: 1 }, { unique: true }),
   ]);
-
-  // Idempotent initial catalog seed (only runs when categories collection is completely empty)
-  const existingCategories = await categories.countDocuments();
-  if (existingCategories === 0) {
-    await categories.insertMany(SEED_CATEGORIES, { ordered: false }).catch(() => {});
-  }
-
-  const existingTricks = await tricks.countDocuments();
-  if (existingTricks === 0) {
-    await tricks.insertMany(SEED_TRICKS, { ordered: false }).catch(() => {});
-  }
 
   const existingSettings = await appSettings.findOne({ id: 'default' });
   if (!existingSettings) {

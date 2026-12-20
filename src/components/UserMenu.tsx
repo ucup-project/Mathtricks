@@ -9,7 +9,7 @@ interface UserMenuProps {
 }
 
 export function UserMenu({ compact = false }: UserMenuProps) {
-  const { user, loading, isLocalPreview, openAuthModal, signOut, switchPreviewRole } = useApp();
+  const { user, loading, openAuthModal, signOut } = useApp();
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -53,68 +53,6 @@ export function UserMenu({ compact = false }: UserMenuProps) {
           <UserIcon className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{compact ? 'Sign In' : 'Sign In / Up'}</span>
         </button>
-
-        {isLocalPreview && (
-          <>
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-label="Preview account role switcher"
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#111217] px-2 sm:px-2.5 py-1.5 sm:py-2 text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Role</span>
-              <ChevronDown className="w-3.5 h-3.5" />
-            </button>
-
-            {open && (
-              <div
-                role="menu"
-                className="absolute right-0 top-full mt-2 w-60 rounded-xl border border-zinc-800 bg-[#111217] p-2 shadow-2xl z-50"
-              >
-                <p className="px-2.5 py-1.5 text-xs font-medium text-zinc-400">
-                  Local Preview — Choose Role
-                </p>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    switchPreviewRole('free');
-                    setOpen(false);
-                  }}
-                  className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm text-zinc-200 hover:bg-zinc-800/80 transition-colors"
-                >
-                  <span>Free User</span>
-                  <span className="text-xs text-zinc-400">Gate</span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    switchPreviewRole('lifetime');
-                    setOpen(false);
-                  }}
-                  className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm text-amber-300 hover:bg-zinc-800/80 transition-colors"
-                >
-                  <span>Lifetime Member</span>
-                  <span className="text-xs text-amber-400/80">All Tricks</span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    switchPreviewRole('admin');
-                    setOpen(false);
-                  }}
-                  className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm text-emerald-300 hover:bg-zinc-800/80 transition-colors"
-                >
-                  <span>Admin</span>
-                  <span className="text-xs text-emerald-400/80">/admin</span>
-                </button>
-              </div>
-            )}
-          </>
-        )}
       </div>
     );
   }
@@ -193,58 +131,6 @@ export function UserMenu({ compact = false }: UserMenuProps) {
               >
                 <span>Admin Dashboard</span>
               </Link>
-            </div>
-          )}
-
-          {isLocalPreview && (
-            <div className="border-t border-zinc-800/80 py-2 px-1">
-              <p className="px-2 pb-1.5 text-[11px] font-medium text-zinc-500">
-                Switch Role (Local Preview)
-              </p>
-              <div className="grid grid-cols-3 gap-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    switchPreviewRole('free');
-                    setOpen(false);
-                  }}
-                  className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${
-                    user.role === 'user' && !user.is_lifetime
-                      ? 'bg-zinc-800 text-zinc-100'
-                      : 'text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-200'
-                  }`}
-                >
-                  Free
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    switchPreviewRole('lifetime');
-                    setOpen(false);
-                  }}
-                  className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${
-                    user.role === 'user' && user.is_lifetime
-                      ? 'bg-amber-500/15 text-amber-300'
-                      : 'text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-200'
-                  }`}
-                >
-                  Lifetime
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    switchPreviewRole('admin');
-                    setOpen(false);
-                  }}
-                  className={`rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${
-                    user.role === 'admin'
-                      ? 'bg-emerald-500/15 text-emerald-300'
-                      : 'text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-200'
-                  }`}
-                >
-                  Admin
-                </button>
-              </div>
             </div>
           )}
 

@@ -1,10 +1,6 @@
 import { CreditCard, Globe } from 'lucide-react';
 
-interface MobilePaymentGuideProps {
-  isLocalPreview?: boolean;
-}
-
-export function MobilePaymentGuide({ isLocalPreview = false }: MobilePaymentGuideProps) {
+export function MobilePaymentGuide() {
   return (
     <div className="rounded-xl border border-zinc-800 bg-[#09090B]/90 p-3.5 space-y-3">
       <div className="flex items-start gap-2.5">
@@ -16,9 +12,7 @@ export function MobilePaymentGuide({ isLocalPreview = false }: MobilePaymentGuid
             Cards, Apple Pay, Google Pay &amp; Global Methods (USD)
           </p>
           <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
-            {isLocalPreview
-              ? 'Local Preview Mode — instant simulated USD Dodo Payments checkout for testing.'
-              : 'Pay securely worldwide in USD via Dodo Payments using Visa, Mastercard, Apple Pay, Google Pay, and local payment methods.'}
+            Pay securely worldwide in USD via Dodo Payments using Visa, Mastercard, Apple Pay, Google Pay, and local payment methods.
           </p>
         </div>
       </div>

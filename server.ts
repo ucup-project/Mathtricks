@@ -3,9 +3,8 @@ import http from 'node:http';
 import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
-import { handleDodoWebhook } from './server/dodoHandlers';
-import { registerApiRoutes } from './server/routes';
+import { handleDodoWebhook } from './server/dodoHandlers.ts';
+import { registerApiRoutes } from './server/routes.ts';
 
 async function startServer() {
   const app = express();
@@ -31,6 +30,7 @@ async function startServer() {
   registerApiRoutes(app);
 
   if (process.env['NODE_ENV'] !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const disableHmr = process.env['DISABLE_HMR'] === 'true';
     const vite = await createViteServer({
       server: {

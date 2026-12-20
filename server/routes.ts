@@ -8,8 +8,8 @@ import type {
   Transaction,
   Trick,
   UserFeedback,
-} from '../src/types';
-import { slugify } from '../src/utils/course';
+} from '../src/types/index.ts';
+import { slugify } from '../src/utils/course.ts';
 import {
   asSafeString,
   deriveDisplayName,
@@ -21,9 +21,9 @@ import {
   verifyPassword,
   verifySessionToken,
   type UserDoc,
-} from './auth';
-import { getCollections, isMongoConfigured } from './db';
-import { handleCreateDodoCheckout } from './dodoHandlers';
+} from './auth.ts';
+import { getCollections, isMongoConfigured } from './db.ts';
+import { handleCreateDodoCheckout } from './dodoHandlers.ts';
 import {
   SESSION_COOKIE_NAME,
   STATE_COOKIE_NAME,
@@ -33,7 +33,7 @@ import {
   getRedirectUri,
   isAllowedRequestOrigin,
   renderOAuthCallbackHtml,
-} from './oauth';
+} from './oauth.ts';
 
 const GOOGLE_AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -46,7 +46,7 @@ const VALID_FEEDBACK_STATUSES = new Set<FeedbackStatus>(['new', 'reviewed', 'res
 function isHttpsContext(req: Request): boolean {
   const fwdProto = req.headers['x-forwarded-proto'];
   const proto = Array.isArray(fwdProto) ? fwdProto[0] : fwdProto;
-  return Boolean(req.secure || proto === 'https' || getAppUrl().startsWith('https://'));
+  return Boolean(req.secure || proto === 'https' || getAppUrl(req).startsWith('https://'));
 }
 
 function getSessionCookieOptions(req: Request) {
@@ -56,6 +56,7 @@ function getSessionCookieOptions(req: Request) {
     secure,
     sameSite: (secure ? 'none' : 'lax') as 'none' | 'lax',
     path: '/',
+    partitioned: secure,
   };
 }
 
@@ -66,6 +67,7 @@ function getStateCookieOptions(req: Request) {
     secure,
     sameSite: (secure ? 'none' : 'lax') as 'none' | 'lax',
     path: '/auth/callback',
+    partitioned: secure,
   };
 }
 
@@ -149,7 +151,7 @@ function maskLockedTricks(tricks: Trick[], user: UserDoc | null): Trick[] {
   const canWatchAll = Boolean(user && (user.is_lifetime || user.role === 'admin'));
   if (canWatchAll) return tricks;
   return tricks.map((trick) =>
-    trick.is_free ? trick : { ...trick, youtube_url: '' }
+    trick.is_free ? trick : { ...trick, youtube_url: '', correct_answer: '' }
   );
 }
 
@@ -165,6 +167,13 @@ export function registerApiRoutes(app: Express): void {
   // -------------------------------------------------------------------------
   // Public Bootstrap & Health
   // -------------------------------------------------------------------------
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      ok: true,
+      dbConfigured: isMongoConfigured(),
+    });
+  });
+
   app.get('/api/bootstrap', async (req, res) => {
     const googleOAuthEnabled = Boolean(
       (process.env['GOOGLE_CLIENT_ID'] || '').trim() &&
@@ -175,11 +184,30 @@ export function registerApiRoutes(app: Express): void {
         (process.env['DODO_PAYMENTS_PRODUCT_ID'] || '').trim()
     );
 
+    const lifetimeFallback = Number(process.env['VITE_LIFETIME_PRICE']) || 9;
+    const originalFallback = Number(process.env['VITE_ORIGINAL_PRICE']) || 29;
+    const defaultSettings: AppSettings = {
+      original_price: originalFallback,
+      sale_price: lifetimeFallback,
+      discount_enabled: lifetimeFallback < originalFallback,
+      discount_end_at: null,
+      discount_label: 'Special Offer',
+    };
+
     if (!isMongoConfigured()) {
       res.json({
-        mode: 'local_preview',
+        dbConfigured: false,
         googleOAuthEnabled,
         dodoPaymentsEnabled,
+        categories: [],
+        tricks: [],
+        settings: defaultSettings,
+        publicStats: {
+          total_lifetime_members: 0,
+          total_tricks: 0,
+        },
+        user: null,
+        completedTrickIds: [],
       });
       return;
     }
@@ -209,8 +237,6 @@ export function registerApiRoutes(app: Express): void {
         completedTrickIds = progressRows.map((row) => String(row.trick_id));
       }
 
-      const lifetimeFallback = Number(process.env['VITE_LIFETIME_PRICE']) || 9;
-      const originalFallback = Number(process.env['VITE_ORIGINAL_PRICE']) || 29;
       const settings: AppSettings = settingsDoc
         ? {
             original_price: Number(settingsDoc.original_price) || originalFallback,
@@ -220,16 +246,10 @@ export function registerApiRoutes(app: Express): void {
             discount_label: String(settingsDoc.discount_label || 'Special Offer'),
             updated_at: settingsDoc.updated_at,
           }
-        : {
-            original_price: originalFallback,
-            sale_price: lifetimeFallback,
-            discount_enabled: lifetimeFallback < originalFallback,
-            discount_end_at: null,
-            discount_label: 'Special Offer',
-          };
+        : defaultSettings;
 
       res.json({
-        mode: 'mongodb',
+        dbConfigured: true,
         googleOAuthEnabled,
         dodoPaymentsEnabled,
         categories,
@@ -426,7 +446,7 @@ export function registerApiRoutes(app: Express): void {
 
     const params = new URLSearchParams({
       client_id: clientId,
-      redirect_uri: getRedirectUri('/auth/callback'),
+      redirect_uri: getRedirectUri('/auth/callback', req),
       response_type: 'code',
       scope: 'openid email profile',
       prompt: 'select_account',
@@ -472,7 +492,7 @@ export function registerApiRoutes(app: Express): void {
           client_id: (process.env['GOOGLE_CLIENT_ID'] || '').trim(),
           client_secret: (process.env['GOOGLE_CLIENT_SECRET'] || '').trim(),
           code,
-          redirect_uri: getRedirectUri('/auth/callback'),
+          redirect_uri: getRedirectUri('/auth/callback', req),
         }),
       });
 

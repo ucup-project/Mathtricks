@@ -18,7 +18,6 @@ export function CheckoutModal() {
     openAuthModal,
     user,
     loading,
-    isLocalPreview,
     startPayment,
   } = useApp();
 
@@ -151,7 +150,7 @@ export function CheckoutModal() {
               </span>
             </div>
 
-            <MobilePaymentGuide isLocalPreview={isLocalPreview} />
+            <MobilePaymentGuide />
 
             <button
               type="button"

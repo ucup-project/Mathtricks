@@ -4,10 +4,10 @@ import {
   getDodoApiBaseUrl,
   resolveDodoPaymentStatus,
   verifyDodoWebhookSignature,
-} from '../api/_lib/dodoSignature';
-import { verifySessionToken } from './auth';
-import { getCollections, isMongoConfigured } from './db';
-import { SESSION_COOKIE_NAME } from './oauth';
+} from '../api/_lib/dodoSignature.ts';
+import { verifySessionToken } from './auth.ts';
+import { getCollections, isMongoConfigured } from './db.ts';
+import { SESSION_COOKIE_NAME } from './oauth.ts';
 
 interface CreateCheckoutBody {
   amount?: number;

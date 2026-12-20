@@ -173,10 +173,14 @@ export function LandingPage() {
 
               {/* Dynamic Info Strip */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-zinc-400">
-                <span className="tabular-nums">
-                  <strong className="font-mono text-zinc-100 mr-1">{displayTrickCount}</strong>
-                  video tricks
-                </span>
+                {displayTrickCount > 0 ? (
+                  <span className="tabular-nums">
+                    <strong className="font-mono text-zinc-100 mr-1">{displayTrickCount}</strong>
+                    video tricks
+                  </span>
+                ) : (
+                  <span className="text-zinc-200 font-medium">Short Video Lessons</span>
+                )}
                 <span className="text-zinc-700" aria-hidden="true">
                   ·
                 </span>
@@ -297,7 +301,9 @@ export function LandingPage() {
             {visibleTricks.length === 0 ? (
               <div className="mt-6 rounded-2xl border border-zinc-800 bg-[#111217] p-10 text-center">
                 <p className="text-sm font-medium text-zinc-300">
-                  No tricks available in this module yet.
+                  {orderedTricks.length === 0
+                    ? 'New math tricks are being prepared.'
+                    : 'No tricks available in this module yet.'}
                 </p>
                 <p className="mt-1 text-xs text-zinc-500">
                   Fresh math shortcuts are being added every day.
@@ -382,7 +388,9 @@ export function LandingPage() {
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-zinc-800 bg-[#111217] p-5 sm:p-6">
               <div>
                 <p className="text-sm sm:text-base font-bold text-zinc-100">
-                  Ready to unlock all {displayTrickCount} video tricks + daily updates?
+                  {displayTrickCount > 0
+                    ? `Ready to unlock all ${displayTrickCount} video tricks + daily updates?`
+                    : 'Ready to unlock every video trick + daily updates?'}
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-zinc-400">
                   Pay what you want in USD ($1 minimum) — one-time payment, lifetime access.

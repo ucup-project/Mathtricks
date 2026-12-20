@@ -99,8 +99,6 @@ export interface UserFeedback {
 
 export type TrickFilterMode = 'all' | 'free' | 'completed';
 
-export type PreviewRolePreset = 'guest' | 'free' | 'lifetime' | 'admin';
-
 export interface ToastMessage {
   id: string;
   type: 'success' | 'error' | 'info';
