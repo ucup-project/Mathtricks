@@ -75,12 +75,12 @@ export function AdminPage() {
         </header>
 
         <main className="flex-1 flex items-center justify-center p-6">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-8 text-center">
+          <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#111217] p-8 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400">
               <ShieldAlert className="h-6 w-6" />
             </div>
             <h1 className="mt-4 text-xl font-bold text-zinc-100">Admin Access Required</h1>
-            <p className="mt-2 text-[15px] text-zinc-400 leading-relaxed">
+            <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
               The Admin Dashboard can only be accessed by accounts with{' '}
               <span className="font-mono text-zinc-200">role = &apos;admin&apos;</span>.
             </p>
@@ -88,7 +88,7 @@ export function AdminPage() {
             <div className="mt-6 flex flex-col gap-2.5">
               <Link
                 to={user ? '/learn' : '/'}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>{user ? 'Back to Learning Workspace' : 'Back to Home'}</span>
@@ -108,7 +108,7 @@ export function AdminPage() {
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <BrandLogo compactMobile />
             <span className="text-zinc-700 shrink-0">/</span>
-            <span className="text-[13px] sm:text-[15px] font-semibold text-zinc-200 truncate">
+            <span className="text-xs sm:text-sm font-semibold text-zinc-200 truncate">
               Admin Dashboard
             </span>
           </div>
@@ -116,7 +116,7 @@ export function AdminPage() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               to="/learn"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm px-3 py-2 text-[13px] font-semibold text-zinc-200 hover:border-zinc-700 hover:text-white transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111217] px-3 py-2 text-xs font-semibold text-zinc-200 hover:border-zinc-700 hover:text-white transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Learning Workspace</span>
@@ -131,7 +131,7 @@ export function AdminPage() {
           <h1 className="text-2xl font-bold tracking-tight text-zinc-100">
             MathTricks Overview &amp; Management
           </h1>
-          <p className="mt-1 text-[15px] text-zinc-400">
+          <p className="mt-1 text-sm text-zinc-400">
             Track member metrics, manage trick videos, module categories, USD Dodo Payments transactions, and user feedback.
           </p>
         </div>
@@ -141,54 +141,54 @@ export function AdminPage() {
           aria-label="Summary statistics"
           className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          <div className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5">
+          <div className="rounded-2xl border border-zinc-800 bg-[#111217] p-5">
             <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[13px] font-medium">Total Math Tricks</span>
+              <span className="text-xs font-medium">Total Math Tricks</span>
               <BookOpen className="h-4 w-4 text-emerald-400" />
             </div>
             <p className="mt-3 text-3xl font-bold text-zinc-100 font-mono tabular-nums">
               {kpis.totalTricks}
             </p>
-            <p className="mt-1.5 text-[13px] text-zinc-400">
+            <p className="mt-1.5 text-xs text-zinc-400">
               Fully unlocked with Pay-What-You-Want support
             </p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5">
+          <div className="rounded-2xl border border-zinc-800 bg-[#111217] p-5">
             <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[13px] font-medium">Module Categories</span>
+              <span className="text-xs font-medium">Module Categories</span>
               <FolderKanban className="h-4 w-4 text-zinc-400" />
             </div>
             <p className="mt-3 text-3xl font-bold text-zinc-100 font-mono tabular-nums">
               {kpis.totalCategories}
             </p>
-            <p className="mt-1.5 text-[13px] text-zinc-400">Active in the Learning Workspace</p>
+            <p className="mt-1.5 text-xs text-zinc-400">Active in the Learning Workspace</p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5">
+          <div className="rounded-2xl border border-zinc-800 bg-[#111217] p-5">
             <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[13px] font-medium">Registered Members</span>
+              <span className="text-xs font-medium">Registered Members</span>
               <Users className="h-4 w-4 text-amber-400" />
             </div>
             <p className="mt-3 text-3xl font-bold text-zinc-100 font-mono tabular-nums">
               {kpis.totalMembers}
             </p>
-            <p className="mt-1.5 text-[13px] text-zinc-400 tabular-nums">
+            <p className="mt-1.5 text-xs text-zinc-400 tabular-nums">
               <span className="text-amber-400 font-medium">
                 {kpis.lifetimeMembers} Lifetime Members
               </span>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5">
+          <div className="rounded-2xl border border-zinc-800 bg-[#111217] p-5">
             <div className="flex items-center justify-between text-zinc-400">
-              <span className="text-[13px] font-medium">Total Revenue (USD)</span>
+              <span className="text-xs font-medium">Total Revenue (USD)</span>
               <Wallet className="h-4 w-4 text-emerald-400" />
             </div>
             <p className="mt-3 text-2xl sm:text-3xl font-bold text-emerald-400 font-mono tabular-nums">
               {formatUsd(kpis.totalRevenue)}
             </p>
-            <p className="mt-1.5 text-[13px] text-zinc-400 tabular-nums">
+            <p className="mt-1.5 text-xs text-zinc-400 tabular-nums">
               From {kpis.paidTransactionsCount} paid transactions
             </p>
           </div>
@@ -205,7 +205,7 @@ export function AdminPage() {
             role="tab"
             aria-selected={activeTab === 'tricks'}
             onClick={() => setActiveTab('tricks')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'tricks'
                 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
                 : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent'
@@ -220,7 +220,7 @@ export function AdminPage() {
             role="tab"
             aria-selected={activeTab === 'categories'}
             onClick={() => setActiveTab('categories')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'categories'
                 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
                 : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent'
@@ -235,7 +235,7 @@ export function AdminPage() {
             role="tab"
             aria-selected={activeTab === 'transactions'}
             onClick={() => setActiveTab('transactions')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'transactions'
                 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
                 : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent'
@@ -250,7 +250,7 @@ export function AdminPage() {
             role="tab"
             aria-selected={activeTab === 'feedback'}
             onClick={() => setActiveTab('feedback')}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[15px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
               activeTab === 'feedback'
                 ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
                 : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100 border border-transparent'
