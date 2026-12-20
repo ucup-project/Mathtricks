@@ -20,7 +20,6 @@ export function AuthModal() {
     authModalOpen,
     authRedirectPath,
     setAuthModalOpen,
-    googleOAuthEnabled,
     signInWithEmail,
     signUpWithEmail,
     signInWithGoogle,
@@ -53,8 +52,6 @@ export function AuthModal() {
   }, [authModalOpen, setAuthModalOpen, submitting]);
 
   if (!authModalOpen) return null;
-
-  const showGoogleSection = googleOAuthEnabled;
 
   async function handleCopyLink() {
     const ok = await copyTextToClipboard(window.location.href);
@@ -314,41 +311,37 @@ export function AuthModal() {
         </div>
 
         {/* Secondary Method: Google OAuth Popup */}
-        {showGoogleSection && (
-          <>
-            <div className="my-5 flex items-center gap-3">
-              <div className="h-px flex-1 bg-zinc-800" />
-              <span className="text-[11px] font-medium text-zinc-500">or</span>
-              <div className="h-px flex-1 bg-zinc-800" />
-            </div>
+        <div className="my-5 flex items-center gap-3">
+          <div className="h-px flex-1 bg-zinc-800" />
+          <span className="text-[11px] font-medium text-zinc-500">or</span>
+          <div className="h-px flex-1 bg-zinc-800" />
+        </div>
 
-            {inAppInfo.isInAppBrowser ? (
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() => void handleCopyLink()}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
-                >
-                  <ExternalLink className="h-4 w-4 text-zinc-400" />
-                  <span>Copy Link to Sign In with Google in Chrome/Safari</span>
-                </button>
-                <p className="text-center text-[11px] text-zinc-500">
-                  Tap the three dots (⋮ / •••) in the corner and choose &ldquo;Open in Browser&rdquo;.
-                </p>
-              </div>
-            ) : (
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={() => void signInWithGoogle(authRedirectPath)}
-                data-testid="auth-google-btn"
-                className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-zinc-700 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-100 disabled:opacity-60 transition-colors"
-              >
-                <GoogleIcon className="h-4 w-4 shrink-0" />
-                <span>Continue with Google</span>
-              </button>
-            )}
-          </>
+        {inAppInfo.isInAppBrowser ? (
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => void handleCopyLink()}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#09090B] px-4 py-3 text-xs sm:text-sm font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
+            >
+              <ExternalLink className="h-4 w-4 text-zinc-400" />
+              <span>Copy Link to Sign In with Google in Chrome/Safari</span>
+            </button>
+            <p className="text-center text-[11px] text-zinc-500">
+              Tap the three dots (⋮ / •••) in the corner and choose &ldquo;Open in Browser&rdquo;.
+            </p>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={submitting}
+            onClick={() => void signInWithGoogle(authRedirectPath)}
+            data-testid="auth-google-btn"
+            className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-zinc-700 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 hover:bg-zinc-100 disabled:opacity-60 transition-colors"
+          >
+            <GoogleIcon className="h-4 w-4 shrink-0" />
+            <span>Continue with Google</span>
+          </button>
         )}
 
       </div>
