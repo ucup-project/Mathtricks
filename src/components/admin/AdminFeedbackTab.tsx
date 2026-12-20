@@ -72,18 +72,18 @@ export function AdminFeedbackTab() {
   return (
     <div className="space-y-6">
       {/* Header & Filter */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] p-5 sm:p-6">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-base font-bold text-zinc-100">
               User Feedback &amp; Support ({feedbacks.length})
             </h2>
-            <p className="mt-0.5 text-xs text-zinc-400">
+            <p className="mt-0.5 text-[13px] text-zinc-400">
               Messages submitted via the Feedback button in the bottom-right corner.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs tabular-nums">
+          <div className="flex flex-wrap items-center gap-3 text-[13px] tabular-nums">
             <span className="inline-flex items-center gap-1.5 text-amber-300 font-medium">
               <Clock className="h-3.5 w-3.5" />
               {counts.new} New
@@ -109,7 +109,7 @@ export function AdminFeedbackTab() {
                   key={status}
                   type="button"
                   onClick={() => setStatusFilter(status)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-colors ${
                     active
                       ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
                       : 'border border-zinc-800 bg-[#09090B] text-zinc-400 hover:text-zinc-200'
@@ -125,7 +125,7 @@ export function AdminFeedbackTab() {
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as 'all' | FeedbackCategory)}
             aria-label="Filter feedback by category"
-            className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-1.5 text-xs font-medium text-zinc-200 focus:border-emerald-500 focus:outline-none"
+            className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-1.5 text-[13px] font-medium text-zinc-200 focus:border-emerald-500 focus:outline-none"
           >
             <option value="all">All Categories</option>
             <option value="suggestion">Suggestion</option>
@@ -138,12 +138,12 @@ export function AdminFeedbackTab() {
 
       {/* Feedback List */}
       {filteredFeedbacks.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-800 bg-[#111217] px-6 py-12 text-center">
+        <div className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm px-6 py-12 text-center">
           <MessageSquare className="mx-auto h-8 w-8 text-zinc-600" />
-          <p className="mt-3 text-sm font-medium text-zinc-300">
+          <p className="mt-3 text-[15px] font-medium text-zinc-300">
             No feedback matches this filter yet.
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-[13px] text-zinc-400">
             New submissions from users will appear here automatically.
           </p>
         </div>
@@ -157,11 +157,11 @@ export function AdminFeedbackTab() {
             return (
               <article
                 key={item.id}
-                className="rounded-2xl border border-zinc-800 bg-[#111217] p-5 transition-colors hover:border-zinc-700"
+                className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5 transition-colors hover:border-zinc-700"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px]">
                       <span className={`inline-flex items-center gap-1 font-semibold ${catMeta.color}`}>
                         <CatIcon className="h-3.5 w-3.5" />
                         {catMeta.label}
@@ -177,11 +177,11 @@ export function AdminFeedbackTab() {
                         </>
                       )}
                       <span className="text-zinc-700">·</span>
-                      <span className="font-mono text-[11px] text-zinc-500">
+                      <span className="font-mono text-xs text-zinc-400">
                         {item.page_path || '/'}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11px] text-zinc-500 tabular-nums">
+                    <p className="mt-1 text-xs text-zinc-400 tabular-nums">
                       {formatDate(item.created_at)}
                     </p>
                   </div>
@@ -193,15 +193,15 @@ export function AdminFeedbackTab() {
                         void updateFeedbackStatus(item.id, e.target.value as FeedbackStatus)
                       }
                       aria-label={`Change feedback status from ${item.sender_name || 'Visitor'}`}
-                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold focus:outline-none ${statusMeta.border} ${statusMeta.bg} ${statusMeta.color}`}
+                      className={`rounded-lg border px-2.5 py-1.5 text-[13px] font-semibold focus:outline-none ${statusMeta.border} ${statusMeta.bg} ${statusMeta.color}`}
                     >
-                      <option value="new" className="bg-[#111217] text-amber-300">
+                      <option value="new" className="bg-[#111217]/75 backdrop-blur-sm text-amber-300">
                         New
                       </option>
-                      <option value="reviewed" className="bg-[#111217] text-sky-300">
+                      <option value="reviewed" className="bg-[#111217]/75 backdrop-blur-sm text-sky-300">
                         Reviewed
                       </option>
-                      <option value="resolved" className="bg-[#111217] text-emerald-300">
+                      <option value="resolved" className="bg-[#111217]/75 backdrop-blur-sm text-emerald-300">
                         Resolved
                       </option>
                     </select>
@@ -210,14 +210,14 @@ export function AdminFeedbackTab() {
                       type="button"
                       onClick={() => void deleteFeedback(item.id)}
                       aria-label="Delete feedback"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-[#09090B] text-zinc-500 hover:border-rose-500/40 hover:text-rose-400 transition-colors"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-800 bg-[#09090B] text-zinc-400 hover:border-rose-500/40 hover:text-rose-400 transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
 
-                <p className="mt-3 whitespace-pre-wrap text-sm text-zinc-200 leading-relaxed">
+                <p className="mt-3 whitespace-pre-wrap text-[15px] text-zinc-200 leading-relaxed">
                   {item.message}
                 </p>
               </article>

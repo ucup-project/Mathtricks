@@ -49,9 +49,9 @@ export function AdminCategoriesTab() {
   return (
     <div className="space-y-6">
       {/* Add New Category */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] p-6">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-6">
         <h2 className="text-base font-bold text-zinc-100">Add New Module Category</h2>
-        <p className="mt-0.5 text-xs text-zinc-400">
+        <p className="mt-0.5 text-[13px] text-zinc-400">
           Categories appear as collapsible module groups on the Learning Workspace and Landing Page.
         </p>
 
@@ -63,11 +63,11 @@ export function AdminCategoriesTab() {
             placeholder="e.g. Logarithms & Exponents"
             aria-label="New module category name"
             required
-            className="flex-1 rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+            className="flex-1 rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap"
           >
             <Plus className="h-4 w-4" />
             <span>Add Category</span>
@@ -76,7 +76,7 @@ export function AdminCategoriesTab() {
       </section>
 
       {/* Category List */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] overflow-hidden">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm overflow-hidden">
         <div className="border-b border-zinc-800 px-6 py-4">
           <h2 className="text-base font-bold text-zinc-100">
             Module Categories &amp; Order ({orderedCategories.length})
@@ -95,7 +95,7 @@ export function AdminCategoriesTab() {
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-4 hover:bg-zinc-800/20 transition-colors"
               >
                 <div className="flex items-center gap-4 min-w-0 flex-1">
-                  <span className="font-mono text-xs text-zinc-500 w-6 shrink-0 tabular-nums">
+                  <span className="font-mono text-[13px] text-zinc-400 w-6 shrink-0 tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
 
@@ -106,7 +106,7 @@ export function AdminCategoriesTab() {
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         aria-label={`Rename category ${cat.name}`}
-                        className="flex-1 rounded-lg border border-emerald-500/50 bg-[#09090B] px-3 py-1.5 text-sm text-zinc-100 focus:outline-none"
+                        className="flex-1 rounded-lg border border-emerald-500/50 bg-[#09090B] px-3 py-1.5 text-[15px] text-zinc-100 focus:outline-none"
                       />
                       <button
                         type="button"
@@ -127,8 +127,8 @@ export function AdminCategoriesTab() {
                     </div>
                   ) : (
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-zinc-100 truncate">{cat.name}</p>
-                      <p className="text-xs text-zinc-500 tabular-nums mt-0.5">
+                      <p className="text-[15px] font-semibold text-zinc-100 truncate">{cat.name}</p>
+                      <p className="text-[13px] text-zinc-400 tabular-nums mt-0.5">
                         <span className="font-mono">{cat.slug}</span>
                         <span className="mx-1.5">·</span>
                         <span>
@@ -167,7 +167,7 @@ export function AdminCategoriesTab() {
                         setEditName(cat.name);
                       }}
                       aria-label={`Edit category ${cat.name}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-[13px] font-medium text-zinc-300 hover:text-white transition-colors"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       <span>Edit</span>
@@ -177,7 +177,7 @@ export function AdminCategoriesTab() {
                   {isConfirming ? (
                     <div className="flex items-center gap-1.5">
                       {trickCount > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-300">
+                        <span className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5 text-[13px] text-amber-300">
                           <AlertTriangle className="h-3.5 w-3.5" />
                           <span>
                             Still has {trickCount} {trickCount === 1 ? 'trick' : 'tricks'}
@@ -190,7 +190,7 @@ export function AdminCategoriesTab() {
                             await deleteCategory(cat.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="rounded-lg bg-rose-500 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-400"
+                          className="rounded-lg bg-rose-500 px-2.5 py-1.5 text-[13px] font-semibold text-white hover:bg-rose-400"
                         >
                           Delete
                         </button>
@@ -198,7 +198,7 @@ export function AdminCategoriesTab() {
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="rounded-lg border border-zinc-700 px-2 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800"
+                        className="rounded-lg border border-zinc-700 px-2 py-1.5 text-[13px] text-zinc-300 hover:bg-zinc-800"
                       >
                         Close
                       </button>
@@ -208,7 +208,7 @@ export function AdminCategoriesTab() {
                       type="button"
                       onClick={() => setConfirmDeleteId(cat.id)}
                       aria-label={`Delete category ${cat.name}`}
-                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-xs font-medium text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-colors"
+                      className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-[13px] font-medium text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Delete</span>

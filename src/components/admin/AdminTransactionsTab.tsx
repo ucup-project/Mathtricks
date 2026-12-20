@@ -61,18 +61,18 @@ export function AdminTransactionsTab() {
   return (
     <div className="space-y-8">
       {/* Revenue Performance by UTM Source */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] p-5 sm:p-6">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4">
           <div>
             <h2 className="inline-flex items-center gap-2 text-base font-bold text-zinc-100">
               <BarChart3 className="h-4 w-4 text-emerald-400" />
               <span>Revenue by Traffic Source (UTM)</span>
             </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-[13px] text-zinc-400 mt-0.5">
               Track paid USD conversions across Instagram, TikTok, YouTube, referrals, and direct visits.
             </p>
           </div>
-          <div className="flex items-center gap-3 text-xs text-zinc-400 tabular-nums">
+          <div className="flex items-center gap-3 text-[13px] text-zinc-400 tabular-nums">
             <span>
               Paid Transactions:{' '}
               <strong className="font-mono text-zinc-100">{utmSummary.totalPaidCount}</strong>
@@ -81,7 +81,7 @@ export function AdminTransactionsTab() {
         </div>
 
         {utmSummary.sources.length === 0 ? (
-          <p className="mt-4 text-xs text-zinc-500">
+          <p className="mt-4 text-[13px] text-zinc-400">
             No paid transactions yet to calculate UTM source performance.
           </p>
         ) : (
@@ -97,15 +97,15 @@ export function AdminTransactionsTab() {
                   className="rounded-xl border border-zinc-800/90 bg-[#09090B] p-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-zinc-200">{src.label}</span>
-                    <span className="font-mono text-[11px] font-semibold text-emerald-400 tabular-nums">
+                    <span className="text-[13px] font-bold text-zinc-200">{src.label}</span>
+                    <span className="font-mono text-xs font-semibold text-emerald-400 tabular-nums">
                       {share}%
                     </span>
                   </div>
                   <p className="mt-2 text-lg font-extrabold font-mono text-zinc-100 tabular-nums">
                     {formatUsd(src.revenue)}
                   </p>
-                  <p className="mt-1 text-[11px] text-zinc-500 tabular-nums">
+                  <p className="mt-1 text-xs text-zinc-400 tabular-nums">
                     {src.count} {src.count === 1 ? 'paid transaction' : 'paid transactions'}
                   </p>
                   <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
@@ -122,20 +122,20 @@ export function AdminTransactionsTab() {
       </section>
 
       {/* Dodo Payments Transactions History Table */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] overflow-hidden">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm overflow-hidden">
         <div className="border-b border-zinc-800 px-6 py-4">
           <h2 className="text-base font-bold text-zinc-100">
             Dodo Payments History ({transactions.length})
           </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-[13px] text-zinc-400 mt-0.5">
             Transactions update automatically via Dodo Payments webhook when USD payments settle.
           </p>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-[15px]">
             <thead>
-              <tr className="border-b border-zinc-800 bg-[#09090B]/60 text-xs font-semibold text-zinc-400">
+              <tr className="border-b border-zinc-800 bg-[#09090B]/60 text-[13px] font-semibold text-zinc-400">
                 <th className="px-5 py-3">Order ID</th>
                 <th className="px-4 py-3">Name &amp; Email</th>
                 <th className="px-4 py-3">UTM Source</th>
@@ -148,7 +148,7 @@ export function AdminTransactionsTab() {
             <tbody className="divide-y divide-zinc-800/70">
               {transactions.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center text-sm text-zinc-500">
+                  <td colSpan={7} className="px-5 py-10 text-center text-[15px] text-zinc-400">
                     No transactions recorded yet.
                   </td>
                 </tr>
@@ -163,38 +163,38 @@ export function AdminTransactionsTab() {
 
                   return (
                     <tr key={tx.id} className="hover:bg-zinc-800/25 transition-colors">
-                      <td className="px-5 py-3.5 font-mono text-xs text-zinc-200 whitespace-nowrap">
+                      <td className="px-5 py-3.5 font-mono text-[13px] text-zinc-200 whitespace-nowrap">
                         {tx.order_id}
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="text-sm font-medium text-zinc-100">
+                        <p className="text-[15px] font-medium text-zinc-100">
                           {tx.user_name ?? 'Member'}
                         </p>
-                        <p className="text-xs text-zinc-400">{tx.user_email ?? '-'}</p>
+                        <p className="text-[13px] text-zinc-400">{tx.user_email ?? '-'}</p>
                       </td>
-                      <td className="px-4 py-3.5 text-xs whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[13px] whitespace-nowrap">
                         <span className="font-semibold text-zinc-200">
                           {formatUtmSourceLabel(tx.utm_source)}
                         </span>
                         {tx.utm_campaign && (
-                          <span className="block text-[11px] font-mono text-zinc-500 truncate max-w-[160px]">
+                          <span className="block text-xs font-mono text-zinc-400 truncate max-w-[160px]">
                             {tx.utm_campaign}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-zinc-300 whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[13px] text-zinc-300 whitespace-nowrap">
                         {tx.payment_type
                           ? PAYMENT_LABEL[tx.payment_type] ?? tx.payment_type
                           : '-'}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold text-zinc-100 tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-right font-mono text-[13px] font-semibold text-zinc-100 tabular-nums whitespace-nowrap">
                         {formatUsd(tx.amount)}
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-zinc-400 tabular-nums whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[13px] text-zinc-400 tabular-nums whitespace-nowrap">
                         {formatDate(tx.created_at)}
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
-                        <span className={`text-xs font-semibold uppercase ${statusStyle}`}>
+                        <span className={`text-[13px] font-semibold uppercase ${statusStyle}`}>
                           {tx.status}
                         </span>
                       </td>
@@ -208,20 +208,20 @@ export function AdminTransactionsTab() {
       </section>
 
       {/* Member Management Table */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] overflow-hidden">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm overflow-hidden">
         <div className="border-b border-zinc-800 px-6 py-4">
           <h2 className="text-base font-bold text-zinc-100">
             Member Management ({members.length})
           </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-[13px] text-zinc-400 mt-0.5">
             Admins can manually grant or revoke Lifetime Member access for any user.
           </p>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-[15px]">
             <thead>
-              <tr className="border-b border-zinc-800 bg-[#09090B]/60 text-xs font-semibold text-zinc-400">
+              <tr className="border-b border-zinc-800 bg-[#09090B]/60 text-[13px] font-semibold text-zinc-400">
                 <th className="px-5 py-3">Member</th>
                 <th className="px-4 py-3">Role</th>
                 <th className="px-4 py-3">Access Status</th>
@@ -232,17 +232,17 @@ export function AdminTransactionsTab() {
               {members.map((member) => (
                 <tr key={member.id} className="hover:bg-zinc-800/25 transition-colors">
                   <td className="px-5 py-3.5">
-                    <p className="text-sm font-medium text-zinc-100">{member.full_name}</p>
-                    <p className="text-xs text-zinc-400">{member.email}</p>
+                    <p className="text-[15px] font-medium text-zinc-100">{member.full_name}</p>
+                    <p className="text-[13px] text-zinc-400">{member.email}</p>
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap">
                     {member.role === 'admin' ? (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-400">
                         <ShieldCheck className="h-3.5 w-3.5" />
                         Admin
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
+                      <span className="inline-flex items-center gap-1.5 text-[13px] text-zinc-400">
                         <UserIcon className="h-3.5 w-3.5" />
                         User
                       </span>
@@ -250,22 +250,22 @@ export function AdminTransactionsTab() {
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap">
                     {member.is_lifetime ? (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400">
+                      <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-amber-400">
                         <Crown className="h-3.5 w-3.5" />
                         Lifetime
                       </span>
                     ) : (
-                      <span className="text-xs text-zinc-400">Free</span>
+                      <span className="text-[13px] text-zinc-400">Free</span>
                     )}
                   </td>
                   <td className="px-4 py-3.5 text-right whitespace-nowrap">
                     {member.role === 'admin' ? (
-                      <span className="text-xs text-zinc-500">Full Admin Access</span>
+                      <span className="text-[13px] text-zinc-400">Full Admin Access</span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => void toggleMemberLifetime(member.id, !member.is_lifetime)}
-                        className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-colors ${
                           member.is_lifetime
                             ? 'border border-zinc-700 bg-[#09090B] text-zinc-300 hover:bg-zinc-800'
                             : 'bg-amber-400/15 border border-amber-400/30 text-amber-300 hover:bg-amber-400/25'

@@ -115,12 +115,12 @@ export function AdminPricingTab() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Pricing & Countdown Settings Form */}
-      <section className="lg:col-span-7 min-w-0 rounded-2xl border border-zinc-800 bg-[#111217] p-5 sm:p-6">
+      <section className="lg:col-span-7 min-w-0 rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5 sm:p-6">
         <div className="border-b border-zinc-800 pb-4">
           <h2 className="text-lg font-bold text-zinc-100">
             Pricing &amp; Promo Settings (USD)
           </h2>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-[13px] text-zinc-400">
             Updates sync immediately to the Landing Page, Learning Workspace, and Dodo Payments USD checkout.
           </p>
         </div>
@@ -131,7 +131,7 @@ export function AdminPricingTab() {
             <div>
               <label
                 htmlFor="pricing-original"
-                className="block text-xs font-semibold text-zinc-300 mb-1.5"
+                className="block text-[13px] font-semibold text-zinc-300 mb-1.5"
               >
                 Regular Price (USD $) <span className="text-rose-400">*</span>
               </label>
@@ -143,9 +143,9 @@ export function AdminPricingTab() {
                 required
                 value={originalPrice}
                 onChange={(e) => setOriginalPrice(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono tabular-nums text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] font-mono tabular-nums text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
               />
-              <p className="mt-1 text-[11px] text-zinc-500">
+              <p className="mt-1 text-xs text-zinc-400">
                 Shown as the strikethrough price during a promo, or as the standard price otherwise.
               </p>
             </div>
@@ -153,7 +153,7 @@ export function AdminPricingTab() {
             <div>
               <label
                 htmlFor="pricing-sale"
-                className="block text-xs font-semibold text-zinc-300 mb-1.5"
+                className="block text-[13px] font-semibold text-zinc-300 mb-1.5"
               >
                 Promo Price (USD $) <span className="text-rose-400">*</span>
               </label>
@@ -165,9 +165,9 @@ export function AdminPricingTab() {
                 required
                 value={salePrice}
                 onChange={(e) => setSalePrice(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono tabular-nums text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] font-mono tabular-nums text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
               />
-              <p className="mt-1 text-[11px] text-zinc-500">
+              <p className="mt-1 text-xs text-zinc-400">
                 Active USD checkout amount charged via Dodo Payments while the promo is live.
               </p>
             </div>
@@ -178,11 +178,11 @@ export function AdminPricingTab() {
             <div>
               <label
                 htmlFor="pricing-discount-enabled"
-                className="text-sm font-semibold text-zinc-100 cursor-pointer"
+                className="text-[15px] font-semibold text-zinc-100 cursor-pointer"
               >
                 Enable Promo Discount &amp; Countdown
               </label>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-[13px] text-zinc-400">
                 When turned off or once the countdown expires, pricing reverts to the Regular Price.
               </p>
             </div>
@@ -199,7 +199,7 @@ export function AdminPricingTab() {
           <div>
             <label
               htmlFor="pricing-discount-label"
-              className="block text-xs font-semibold text-zinc-300 mb-1.5"
+              className="block text-[13px] font-semibold text-zinc-300 mb-1.5"
             >
               Landing Page Promo Label
             </label>
@@ -210,7 +210,7 @@ export function AdminPricingTab() {
               value={discountLabel}
               onChange={(e) => setDiscountLabel(e.target.value)}
               placeholder="e.g. Special Offer, Weekend Flash Sale"
-              className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+              className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
             />
           </div>
 
@@ -219,7 +219,7 @@ export function AdminPricingTab() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <label
                 htmlFor="pricing-discount-end"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-200"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-zinc-200"
               >
                 <CalendarClock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                 <span>Promo Countdown Deadline</span>
@@ -228,7 +228,7 @@ export function AdminPricingTab() {
                 <button
                   type="button"
                   onClick={() => setDiscountEndLocal('')}
-                  className="text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors whitespace-nowrap"
+                  className="text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition-colors whitespace-nowrap"
                 >
                   No Deadline
                 </button>
@@ -241,19 +241,19 @@ export function AdminPricingTab() {
                 type="datetime-local"
                 value={discountEndLocal}
                 onChange={(e) => setDiscountEndLocal(e.target.value)}
-                className="block w-full max-w-full min-w-0 box-border appearance-none rounded-xl border border-zinc-800 bg-[#111217] px-3 py-2.5 text-sm font-mono text-zinc-100 focus:border-emerald-500/60 focus:outline-none [color-scheme:dark]"
+                className="block w-full max-w-full min-w-0 box-border appearance-none rounded-xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm px-3 py-2.5 text-[15px] font-mono text-zinc-100 focus:border-emerald-500/60 focus:outline-none [color-scheme:dark]"
               />
             </div>
 
             <div>
-              <p className="text-[11px] text-zinc-500 mb-2">Quick set from now:</p>
+              <p className="text-xs text-zinc-400 mb-2">Quick set from now:</p>
               <div className="flex flex-wrap gap-2">
                 {DURATION_PRESETS.map((preset) => (
                   <button
                     key={preset.label}
                     type="button"
                     onClick={() => applyDurationPreset(preset.hours)}
-                    className="rounded-lg border border-zinc-800 bg-[#111217] px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-400/40 hover:text-amber-300 transition-colors"
+                    className="rounded-lg border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm px-3 py-1.5 text-[13px] font-semibold text-zinc-200 hover:border-amber-400/40 hover:text-amber-300 transition-colors"
                   >
                     {preset.label}
                   </button>
@@ -263,7 +263,7 @@ export function AdminPricingTab() {
           </div>
 
           {formError && (
-            <p role="alert" className="text-sm font-medium text-rose-400">
+            <p role="alert" className="text-[15px] font-medium text-rose-400">
               {formError}
             </p>
           )}
@@ -272,7 +272,7 @@ export function AdminPricingTab() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
             >
               <Save className="h-4 w-4" />
               <span>{saving ? 'Saving...' : 'Save Pricing Settings'}</span>
@@ -281,7 +281,7 @@ export function AdminPricingTab() {
             <button
               type="button"
               onClick={handleResetDraft}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-900 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#09090B] px-4 py-2.5 text-[13px] font-semibold text-zinc-300 hover:bg-zinc-900 transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -291,14 +291,14 @@ export function AdminPricingTab() {
       </section>
 
       {/* Live Landing Page Preview */}
-      <aside className="lg:col-span-5 min-w-0 rounded-2xl border border-zinc-800 bg-[#111217] p-5 sm:p-6">
+      <aside className="lg:col-span-5 min-w-0 rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-4">
           <div className="flex items-center gap-2 min-w-0">
             <Tag className="h-4 w-4 text-emerald-400 shrink-0" />
-            <h3 className="text-sm font-bold text-zinc-100 truncate">Live Price Preview</h3>
+            <h3 className="text-[15px] font-bold text-zinc-100 truncate">Live Price Preview</h3>
           </div>
           <span
-            className={`text-xs font-semibold shrink-0 ${
+            className={`text-[13px] font-semibold shrink-0 ${
               draftPricing.discountActive ? 'text-amber-400' : 'text-zinc-400'
             }`}
           >
@@ -308,21 +308,21 @@ export function AdminPricingTab() {
 
         <div className="mt-5 rounded-xl border border-zinc-800 bg-[#09090B] p-4 sm:p-5 text-center">
           {draftPricing.discountActive ? (
-            <p className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 font-mono tabular-nums">
+            <p className="inline-flex flex-wrap items-center justify-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-amber-400 font-mono tabular-nums">
               <Percent className="h-3.5 w-3.5 shrink-0" />
               <span>
                 {draftPricing.discountLabel} · Save {draftPricing.discountPercent}%
               </span>
             </p>
           ) : (
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <p className="text-[13px] font-semibold uppercase tracking-wider text-emerald-400">
               Lifetime Access · One-Time Payment
             </p>
           )}
 
           <div className="mt-3 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
             {draftPricing.discountActive && (
-              <span className="text-base text-zinc-500 line-through font-mono tabular-nums">
+              <span className="text-base text-zinc-400 line-through font-mono tabular-nums">
                 {formatUsd(draftPricing.originalPrice)}
               </span>
             )}
@@ -332,7 +332,7 @@ export function AdminPricingTab() {
           </div>
 
           {draftPricing.discountActive && (
-            <p className="mt-1.5 text-xs text-emerald-400 font-medium tabular-nums">
+            <p className="mt-1.5 text-[13px] text-emerald-400 font-medium tabular-nums">
               Save {formatUsd(draftPricing.savings)} off the regular price
             </p>
           )}
@@ -344,13 +344,13 @@ export function AdminPricingTab() {
             )}
 
           {discountEnabled && draftPricing.countdown.hasDeadline && draftPricing.countdown.expired && (
-            <div className="mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+            <div className="mt-4 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[13px] text-rose-300">
               The countdown deadline has already passed. Pick a future date or click a quick preset (+24 Hours / +3 Days).
             </div>
           )}
         </div>
 
-        <div className="mt-5 space-y-2.5 text-xs text-zinc-400">
+        <div className="mt-5 space-y-2.5 text-[13px] text-zinc-400">
           <div className="flex items-start gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
             <span>

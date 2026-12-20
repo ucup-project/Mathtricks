@@ -184,7 +184,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
               <h2 id="sheet-import-title" className="text-base sm:text-lg font-bold text-zinc-100">
                 Bulk Import Tricks from Spreadsheet
               </h2>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-0.5 text-[13px] text-zinc-400">
                 Download the official template, fill in your tricks in Excel or Google Sheets, then upload or paste to import in bulk.
               </p>
             </div>
@@ -205,10 +205,10 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
           <div className="rounded-xl border border-zinc-800 bg-[#09090B] p-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                <p className="text-[13px] font-bold uppercase tracking-wider text-emerald-400">
                   Step 1 · Use the Official Template
                 </p>
-                <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
+                <p className="mt-1 text-[13px] text-zinc-400 leading-relaxed">
                   Template columns: <span className="font-mono text-zinc-200">Trick Title</span>,{' '}
                   <span className="font-mono text-zinc-200">Category</span>,{' '}
                   <span className="font-mono text-zinc-200">YouTube URL</span>,{' '}
@@ -221,7 +221,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                 <button
                   type="button"
                   onClick={downloadTemplateXlsx}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-[13px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors whitespace-nowrap"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Excel Template (.xlsx)</span>
@@ -229,7 +229,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                 <button
                   type="button"
                   onClick={downloadTemplateCsv}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#111217] px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-[#111217] px-3 py-2 text-[13px] font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors whitespace-nowrap"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>CSV Template (.csv)</span>
@@ -241,14 +241,14 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
           {/* Step 2: Upload File or Paste from Sheet */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-zinc-300">
+              <p className="text-[13px] font-bold uppercase tracking-wider text-zinc-300">
                 Step 2 · Load Spreadsheet Data
               </p>
               <div className="inline-flex rounded-lg border border-zinc-800 bg-[#09090B] p-0.5">
                 <button
                   type="button"
                   onClick={() => setInputTab('file')}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-semibold transition-colors ${
                     inputTab === 'file'
                       ? 'bg-zinc-800 text-zinc-100'
                       : 'text-zinc-400 hover:text-zinc-200'
@@ -260,7 +260,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                 <button
                   type="button"
                   onClick={() => setInputTab('paste')}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-semibold transition-colors ${
                     inputTab === 'paste'
                       ? 'bg-zinc-800 text-zinc-100'
                       : 'text-zinc-400 hover:text-zinc-200'
@@ -302,11 +302,11 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                   }}
                   className="hidden"
                 />
-                <Upload className="mx-auto h-7 w-7 text-zinc-500" />
-                <p className="mt-2 text-sm font-semibold text-zinc-200">
+                <Upload className="mx-auto h-7 w-7 text-zinc-400" />
+                <p className="mt-2 text-[15px] font-semibold text-zinc-200">
                   {fileName ? `Selected file: ${fileName}` : 'Drag & drop your spreadsheet here'}
                 </p>
-                <p className="mt-1 text-xs text-zinc-400">
+                <p className="mt-1 text-[13px] text-zinc-400">
                   Supports <span className="font-mono text-zinc-300">.xlsx</span>,{' '}
                   <span className="font-mono text-zinc-300">.xls</span>, and{' '}
                   <span className="font-mono text-zinc-300">.csv</span> exports from Excel or Google Sheets.
@@ -315,7 +315,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="rounded-lg bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-100 hover:bg-zinc-700 transition-colors"
+                    className="rounded-lg bg-zinc-800 px-4 py-2 text-[13px] font-semibold text-zinc-100 hover:bg-zinc-700 transition-colors"
                   >
                     {fileName ? 'Choose Different File' : 'Choose File from Device'}
                   </button>
@@ -323,7 +323,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                     <button
                       type="button"
                       onClick={resetPreview}
-                      className="rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
+                      className="rounded-lg border border-zinc-800 px-3 py-2 text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
                     >
                       Reset
                     </button>
@@ -334,7 +334,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
               <div className="space-y-2.5 rounded-xl border border-zinc-800 bg-[#09090B] p-4">
                 <label
                   htmlFor="sheet-paste-textarea"
-                  className="block text-xs text-zinc-400"
+                  className="block text-[13px] text-zinc-400"
                 >
                   Copy (Ctrl+C / Cmd+C) table rows including the header row from Google Sheets or Excel, then paste below:
                 </label>
@@ -344,7 +344,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                   value={pastedText}
                   onChange={(e) => setPastedText(e.target.value)}
                   placeholder={`Trick Title\tCategory\tYouTube URL\tCorrect Answer\tFree\nFast Multiplication by 11\tMental Arithmetic\thttps://youtu.be/dQw4w9WgXcQ\t495\tYes`}
-                  className="w-full rounded-lg border border-zinc-800 bg-[#111217] p-3 text-xs font-mono text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/60 focus:outline-none"
+                  className="w-full rounded-lg border border-zinc-800 bg-[#111217] p-3 text-[13px] font-mono text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500/60 focus:outline-none"
                 />
                 <div className="flex items-center justify-end gap-2">
                   {parseResult && (
@@ -354,7 +354,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                         setPastedText('');
                         resetPreview();
                       }}
-                      className="rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
+                      className="rounded-lg border border-zinc-800 px-3 py-2 text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
                     >
                       Clear
                     </button>
@@ -362,7 +362,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                   <button
                     type="button"
                     onClick={handleProcessPastedText}
-                    className="rounded-lg bg-zinc-800 px-4 py-2 text-xs font-semibold text-zinc-100 hover:bg-zinc-700 transition-colors"
+                    className="rounded-lg bg-zinc-800 px-4 py-2 text-[13px] font-semibold text-zinc-100 hover:bg-zinc-700 transition-colors"
                   >
                     Parse Pasted Data
                   </button>
@@ -373,7 +373,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
             {parseError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300"
+                className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-[13px] text-rose-300"
               >
                 <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
                 <span>{parseError}</span>
@@ -387,7 +387,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
               {parseResult.missingRequiredColumns.length > 0 && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-300"
+                  className="flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-[13px] text-rose-300"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
                   <div>
@@ -406,7 +406,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
               )}
 
               {/* Summary bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#09090B] px-4 py-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-[#09090B] px-4 py-3 text-[13px]">
                 <div className="flex flex-wrap items-center gap-3 tabular-nums">
                   <span className="text-zinc-300">
                     Total Rows: <strong className="text-zinc-100">{parseResult.rows.length}</strong>
@@ -437,7 +437,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
 
               {parseResult.rows.length > 0 && (
                 <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-[#09090B]">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-[13px]">
                     <thead>
                       <tr className="border-b border-zinc-800 bg-[#111217] text-zinc-400">
                         <th className="px-3 py-2.5 w-10">
@@ -483,14 +483,14 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
                                 className="h-4 w-4 rounded border-zinc-700 accent-emerald-500 cursor-pointer disabled:opacity-35"
                               />
                             </td>
-                            <td className="px-2.5 py-2.5 font-mono text-zinc-500">
+                            <td className="px-2.5 py-2.5 font-mono text-zinc-400">
                               #{row.rowNumber}
                             </td>
                             <td className="px-3 py-2.5 max-w-[220px]">
                               <p className="font-medium text-zinc-100 truncate">
                                 {row.title || <span className="italic text-rose-400">Empty</span>}
                               </p>
-                              <p className="mt-0.5 font-mono text-[11px] text-zinc-500 truncate">
+                              <p className="mt-0.5 font-mono text-xs text-zinc-400 truncate">
                                 {row.youtubeUrl || '-'}
                               </p>
                             </td>
@@ -549,7 +549,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
 
         {/* Footer */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800 bg-[#09090B]/70 px-5 py-4 sm:px-6">
-          <p className="text-xs text-zinc-500">
+          <p className="text-[13px] text-zinc-400">
             Only checked rows marked <span className="text-emerald-400 font-medium">Ready</span> will be imported.
           </p>
           <div className="flex items-center gap-2.5 ml-auto">
@@ -557,7 +557,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
               type="button"
               onClick={handleClose}
               disabled={importing}
-              className="rounded-xl border border-zinc-700 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 disabled:opacity-50 transition-colors"
+              className="rounded-xl border border-zinc-700 px-4 py-2 text-[13px] font-semibold text-zinc-300 hover:bg-zinc-800 disabled:opacity-50 transition-colors"
             >
               Cancel
             </button>
@@ -565,7 +565,7 @@ export function TrickSheetImportModal({ open, onClose }: TrickSheetImportModalPr
               type="button"
               onClick={() => void handleConfirmImport()}
               disabled={selectedValidRows.length === 0 || importing}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-[13px] font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <FileSpreadsheet className="h-4 w-4" />
               <span>

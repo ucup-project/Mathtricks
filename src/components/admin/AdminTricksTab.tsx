@@ -184,13 +184,13 @@ export function AdminTricksTab() {
   return (
     <div className="space-y-8">
       {/* Add / Edit Trick Form */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] p-6">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
           <div>
             <h2 className="text-lg font-bold text-zinc-100">
               {editingId ? 'Edit Math Trick' : 'Add New Math Trick'}
             </h2>
-            <p className="mt-0.5 text-xs text-zinc-400">
+            <p className="mt-0.5 text-[13px] text-zinc-400">
               Enter the title, module category, YouTube video link, and accepted answers for the instant answer checker.
             </p>
           </div>
@@ -198,7 +198,7 @@ export function AdminTricksTab() {
             <button
               type="button"
               onClick={() => setImportModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-[13px] font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
             >
               <FileSpreadsheet className="h-4 w-4" />
               <span>Import from Sheet</span>
@@ -207,7 +207,7 @@ export function AdminTricksTab() {
               <button
                 type="button"
                 onClick={resetForm}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-[13px] font-medium text-zinc-300 hover:bg-zinc-800 transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>Cancel Edit</span>
@@ -222,7 +222,7 @@ export function AdminTricksTab() {
             <div>
               <label
                 htmlFor="trick-title"
-                className="block text-xs font-semibold text-zinc-300 mb-1.5"
+                className="block text-[13px] font-semibold text-zinc-300 mb-1.5"
               >
                 Trick Title <span className="text-rose-400">*</span>
               </label>
@@ -233,7 +233,7 @@ export function AdminTricksTab() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Divide Any Number by 5 in 2 Seconds"
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
               />
             </div>
 
@@ -242,14 +242,14 @@ export function AdminTricksTab() {
               <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="trick-category"
-                  className="text-xs font-semibold text-zinc-300"
+                  className="text-[13px] font-semibold text-zinc-300"
                 >
                   Module Category <span className="text-rose-400">*</span>
                 </label>
                 <button
                   type="button"
                   onClick={() => setAddingCategory((v) => !v)}
-                  className="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                  className="text-[13px] font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
                   {addingCategory ? 'Close category form' : '+ Create New Category'}
                 </button>
@@ -259,7 +259,7 @@ export function AdminTricksTab() {
                 id="trick-category"
                 value={effectiveCategoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] text-zinc-100 focus:border-emerald-500/60 focus:outline-none"
               >
                 {orderedCategories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -276,12 +276,12 @@ export function AdminTricksTab() {
                     onChange={(e) => setQuickCategoryName(e.target.value)}
                     placeholder="New category name (e.g. Trigonometry)"
                     aria-label="New category name"
-                    className="flex-1 bg-transparent px-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+                    className="flex-1 bg-transparent px-2 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => void handleQuickCreateCategory()}
-                    className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap"
+                    className="rounded-lg bg-emerald-500 px-3 py-1.5 text-[13px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors whitespace-nowrap"
                   >
                     Save
                   </button>
@@ -293,7 +293,7 @@ export function AdminTricksTab() {
             <div>
               <label
                 htmlFor="trick-youtube"
-                className="block text-xs font-semibold text-zinc-300 mb-1.5"
+                className="block text-[13px] font-semibold text-zinc-300 mb-1.5"
               >
                 YouTube URL <span className="text-rose-400">*</span>
               </label>
@@ -304,11 +304,11 @@ export function AdminTricksTab() {
                 value={youtubeUrl}
                 onChange={(e) => setYoutubeUrl(e.target.value)}
                 placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
-                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+                className="w-full rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] font-mono text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
               />
               {youtubeUrl.trim() && (
                 <p
-                  className={`mt-1.5 text-xs ${
+                  className={`mt-1.5 text-[13px] ${
                     parsedVideoId ? 'text-emerald-400' : 'text-rose-400'
                   }`}
                 >
@@ -322,10 +322,10 @@ export function AdminTricksTab() {
             {/* Free Preview Toggle */}
             <div className="flex items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-[#09090B] px-4 py-3">
               <div>
-                <label htmlFor="trick-is-free" className="text-sm font-semibold text-zinc-200 cursor-pointer">
+                <label htmlFor="trick-is-free" className="text-[15px] font-semibold text-zinc-200 cursor-pointer">
                   Free Preview Access
                 </label>
-                <p className="text-xs text-zinc-400 mt-0.5 tabular-nums">
+                <p className="text-[13px] text-zinc-400 mt-0.5 tabular-nums">
                   Currently <span className="font-semibold text-emerald-400">{currentFreeCount}</span> free tricks available (recommended: 1–2 standout tricks as an interactive demo before the paywall).
                 </p>
               </div>
@@ -343,14 +343,14 @@ export function AdminTricksTab() {
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <label
                   htmlFor="trick-correct-answer"
-                  className="block text-xs font-semibold text-zinc-300"
+                  className="block text-[13px] font-semibold text-zinc-300"
                 >
                   Correct Answer (Video Practice Box)
                 </label>
                 <button
                   type="button"
                   onClick={handleAddAnswerOption}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+                  className="inline-flex items-center gap-1 text-[13px] font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Answer Variant</span>
@@ -360,7 +360,7 @@ export function AdminTricksTab() {
               <div className="space-y-2">
                 {correctAnswers.map((optionValue, idx) => (
                   <div key={idx} className="flex items-center gap-2">
-                    <span className="w-16 shrink-0 rounded-lg border border-zinc-800 bg-[#09090B] px-2 py-2.5 text-center text-[11px] font-semibold text-zinc-400">
+                    <span className="w-16 shrink-0 rounded-lg border border-zinc-800 bg-[#09090B] px-2 py-2.5 text-center text-xs font-semibold text-zinc-400">
                       Opt {idx + 1}
                     </span>
                     <input
@@ -374,7 +374,7 @@ export function AdminTricksTab() {
                           : `Alternative answer ${idx + 1} (e.g. ten)`
                       }
                       aria-label={`Correct answer option ${idx + 1}`}
-                      className="min-w-0 flex-1 rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-sm font-mono text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+                      className="min-w-0 flex-1 rounded-xl border border-zinc-800 bg-[#09090B] px-3.5 py-2.5 text-[15px] font-mono text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
                     />
                     {correctAnswers.length > 1 && (
                       <button
@@ -390,13 +390,13 @@ export function AdminTricksTab() {
                 ))}
               </div>
 
-              <p className="mt-1.5 text-[11px] text-zinc-500 leading-relaxed">
+              <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">
                 Automatically matches answers even inside full sentences (e.g., <span className="font-mono text-zinc-300">&quot;the answer is 10&quot;</span> matches <span className="font-mono text-zinc-300">&quot;10&quot;</span>). Click <span className="text-emerald-400">+ Add Answer Variant</span> to allow multiple valid formats.
               </p>
             </div>
 
             {formError && (
-              <p role="alert" className="text-sm text-rose-400 font-medium">
+              <p role="alert" className="text-[15px] text-rose-400 font-medium">
                 {formError}
               </p>
             )}
@@ -405,7 +405,7 @@ export function AdminTricksTab() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 disabled:opacity-60 transition-colors"
               >
                 <Plus className="h-4 w-4" />
                 <span>
@@ -423,21 +423,21 @@ export function AdminTricksTab() {
           <div className="lg:col-span-5">
             <div className="rounded-xl border border-zinc-800 bg-[#09090B] p-4 h-full flex flex-col">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-zinc-300">
+                <span className="text-[13px] font-semibold text-zinc-300">
                   YouTube Video Preview
                 </span>
                 {parsedVideoId && (
                   <button
                     type="button"
                     onClick={() => setShowEmbedPreview((v) => !v)}
-                    className="text-xs font-medium text-emerald-400 hover:text-emerald-300"
+                    className="text-[13px] font-medium text-emerald-400 hover:text-emerald-300"
                   >
                     {showEmbedPreview ? 'Show Thumbnail' : 'Test Video Player'}
                   </button>
                 )}
               </div>
 
-              <div className="aspect-video w-full overflow-hidden rounded-lg border border-zinc-800 bg-[#111217] flex items-center justify-center">
+              <div className="aspect-video w-full overflow-hidden rounded-lg border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm flex items-center justify-center">
                 {parsedVideoId && showEmbedPreview && previewEmbed ? (
                   <iframe
                     src={previewEmbed}
@@ -455,26 +455,26 @@ export function AdminTricksTab() {
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end p-3">
-                      <span className="text-xs font-mono text-zinc-200">
+                      <span className="text-[13px] font-mono text-zinc-200">
                         ID: {parsedVideoId}
                       </span>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center gap-2 px-4 text-center text-zinc-500">
+                  <div className="flex flex-col items-center gap-2 px-4 text-center text-zinc-400">
                     <Youtube className="h-8 w-8 text-zinc-600" />
-                    <p className="text-xs">
+                    <p className="text-[13px]">
                       Paste a valid YouTube link to preview the thumbnail and test playback before saving.
                     </p>
                   </div>
                 )}
               </div>
 
-              <div className="mt-4 text-xs text-zinc-400 space-y-1">
+              <div className="mt-4 text-[13px] text-zinc-400 space-y-1">
                 <p className="font-medium text-zinc-300 truncate">
                   {title.trim() || 'Trick title will appear here'}
                 </p>
-                <p className="text-zinc-500">
+                <p className="text-zinc-400">
                   Access: {isFree ? 'Free (Open to everyone)' : 'Locked (Lifetime Members only)'}
                 </p>
               </div>
@@ -484,13 +484,13 @@ export function AdminTricksTab() {
       </section>
 
       {/* All Tricks Table */}
-      <section className="rounded-2xl border border-zinc-800 bg-[#111217] overflow-hidden">
+      <section className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 p-5">
           <div>
             <h2 className="text-base font-bold text-zinc-100">
               All Math Tricks ({filteredTricks.length})
             </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-[13px] text-zinc-400 mt-0.5">
               Manage free preview vs. locked status, edit details, or remove tricks.
             </p>
           </div>
@@ -499,7 +499,7 @@ export function AdminTricksTab() {
             <div className="relative">
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
               />
               <input
                 type="search"
@@ -507,7 +507,7 @@ export function AdminTricksTab() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search trick title..."
                 aria-label="Search trick titles in admin table"
-                className="w-full sm:w-52 rounded-lg border border-zinc-800 bg-[#09090B] py-2 pl-9 pr-3 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+                className="w-full sm:w-52 rounded-lg border border-zinc-800 bg-[#09090B] py-2 pl-9 pr-3 text-[13px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
               />
             </div>
 
@@ -515,7 +515,7 @@ export function AdminTricksTab() {
               aria-label="Filter tricks by category"
               value={filterCatId}
               onChange={(e) => setFilterCatId(e.target.value)}
-              className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-xs text-zinc-200 focus:border-emerald-500/60 focus:outline-none"
+              className="rounded-lg border border-zinc-800 bg-[#09090B] px-3 py-2 text-[13px] text-zinc-200 focus:border-emerald-500/60 focus:outline-none"
             >
               <option value="all">All Categories</option>
               {orderedCategories.map((cat) => (
@@ -528,9 +528,9 @@ export function AdminTricksTab() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-[15px]">
             <thead>
-              <tr className="border-b border-zinc-800 bg-[#09090B]/60 text-xs font-semibold text-zinc-400">
+              <tr className="border-b border-zinc-800 bg-[#09090B]/60 text-[13px] font-semibold text-zinc-400">
                 <th className="px-5 py-3">Trick Title</th>
                 <th className="px-4 py-3">Category</th>
                 <th className="px-4 py-3">Correct Answer</th>
@@ -541,7 +541,7 @@ export function AdminTricksTab() {
             <tbody className="divide-y divide-zinc-800/70">
               {filteredTricks.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-5 py-10 text-center text-sm text-zinc-500">
+                  <td colSpan={5} className="px-5 py-10 text-center text-[15px] text-zinc-400">
                     No tricks match the current filter.
                   </td>
                 </tr>
@@ -556,27 +556,27 @@ export function AdminTricksTab() {
                           href={trick.youtube_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-1 inline-flex items-center gap-1 text-xs font-mono text-zinc-500 hover:text-emerald-400 transition-colors"
+                          className="mt-1 inline-flex items-center gap-1 text-[13px] font-mono text-zinc-400 hover:text-emerald-400 transition-colors"
                         >
                           <span className="truncate max-w-[240px]">{trick.youtube_url}</span>
                           <ExternalLink className="h-3 w-3 shrink-0" />
                         </a>
                       </td>
-                      <td className="px-4 py-3.5 text-xs text-zinc-300 whitespace-nowrap">
+                      <td className="px-4 py-3.5 text-[13px] text-zinc-300 whitespace-nowrap">
                         {categoryNameMap.get(trick.category_id) ?? '-'}
                       </td>
                       <td className="px-4 py-3.5 max-w-[220px]">
                         {(() => {
                           const answers = parseCorrectAnswersList(trick.correct_answer);
                           if (answers.length === 0) {
-                            return <span className="text-xs text-zinc-500">Not set</span>;
+                            return <span className="text-[13px] text-zinc-400">Not set</span>;
                           }
                           return (
                             <div className="flex flex-wrap gap-1.5">
                               {answers.map((ans, idx) => (
                                 <span
                                   key={`${trick.id}-ans-${idx}`}
-                                  className="inline-block rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs text-emerald-300"
+                                  className="inline-block rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[13px] text-emerald-300"
                                 >
                                   {ans}
                                 </span>
@@ -587,12 +587,12 @@ export function AdminTricksTab() {
                       </td>
                       <td className="px-4 py-3.5 whitespace-nowrap">
                         {trick.is_free ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+                          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-emerald-400">
                             <CheckCircle2 className="h-3.5 w-3.5" />
                             Free
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+                          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-400">
                             <Lock className="h-3.5 w-3.5" />
                             Locked
                           </span>
@@ -607,14 +607,14 @@ export function AdminTricksTab() {
                                 await deleteTrick(trick.id);
                                 setConfirmDeleteId(null);
                               }}
-                              className="rounded-lg bg-rose-500 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-400 transition-colors"
+                              className="rounded-lg bg-rose-500 px-2.5 py-1.5 text-[13px] font-semibold text-white hover:bg-rose-400 transition-colors"
                             >
                               Delete
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 transition-colors"
+                              className="rounded-lg border border-zinc-700 px-2.5 py-1.5 text-[13px] font-medium text-zinc-300 hover:bg-zinc-800 transition-colors"
                             >
                               Cancel
                             </button>
@@ -625,7 +625,7 @@ export function AdminTricksTab() {
                               type="button"
                               onClick={() => startEdit(trick)}
                               aria-label={`Edit trick ${trick.title}`}
-                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-[13px] font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
                               <span>Edit</span>
@@ -634,7 +634,7 @@ export function AdminTricksTab() {
                               type="button"
                               onClick={() => setConfirmDeleteId(trick.id)}
                               aria-label={`Delete trick ${trick.title}`}
-                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-xs font-medium text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-colors"
+                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800 bg-[#09090B] px-2.5 py-1.5 text-[13px] font-medium text-rose-400 hover:border-rose-500/40 hover:bg-rose-500/10 transition-colors"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                               <span>Delete</span>
