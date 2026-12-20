@@ -23,7 +23,7 @@ import {
   type UserDoc,
 } from './auth';
 import { getCollections, isMongoConfigured } from './db';
-import { handleCreateLemonSqueezyCheckout } from './lemonSqueezyHandlers';
+import { handleCreateDodoCheckout } from './dodoHandlers';
 import {
   SESSION_COOKIE_NAME,
   STATE_COOKIE_NAME,
@@ -110,7 +110,7 @@ function enforceCsrf(req: Request, res: Response, next: NextFunction): void {
     next();
     return;
   }
-  if (req.path === '/api/lemonsqueezy/webhook') {
+  if (req.path === '/api/dodo/webhook') {
     next();
     return;
   }
@@ -170,17 +170,16 @@ export function registerApiRoutes(app: Express): void {
       (process.env['GOOGLE_CLIENT_ID'] || '').trim() &&
         (process.env['GOOGLE_CLIENT_SECRET'] || '').trim()
     );
-    const lemonSqueezyEnabled = Boolean(
-      (process.env['LEMON_SQUEEZY_API_KEY'] || '').trim() &&
-        (process.env['LEMON_SQUEEZY_STORE_ID'] || process.env['VITE_LEMON_SQUEEZY_STORE_ID'] || '').trim() &&
-        (process.env['LEMON_SQUEEZY_VARIANT_ID'] || '').trim()
+    const dodoPaymentsEnabled = Boolean(
+      (process.env['DODO_PAYMENTS_API_KEY'] || '').trim() &&
+        (process.env['DODO_PAYMENTS_PRODUCT_ID'] || '').trim()
     );
 
     if (!isMongoConfigured()) {
       res.json({
         mode: 'local_preview',
         googleOAuthEnabled,
-        lemonSqueezyEnabled,
+        dodoPaymentsEnabled,
       });
       return;
     }
@@ -232,7 +231,7 @@ export function registerApiRoutes(app: Express): void {
       res.json({
         mode: 'mongodb',
         googleOAuthEnabled,
-        lemonSqueezyEnabled,
+        dodoPaymentsEnabled,
         categories,
         tricks: visibleTricks,
         settings,
@@ -651,10 +650,10 @@ export function registerApiRoutes(app: Express): void {
   });
 
   // -------------------------------------------------------------------------
-  // Lemon Squeezy Checkout (Webhook is mounted before express.json in server.ts)
+  // Dodo Payments Checkout (Webhook is mounted before express.json in server.ts)
   // -------------------------------------------------------------------------
-  app.post('/api/lemonsqueezy/create-checkout', (req, res) => {
-    void handleCreateLemonSqueezyCheckout(req, res);
+  app.post('/api/dodo/create-checkout', (req, res) => {
+    void handleCreateDodoCheckout(req, res);
   });
 
   // -------------------------------------------------------------------------

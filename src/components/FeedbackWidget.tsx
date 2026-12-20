@@ -32,7 +32,7 @@ const CATEGORY_OPTIONS: Array<{
     id: 'issue',
     label: 'Account Issue',
     hint: 'Access or billing problem',
-    placeholder: 'e.g. My Lemon Squeezy payment succeeded, but Lifetime Access has not unlocked yet...',
+    placeholder: 'e.g. My Dodo Payments checkout succeeded, but Lifetime Access has not unlocked yet...',
     Icon: AlertTriangle,
   },
   {

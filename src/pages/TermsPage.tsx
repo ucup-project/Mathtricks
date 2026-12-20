@@ -41,9 +41,9 @@ const TERMS_SECTIONS: TermsSection[] = [
     ],
   },
   {
-    title: '4. Lemon Squeezy USD Payments & Refund Policy',
+    title: '4. Dodo Payments USD Checkout & Refund Policy',
     paragraphs: [
-      'All payments are processed securely in USD through Lemon Squeezy as our Merchant of Record (supporting major Credit/Debit Cards, PayPal, Apple Pay, and Google Pay, with applicable local sales tax/VAT handled automatically). Lifetime Member access is activated automatically once your payment is confirmed.',
+      'All payments are processed securely in USD through Dodo Payments as our Merchant of Record (supporting major Credit/Debit Cards, Apple Pay, Google Pay, and local methods, with applicable local sales tax/VAT handled automatically). Lifetime Member access is activated automatically once your payment is confirmed.',
     ],
     bullets: [
       'Because MathTricks provides instant digital access to the entire video library upon payment confirmation, completed orders are generally non-refundable.',
@@ -71,7 +71,7 @@ const TERMS_SECTIONS: TermsSection[] = [
     title: '7. Updates to Terms & Official Contact',
     paragraphs: [
       'MathTricks may update these Terms of Service from time to time to reflect service improvements or legal requirements. The latest version will always be published on this page.',
-      'If you have questions about these terms, need account assistance, or want to verify a Lemon Squeezy USD transaction, please reach out to us at support@mathtricks.app.',
+      'If you have questions about these terms, need account assistance, or want to verify a Dodo Payments USD transaction, please reach out to us at support@mathtricks.app.',
     ],
   },
 ];

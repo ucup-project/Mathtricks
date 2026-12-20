@@ -87,7 +87,7 @@ function deriveNameFromEmail(email: string, providedName?: string): string {
 interface BootstrapResponse {
   mode: 'mongodb' | 'local_preview';
   googleOAuthEnabled?: boolean;
-  lemonSqueezyEnabled?: boolean;
+  dodoPaymentsEnabled?: boolean;
   categories?: Category[];
   tricks?: Trick[];
   settings?: AppSettings;
@@ -181,7 +181,7 @@ interface AppContextValue {
     pagePath?: string;
   }) => Promise<boolean>;
 
-  // Payment (Lemon Squeezy USD — Cards, PayPal, Apple Pay & Google Pay)
+  // Payment (Dodo Payments USD — Cards, Apple Pay, Google Pay & Local Methods)
   startPayment: (input: number | PaymentStartOptions) => Promise<boolean>;
 
   // Admin CRUD
@@ -215,7 +215,7 @@ function loadInitialPreviewTricks(): Trick[] {
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [backendMode, setBackendMode] = useState<'loading' | 'mongodb' | 'local_preview'>('loading');
   const [googleOAuthEnabled, setGoogleOAuthEnabled] = useState<boolean>(false);
-  const [lemonSqueezyEnabled, setLemonSqueezyEnabled] = useState<boolean>(false);
+  const [dodoPaymentsEnabled, setDodoPaymentsEnabled] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
 
   const isLocalPreview = backendMode === 'local_preview';
@@ -310,7 +310,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     const data = res.data;
     setGoogleOAuthEnabled(Boolean(data.googleOAuthEnabled));
-    setLemonSqueezyEnabled(Boolean(data.lemonSqueezyEnabled));
+    setDodoPaymentsEnabled(Boolean(data.dodoPaymentsEnabled));
 
     if (data.mode === 'mongodb') {
       setBackendMode('mongodb');
@@ -439,7 +439,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     await loadBootstrap();
   }, [isLocalPreview, loadBootstrap]);
 
-  // Handle Lemon Squeezy checkout return query params (?checkout=success or ?checkout=cancelled)
+  // Handle Dodo Payments checkout return query params (?checkout=success or ?checkout=cancelled)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -791,7 +791,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   // =========================================================================
-  // Payment (Lemon Squeezy USD Live + Local Preview Instant Simulation)
+  // Payment (Dodo Payments USD Live + Local Preview Instant Simulation)
   // =========================================================================
   const startPayment = useCallback(
     async (input: number | PaymentStartOptions): Promise<boolean> => {
@@ -836,14 +836,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         currency: 'USD',
       });
 
-      // Live MongoDB + Lemon Squeezy Checkout Flow
+      // Live MongoDB + Dodo Payments Checkout Flow
       if (!isLocalPreview) {
-        if (!lemonSqueezyEnabled) {
+        if (!dodoPaymentsEnabled) {
           pushToast({
             type: 'error',
             title: 'Payment setup incomplete',
             description:
-              'Lemon Squeezy environment variables are not configured on the server yet. Please contact support.',
+              'Dodo Payments environment variables are not configured on the server yet. Please contact support.',
           });
           return false;
         }
@@ -851,7 +851,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const res = await apiRequest<{
           checkoutUrl?: string;
           orderId?: string;
-        }>('/api/lemonsqueezy/create-checkout', {
+        }>('/api/dodo/create-checkout', {
           method: 'POST',
           body: {
             amount: totalAmount,
@@ -867,7 +867,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           pushToast({
             type: 'error',
             title: 'Could not start checkout',
-            description: !res.ok ? res.error : 'Unable to start Lemon Squeezy checkout.',
+            description: !res.ok ? res.error : 'Unable to start Dodo Payments checkout.',
           });
           return false;
         }
@@ -876,7 +876,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         return true;
       }
 
-      // Local Preview Mode: Instant Lemon Squeezy USD Payment Simulation
+      // Local Preview Mode: Instant Dodo Payments USD Payment Simulation
       const orderId = `MT-${Math.floor(Date.now() / 1000)}-${Math.random()
         .toString(36)
         .slice(2, 6)
@@ -919,7 +919,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       });
       return true;
     },
-    [isLocalPreview, lemonSqueezyEnabled, openAuthModal, pushToast, user]
+    [dodoPaymentsEnabled, isLocalPreview, openAuthModal, pushToast, user]
   );
 
   // =========================================================================

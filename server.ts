@@ -1,24 +1,26 @@
 import 'dotenv/config';
+import http from 'node:http';
 import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
-import { handleLemonSqueezyWebhook } from './server/lemonSqueezyHandlers';
+import { handleDodoWebhook } from './server/dodoHandlers';
 import { registerApiRoutes } from './server/routes';
 
 async function startServer() {
   const app = express();
+  const httpServer = http.createServer(app);
   const port = Number(process.env['PORT'] || 3000);
 
   // Trust reverse proxy headers (X-Forwarded-Proto, X-Forwarded-Host) for Secure cookies
   app.set('trust proxy', 1);
 
-  // Mount Lemon Squeezy webhook with raw body parser BEFORE express.json() for exact HMAC verification
+  // Mount Dodo Payments webhook with raw body parser BEFORE express.json() for exact Standard Webhooks HMAC verification
   app.post(
-    '/api/lemonsqueezy/webhook',
+    '/api/dodo/webhook',
     express.raw({ type: '*/*', limit: '1mb' }),
     (req, res) => {
-      void handleLemonSqueezyWebhook(req, res);
+      void handleDodoWebhook(req, res);
     }
   );
 
@@ -29,8 +31,13 @@ async function startServer() {
   registerApiRoutes(app);
 
   if (process.env['NODE_ENV'] !== 'production') {
+    const disableHmr = process.env['DISABLE_HMR'] === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: !disableHmr,
+        ws: { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -42,7 +49,7 @@ async function startServer() {
     });
   }
 
-  app.listen(port, '0.0.0.0', () => {
+  httpServer.listen(port, '0.0.0.0', () => {
     console.log(`MathTricks server listening on http://0.0.0.0:${port}`);
   });
 }

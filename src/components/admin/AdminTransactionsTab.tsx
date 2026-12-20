@@ -4,7 +4,9 @@ import { useApp } from '../../context/AppContext';
 import { formatDate, formatUsd } from '../../utils/course';
 
 const PAYMENT_LABEL: Record<string, string> = {
-  lemonsqueezy: 'Lemon Squeezy (Card / PayPal)',
+  dodopayments: 'Dodo Payments (Global USD)',
+  credit: 'Credit Card',
+  debit: 'Debit Card',
   card: 'Credit / Debit Card',
   paypal: 'PayPal',
   apple_pay: 'Apple Pay',
@@ -119,14 +121,14 @@ export function AdminTransactionsTab() {
         )}
       </section>
 
-      {/* Lemon Squeezy Transactions History Table */}
+      {/* Dodo Payments Transactions History Table */}
       <section className="rounded-2xl border border-zinc-800 bg-[#111217] overflow-hidden">
         <div className="border-b border-zinc-800 px-6 py-4">
           <h2 className="text-base font-bold text-zinc-100">
-            Lemon Squeezy Payment History ({transactions.length})
+            Dodo Payments History ({transactions.length})
           </h2>
           <p className="text-xs text-zinc-400 mt-0.5">
-            Transactions update automatically via Lemon Squeezy webhook when USD payments settle.
+            Transactions update automatically via Dodo Payments webhook when USD payments settle.
           </p>
         </div>
 

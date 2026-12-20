@@ -1,4 +1,4 @@
-import { handleLemonSqueezyWebhook } from '../../server/lemonSqueezyHandlers';
+import { handleDodoWebhook } from '../../server/dodoHandlers';
 
 export const config = {
   api: {
@@ -7,5 +7,5 @@ export const config = {
 };
 
 export default async function handler(req: any, res: any) {
-  return handleLemonSqueezyWebhook(req, res);
+  return handleDodoWebhook(req, res);
 }

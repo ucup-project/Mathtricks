@@ -1,9 +1,10 @@
 import crypto from 'node:crypto';
 import type { Request, Response } from 'express';
 import {
-  resolveLemonSqueezyPaymentStatus,
-  verifyLemonSqueezySignature,
-} from '../api/_lib/lemonSqueezySignature';
+  getDodoApiBaseUrl,
+  resolveDodoPaymentStatus,
+  verifyDodoWebhookSignature,
+} from '../api/_lib/dodoSignature';
 import { verifySessionToken } from './auth';
 import { getCollections, isMongoConfigured } from './db';
 import { SESSION_COOKIE_NAME } from './oauth';
@@ -92,6 +93,15 @@ function extractTokenFromReq(req: {
   return '';
 }
 
+function getHeaderValue(
+  headers: Record<string, string | string[] | undefined> | undefined,
+  key: string
+): string {
+  const val = headers?.[key] ?? headers?.[key.toLowerCase()];
+  if (Array.isArray(val)) return val[0] || '';
+  return typeof val === 'string' ? val : '';
+}
+
 async function readRawBody(req: any): Promise<string> {
   if (Buffer.isBuffer(req.body)) return req.body.toString('utf8');
   if (typeof req.rawBody === 'string') return req.rawBody;
@@ -114,23 +124,19 @@ async function readRawBody(req: any): Promise<string> {
   return '';
 }
 
-export async function handleCreateLemonSqueezyCheckout(req: Request | any, res: Response | any) {
+export async function handleCreateDodoCheckout(req: Request | any, res: Response | any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const lemonApiKey = (process.env['LEMON_SQUEEZY_API_KEY'] || '').trim();
-  const storeId = (
-    process.env['LEMON_SQUEEZY_STORE_ID'] ||
-    process.env['VITE_LEMON_SQUEEZY_STORE_ID'] ||
-    ''
-  ).trim();
-  const variantId = (process.env['LEMON_SQUEEZY_VARIANT_ID'] || '').trim();
+  const dodoApiKey = (process.env['DODO_PAYMENTS_API_KEY'] || '').trim();
+  const productId = (process.env['DODO_PAYMENTS_PRODUCT_ID'] || '').trim();
+  const envOverride = (process.env['DODO_PAYMENTS_ENVIRONMENT'] || '').trim();
 
-  if (!isMongoConfigured() || !lemonApiKey || !storeId || !variantId) {
+  if (!isMongoConfigured() || !dodoApiKey || !productId) {
     return res.status(500).json({
       error:
-        'Server configuration incomplete. Ensure MONGODB_URI, LEMON_SQUEEZY_API_KEY, VITE_LEMON_SQUEEZY_STORE_ID, and LEMON_SQUEEZY_VARIANT_ID are set.',
+        'Server configuration incomplete. Ensure MONGODB_URI, DODO_PAYMENTS_API_KEY, and DODO_PAYMENTS_PRODUCT_ID are set.',
     });
   }
 
@@ -160,7 +166,9 @@ export async function handleCreateLemonSqueezyCheckout(req: Request | any, res: 
 
   if (!usdAmount || usdAmount < MIN_USD_AMOUNT) {
     const settingsDoc = await cols.appSettings.findOne({ id: 'default' });
-    const fallbackPrice = Number(settingsDoc?.sale_price ?? process.env['VITE_LIFETIME_PRICE'] ?? 9);
+    const fallbackPrice = Number(
+      settingsDoc?.sale_price ?? process.env['VITE_LIFETIME_PRICE'] ?? 9
+    );
     if (!Number.isFinite(rawAmount) || rawAmount <= 0) {
       usdAmount = roundUsd(Math.max(MIN_USD_AMOUNT, fallbackPrice));
     } else {
@@ -178,9 +186,9 @@ export async function handleCreateLemonSqueezyCheckout(req: Request | any, res: 
 
   const unitAmountCents = Math.round(usdAmount * 100);
   const orderId = `MT-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-  const isRepeatSupport = Boolean(userDoc.is_lifetime);
 
-  const safeStr = (val: unknown) => (typeof val === 'string' ? val.trim().slice(0, 120) || null : null);
+  const safeStr = (val: unknown) =>
+    typeof val === 'string' ? val.trim().slice(0, 120) || null : null;
 
   await cols.transactions.insertOne({
     id: crypto.randomUUID(),
@@ -188,7 +196,7 @@ export async function handleCreateLemonSqueezyCheckout(req: Request | any, res: 
     order_id: orderId,
     amount: usdAmount,
     status: 'pending',
-    payment_type: 'lemonsqueezy',
+    payment_type: 'dodopayments',
     utm_source: safeStr(body.utmSource),
     utm_campaign: safeStr(body.utmCampaign),
     utm_content: safeStr(body.utmContent),
@@ -204,97 +212,68 @@ export async function handleCreateLemonSqueezyCheckout(req: Request | any, res: 
     orderId
   );
 
+  const dodoBaseUrl = getDodoApiBaseUrl(dodoApiKey, envOverride);
   const checkoutPayload = {
-    data: {
-      type: 'checkouts',
-      attributes: {
-        custom_price: unitAmountCents,
-        product_options: {
-          name: isRepeatSupport ? 'MathTricks Creator Support' : 'MathTricks Lifetime Access',
-          description: isRepeatSupport
-            ? 'Voluntary USD support to help fund new daily MathTricks video lessons.'
-            : 'One-time Pay-What-You-Want support for lifetime access to all MathTricks video lessons.',
-          redirect_url: successUrl,
-          receipt_button_text: 'Open MathTricks',
-          receipt_link_url: successUrl,
-          enabled_variants: [Number(variantId)],
-        },
-        checkout_options: {
-          embed: false,
-          media: false,
-          logo: true,
-          desc: true,
-          discount: false,
-          dark: true,
-          subscription_preview: false,
-        },
-        checkout_data: {
-          email: userDoc.email || undefined,
-          name: userDoc.full_name || undefined,
-          custom: {
-            order_id: orderId,
-            user_id: userDoc.id,
-            amount_usd: usdAmount.toFixed(2),
-          },
-        },
+    product_cart: [
+      {
+        product_id: productId,
+        quantity: 1,
+        amount: unitAmountCents,
       },
-      relationships: {
-        store: {
-          data: {
-            type: 'stores',
-            id: String(storeId),
-          },
-        },
-        variant: {
-          data: {
-            type: 'variants',
-            id: String(variantId),
-          },
-        },
-      },
+    ],
+    customer: {
+      email: userDoc.email || undefined,
+      name: userDoc.full_name || undefined,
     },
+    metadata: {
+      order_id: orderId,
+      user_id: userDoc.id,
+      amount_usd: usdAmount.toFixed(2),
+    },
+    return_url: successUrl,
   };
 
   try {
-    const lsResponse = await fetch('https://api.lemonsqueezy.com/v1/checkouts', {
+    const dodoResponse = await fetch(`${dodoBaseUrl}/checkouts`, {
       method: 'POST',
       headers: {
-        Accept: 'application/vnd.api+json',
-        'Content-Type': 'application/vnd.api+json',
-        Authorization: `Bearer ${lemonApiKey}`,
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${dodoApiKey}`,
       },
       body: JSON.stringify(checkoutPayload),
     });
 
-    const lsData = (await lsResponse.json()) as {
-      data?: {
-        id?: string;
-        attributes?: {
-          url?: string;
-        };
-      };
-      errors?: Array<{ detail?: string; title?: string }>;
+    const dodoData = (await dodoResponse.json().catch(() => ({}))) as {
+      session_id?: string;
+      checkout_url?: string;
+      message?: string;
+      error?: string;
     };
 
-    const checkoutUrl = lsData.data?.attributes?.url;
-    const checkoutId = lsData.data?.id;
+    const checkoutUrl = dodoData.checkout_url;
+    const checkoutId = dodoData.session_id;
 
-    if (!lsResponse.ok || !checkoutUrl || !checkoutId) {
+    if (!dodoResponse.ok || !checkoutUrl) {
       await cols.transactions.updateOne({ order_id: orderId }, { $set: { status: 'failed' } });
-      const apiErr = lsData.errors?.[0]?.detail || lsData.errors?.[0]?.title;
       return res.status(502).json({
-        error: apiErr || 'Unable to create Lemon Squeezy checkout session.',
+        error:
+          dodoData.message ||
+          dodoData.error ||
+          'Unable to create Dodo Payments checkout session.',
       });
     }
 
-    await cols.transactions.updateOne(
-      { order_id: orderId },
-      { $set: { checkout_id: checkoutId } }
-    );
+    if (checkoutId) {
+      await cols.transactions.updateOne(
+        { order_id: orderId },
+        { $set: { checkout_id: checkoutId } }
+      );
+    }
 
     return res.status(200).json({
       checkoutUrl,
-      checkoutId,
+      checkoutId: checkoutId || orderId,
       orderId,
       amount: usdAmount,
       currency: 'USD',
@@ -302,45 +281,49 @@ export async function handleCreateLemonSqueezyCheckout(req: Request | any, res: 
   } catch (err) {
     await cols.transactions.updateOne({ order_id: orderId }, { $set: { status: 'failed' } });
     return res.status(502).json({
-      error: err instanceof Error ? err.message : 'Network error connecting to Lemon Squeezy.',
+      error: err instanceof Error ? err.message : 'Network error connecting to Dodo Payments.',
     });
   }
 }
 
-export async function handleLemonSqueezyWebhook(req: Request | any, res: Response | any) {
+export async function handleDodoWebhook(req: Request | any, res: Response | any) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const webhookSecret = (process.env['LEMON_SQUEEZY_WEBHOOK_SECRET'] || '').trim();
+  const webhookSecret = (process.env['DODO_PAYMENTS_WEBHOOK_SECRET'] || '').trim();
   if (!isMongoConfigured() || !webhookSecret) {
-    return res
-      .status(500)
-      .json({ error: 'MongoDB or Lemon Squeezy webhook environment variables are not configured.' });
+    return res.status(500).json({
+      error: 'MongoDB or DODO_PAYMENTS_WEBHOOK_SECRET environment variables are not configured.',
+    });
   }
 
   const rawBody = await readRawBody(req);
-  const sigHeader = req.headers?.['x-signature'];
-  const signature = Array.isArray(sigHeader) ? sigHeader[0] : sigHeader;
+  const webhookId = getHeaderValue(req.headers, 'webhook-id');
+  const webhookTimestamp = getHeaderValue(req.headers, 'webhook-timestamp');
+  const webhookSignature = getHeaderValue(req.headers, 'webhook-signature');
 
-  if (!rawBody || !signature || !verifyLemonSqueezySignature(rawBody, signature, webhookSecret)) {
-    return res.status(400).json({ error: 'Invalid Lemon Squeezy webhook signature.' });
+  if (
+    !verifyDodoWebhookSignature({
+      webhookId,
+      webhookTimestamp,
+      webhookSignature,
+      rawPayload: rawBody,
+      webhookSecret,
+    })
+  ) {
+    return res.status(401).json({ error: 'Invalid Dodo Payments webhook signature.' });
   }
 
   let event: {
-    meta?: {
-      event_name?: string;
-      custom_data?: Record<string, string>;
-    };
+    type?: string;
     data?: {
-      id?: string;
-      attributes?: {
-        status?: string;
-        subtotal_usd?: number;
-        total_usd?: number;
-        currency?: string;
-        refunded?: boolean;
-      };
+      payment_id?: string;
+      status?: string;
+      total_amount?: number;
+      settlement_amount?: number;
+      payment_method?: string;
+      metadata?: Record<string, string>;
     };
   };
 
@@ -350,38 +333,39 @@ export async function handleLemonSqueezyWebhook(req: Request | any, res: Respons
     return res.status(400).json({ error: 'Invalid JSON webhook payload.' });
   }
 
-  const eventHeader = req.headers?.['x-event-name'];
-  const headerEventName = Array.isArray(eventHeader) ? eventHeader[0] : eventHeader;
-  const eventName = event.meta?.event_name || headerEventName || '';
-  const attributes = event.data?.attributes;
-
-  if (!attributes) {
+  const eventType = event.type || '';
+  const data = event.data;
+  if (!data) {
     return res.status(200).json({ received: true, ignored: true });
   }
 
-  const orderId = event.meta?.custom_data?.['order_id'] || '';
+  const orderId = data.metadata?.['order_id'] || '';
   if (!orderId || typeof orderId !== 'string') {
     return res.status(200).json({ received: true, ignored: 'missing_order_id' });
   }
 
-  const nextStatus = resolveLemonSqueezyPaymentStatus(
-    eventName,
-    attributes.refunded ? 'refunded' : attributes.status
-  );
-
+  const nextStatus = resolveDodoPaymentStatus(eventType, data.status);
   const cols = await getCollections();
   const existingTx = await cols.transactions.findOne({ order_id: orderId });
   if (!existingTx) {
     return res.status(404).json({ error: 'Order not found.' });
   }
 
+  // Idempotency guard for duplicate Standard Webhooks deliveries
+  if (
+    webhookId &&
+    (existingTx as unknown as { last_webhook_id?: string }).last_webhook_id === webhookId
+  ) {
+    return res.status(200).json({ received: true, duplicate: true, orderId });
+  }
+
   if (nextStatus === 'paid') {
     const expectedCents = Math.round(Number(existingTx.amount) * 100);
     const paidCents =
-      typeof attributes.subtotal_usd === 'number'
-        ? attributes.subtotal_usd
-        : typeof attributes.total_usd === 'number'
-          ? attributes.total_usd
+      typeof data.settlement_amount === 'number'
+        ? data.settlement_amount
+        : typeof data.total_amount === 'number'
+          ? data.total_amount
           : null;
 
     if (paidCents !== null && paidCents < expectedCents) {
@@ -393,7 +377,11 @@ export async function handleLemonSqueezyWebhook(req: Request | any, res: Respons
 
   const updateFields: Record<string, unknown> = {
     status: nextStatus,
-    payment_type: 'lemonsqueezy',
+    payment_type:
+      typeof data.payment_method === 'string' && data.payment_method.trim()
+        ? data.payment_method.trim().toLowerCase()
+        : 'dodopayments',
+    last_webhook_id: webhookId || null,
   };
   if (nextStatus === 'paid') {
     updateFields['paid_at'] = new Date().toISOString();

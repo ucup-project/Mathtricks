@@ -1,8 +1,8 @@
 # MathTricks
 
-Modern dark-themed short-video math learning platform built with **React + Vite + Express**, **MongoDB Atlas**, built-in **Email/Password + Google OAuth** authentication, and **Lemon Squeezy (USD)** pay-what-you-want Lifetime Access checkout.
+Modern dark-themed short-video math learning platform built with **React + Vite + Express**, **MongoDB Atlas**, built-in **Email/Password + Google OAuth** authentication, and **Dodo Payments (USD)** pay-what-you-want Lifetime Access checkout.
 
-> **Automatic Local Preview Mode:** If `MONGODB_URI` is not yet configured, MathTricks automatically runs in Local Preview Mode using seed data + `localStorage` (including role switching between Guest / Free / Lifetime / Admin and simulated checkout). As soon as `MONGODB_URI` is configured, live MongoDB persistence, server-side authentication, and Lemon Squeezy checkout activate automatically.
+> **Automatic Local Preview Mode:** If `MONGODB_URI` is not yet configured, MathTricks automatically runs in Local Preview Mode using seed data + `localStorage` (including role switching between Guest / Free / Lifetime / Admin and simulated checkout). As soon as `MONGODB_URI` is configured, live MongoDB persistence, server-side authentication, and Dodo Payments checkout activate automatically.
 
 ## Setup Guide
 
@@ -22,10 +22,11 @@ Modern dark-themed short-video math learning platform built with **React + Vite 
   2. Add `<YOUR_APP_URL>/auth/callback` to **Authorized redirect URIs**.
   3. Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in your environment secrets.
 
-### 3. Lemon Squeezy (USD Payments + Indonesian Bank Payouts)
-1. Create a product & variant in [Lemon Squeezy](https://app.lemonsqueezy.com) with **Pay What You Want** enabled ($1 USD minimum).
-2. Set `LEMON_SQUEEZY_API_KEY`, `VITE_LEMON_SQUEEZY_STORE_ID`, `LEMON_SQUEEZY_VARIANT_ID`, and `LEMON_SQUEEZY_WEBHOOK_SECRET`.
-3. Add a webhook pointing to `<YOUR_APP_URL>/api/lemonsqueezy/webhook` listening to `order_created` and `order_refunded`.
+### 3. Dodo Payments (USD Payments + Indonesian Bank Payouts)
+1. Create a One-Time product in [Dodo Payments](https://app.dodopayments.com) with **Pay What You Want** enabled ($1 USD minimum) and copy its Product ID (`pdt_...`).
+2. Create an API key in **Developer → API Keys** (`test_mode` while testing, `live_mode` after verification).
+3. Add a webhook in **Developer → Webhooks** pointing to `<YOUR_APP_URL>/api/dodo/webhook` subscribed to `payment.succeeded`, `payment.failed`, `payment.cancelled`, and `refund.succeeded`, then copy the signing secret (`whsec_...`).
+4. Set `DODO_PAYMENTS_API_KEY`, `DODO_PAYMENTS_PRODUCT_ID`, `DODO_PAYMENTS_WEBHOOK_SECRET`, and `DODO_PAYMENTS_ENVIRONMENT` (`test_mode` or `live_mode`).
 
 ## Scripts
 - `npm run dev` — Run full-stack Express + Vite dev server on port 3000
