@@ -20,9 +20,13 @@
 
   body {
     overflow-x: clip;
-    background-color: #09090b;
+    /* transparan agar lapisan aurora (di bawah) terlihat; warna dasar ada di <html> */
+    background-color: transparent;
     color: #f4f4f5;
+    font-size: 16px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   input[type="datetime-local"] {
@@ -50,12 +54,90 @@
 
 /* Small uppercase label used above section titles */
 .eyebrow {
-  font-size: 0.6875rem;
-  line-height: 1rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #34d399;
+}
+
+
+/* ------------------------------------------------------------------
+   Aurora background
+   Tiga lapisan fixed di belakang konten (z-index -1):
+   - body::before  → aura hijau/emerald utama, bergerak pelan
+   - body::after   → aura teal & lime tipis, bergerak berlawanan
+   - html::after   → "tirai" cahaya vertikal ala aurora, memudar ke bawah
+   - html::before  → pendar hijau lembut di dasar halaman
+------------------------------------------------------------------- */
+html::before,
+html::after,
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  inset: -12% -12% auto -12%;
+  height: 95vh;
+  background:
+    radial-gradient(ellipse 55% 60% at 18% 6%, rgba(16, 185, 129, 0.30), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 82% 0%, rgba(45, 212, 191, 0.20), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 55% 28%, rgba(52, 211, 153, 0.14), transparent 70%);
+  animation: aurora-drift-a 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+body::after {
+  inset: -12% -12% auto -12%;
+  height: 85vh;
+  background:
+    radial-gradient(ellipse 38% 48% at 34% 14%, rgba(163, 230, 53, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 72% 18%, rgba(5, 150, 105, 0.22), transparent 70%);
+  mix-blend-mode: screen;
+  animation: aurora-drift-b 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+html::after {
+  inset: 0 -20% auto -20%;
+  height: 80vh;
+  background: repeating-linear-gradient(
+    102deg,
+    transparent 0%,
+    rgba(52, 211, 153, 0.07) 7%,
+    rgba(45, 212, 191, 0.04) 11%,
+    transparent 17%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  animation: aurora-sway 36s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+html::before {
+  inset: auto 0 -20% 0;
+  height: 55vh;
+  background: radial-gradient(ellipse 60% 60% at 20% 100%, rgba(16, 185, 129, 0.10), transparent 70%);
+}
+
+@keyframes aurora-drift-a {
+  0%   { transform: translate3d(-3%, 0, 0) scale(1); }
+  100% { transform: translate3d(4%, 5%, 0) scale(1.08); }
+}
+
+@keyframes aurora-drift-b {
+  0%   { transform: translate3d(4%, 3%, 0) scale(1.05); }
+  100% { transform: translate3d(-4%, -2%, 0) scale(0.97); }
+}
+
+@keyframes aurora-sway {
+  0%   { transform: translate3d(-4%, 0, 0) skewX(-4deg); opacity: 0.7; }
+  100% { transform: translate3d(4%, 0, 0) skewX(5deg); opacity: 1; }
 }
 
 /* Custom subtle scrollbars for dark sidebar and tables */
