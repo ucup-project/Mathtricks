@@ -11,13 +11,13 @@ export function PaywallCard({ trick, categoryName }: PaywallCardProps) {
   const { user, openAuthModal, openCheckoutFlow } = useApp();
 
   return (
-    <div className="rounded-2xl border border-zinc-800 bg-[#111217] p-6 sm:p-10">
+    <div className="rounded-2xl border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm p-6 sm:p-10">
       <div className="mx-auto max-w-xl text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-400/10 text-emerald-400">
           <Lock className="h-6 w-6" />
         </div>
 
-        <p className="mt-5 text-xs font-semibold text-emerald-400">
+        <p className="mt-5 text-[13px] font-semibold text-emerald-400">
           Lifetime Access · {categoryName}
         </p>
 
@@ -29,7 +29,7 @@ export function PaywallCard({ trick, categoryName }: PaywallCardProps) {
         </h2>
 
         <div className="mt-7 rounded-xl border border-zinc-800 bg-[#09090B] p-5">
-          <p className="text-xs font-semibold text-emerald-400">
+          <p className="text-[13px] font-semibold text-emerald-400">
             Pay What You Want — Lifetime Access
           </p>
 
@@ -37,7 +37,7 @@ export function PaywallCard({ trick, categoryName }: PaywallCardProps) {
             Any Amount ($1+ USD)
           </p>
 
-          <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-zinc-300">
+          <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-zinc-300">
             <li className="inline-flex items-center gap-1.5">
               <Check className="h-3.5 w-3.5 text-emerald-400" />
               All modules &amp; video lessons unlocked
@@ -56,7 +56,7 @@ export function PaywallCard({ trick, categoryName }: PaywallCardProps) {
             <button
               type="button"
               onClick={() => openCheckoutFlow()}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-[15px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors"
             >
               <Heart className="h-4 w-4" />
               <span>Unlock All Tricks Forever</span>
@@ -65,7 +65,7 @@ export function PaywallCard({ trick, categoryName }: PaywallCardProps) {
               <button
                 type="button"
                 onClick={() => openAuthModal('/learn')}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#111217] px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-[#111217]/75 backdrop-blur-sm px-4 py-2.5 text-[13px] font-semibold text-zinc-200 hover:bg-zinc-800 transition-colors"
               >
                 <UserIcon className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Already a member? Sign in with Email / Google</span>

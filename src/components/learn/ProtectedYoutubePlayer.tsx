@@ -503,11 +503,11 @@ export function ProtectedYoutubePlayer({ youtubeUrl, title }: ProtectedYoutubePl
     return (
       <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-black aspect-video shadow-2xl">
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-zinc-400 p-6 text-center">
-          <VideoOff className="h-8 w-8 text-zinc-500" />
-          <p className="text-sm font-medium text-zinc-300">
+          <VideoOff className="h-8 w-8 text-zinc-400" />
+          <p className="text-[15px] font-medium text-zinc-300">
             Invalid YouTube video URL
           </p>
-          <p className="text-xs text-zinc-500">
+          <p className="text-[13px] text-zinc-400">
             Contact an admin to update the video link for this trick.
           </p>
         </div>
@@ -638,7 +638,7 @@ export function ProtectedYoutubePlayer({ youtubeUrl, title }: ProtectedYoutubePl
               data-testid="custom-play-pause-btn"
               onClick={handleTogglePlay}
               aria-label={isPlaying ? 'Pause video' : 'Play video'}
-              className="inline-flex h-8 sm:h-9 items-center gap-1.5 sm:gap-2 rounded-lg bg-emerald-500 px-2.5 sm:px-3 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition-colors shrink-0"
+              className="inline-flex h-8 sm:h-9 items-center gap-1.5 sm:gap-2 rounded-lg bg-emerald-500 px-2.5 sm:px-3 text-[13px] font-bold text-zinc-950 hover:bg-emerald-400 transition-colors shrink-0"
             >
               {isPlaying ? (
                 <>
@@ -664,9 +664,9 @@ export function ProtectedYoutubePlayer({ youtubeUrl, title }: ProtectedYoutubePl
             </button>
 
             {/* Time Counter */}
-            <span className="font-mono text-[11px] sm:text-xs tabular-nums text-zinc-300 truncate">
+            <span className="font-mono text-xs sm:text-[13px] tabular-nums text-zinc-300 truncate">
               {formatVideoTime(currentTime)}
-              <span className="mx-1 text-zinc-500">/</span>
+              <span className="mx-1 text-zinc-400">/</span>
               {duration > 0 ? formatVideoTime(duration) : '--:--'}
             </span>
           </div>
@@ -680,7 +680,7 @@ export function ProtectedYoutubePlayer({ youtubeUrl, title }: ProtectedYoutubePl
               aria-pressed={subtitlesEnabled}
               aria-label={subtitlesEnabled ? 'Turn off YouTube captions' : 'Turn on YouTube captions'}
               title={subtitlesEnabled ? 'Captions On (click to turn off)' : 'Captions Off (click to turn on)'}
-              className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 text-xs font-semibold transition-colors shrink-0 ${
+              className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 text-[13px] font-semibold transition-colors shrink-0 ${
                 subtitlesEnabled
                   ? 'border-emerald-500/60 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
                   : 'border-zinc-700/80 bg-zinc-900/80 text-zinc-300 hover:border-zinc-500 hover:text-white'
@@ -700,7 +700,7 @@ export function ProtectedYoutubePlayer({ youtubeUrl, title }: ProtectedYoutubePl
               data-testid="custom-fullscreen-btn"
               onClick={() => void handleToggleFullscreen()}
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-              className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-900/80 px-2.5 sm:px-3 text-xs font-semibold text-zinc-100 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors shrink-0"
+              className="inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg border border-zinc-700/80 bg-zinc-900/80 px-2.5 sm:px-3 text-[13px] font-semibold text-zinc-100 hover:border-emerald-500/50 hover:text-emerald-300 transition-colors shrink-0"
             >
               {isFullscreen ? (
                 <>

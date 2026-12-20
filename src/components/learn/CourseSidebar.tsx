@@ -63,11 +63,11 @@ export function CourseSidebar({
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#111217]">
+    <div className="flex h-full flex-col bg-[#111217]/75 backdrop-blur-sm">
       {/* Search & filter */}
       <div className="shrink-0 space-y-3 border-b border-zinc-800 p-4">
         <div className="flex items-center justify-between lg:hidden">
-          <span className="text-sm font-semibold text-zinc-100">Curriculum</span>
+          <span className="text-[15px] font-semibold text-zinc-100">Curriculum</span>
           <button
             type="button"
             onClick={onCloseMobile}
@@ -81,7 +81,7 @@ export function CourseSidebar({
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
           />
           <input
             type="search"
@@ -89,7 +89,7 @@ export function CourseSidebar({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search lessons"
             aria-label="Search lessons"
-            className="w-full rounded-lg border border-zinc-800 bg-[#09090B] py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-zinc-800 bg-[#09090B] py-2 pl-9 pr-3 text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
           />
         </div>
 
@@ -107,10 +107,10 @@ export function CourseSidebar({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilterMode(tab.id)}
-                className={`-mb-px whitespace-nowrap border-b-2 pb-2 text-xs font-medium transition-colors ${
+                className={`-mb-px whitespace-nowrap border-b-2 pb-2 text-[13px] font-medium transition-colors ${
                   active
                     ? 'border-emerald-500 text-zinc-100'
-                    : 'border-transparent text-zinc-500 hover:text-zinc-300'
+                    : 'border-transparent text-zinc-400 hover:text-zinc-300'
                 }`}
               >
                 {tab.label}
@@ -124,8 +124,8 @@ export function CourseSidebar({
       <div className="flex-1 overflow-y-auto pb-20">
         {filteredTricks.length === 0 ? (
           <div className="p-6 text-center">
-            <p className="text-sm font-medium text-zinc-300">No matching lessons</p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="text-[15px] font-medium text-zinc-300">No matching lessons</p>
+            <p className="mt-1 text-[13px] text-zinc-400">
               {filterMode === 'completed'
                 ? 'You have not completed any lessons yet.'
                 : filterMode === 'free'
@@ -139,7 +139,7 @@ export function CourseSidebar({
                   setQuery('');
                   setFilterMode('all');
                 }}
-                className="mt-3 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
+                className="mt-3 rounded-lg border border-zinc-700 px-3 py-1.5 text-[13px] font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
               >
                 Reset filters
               </button>
@@ -166,15 +166,15 @@ export function CourseSidebar({
                   className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-zinc-800/40"
                 >
                   <div className="min-w-0">
-                    <span className="block truncate text-[13px] font-semibold text-zinc-100">
+                    <span className="block truncate text-sm font-semibold text-zinc-100">
                       {category.name}
                     </span>
-                    <span className="mt-0.5 block font-mono text-[11px] tabular-nums text-zinc-500">
+                    <span className="mt-0.5 block font-mono text-xs tabular-nums text-zinc-400">
                       {doneInCat} / {allCatTricks.length} complete
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-zinc-300' : ''
                     }`}
                   />
@@ -216,18 +216,18 @@ export function CourseSidebar({
 
                             <span className="min-w-0 flex-1">
                               <span
-                                className={`block text-[13px] leading-snug ${
+                                className={`block text-sm leading-snug ${
                                   isActive
                                     ? 'font-medium text-zinc-100'
                                     : unlocked
                                       ? 'text-zinc-300 group-hover:text-zinc-100'
-                                      : 'text-zinc-500'
+                                      : 'text-zinc-400'
                                 }`}
                               >
                                 {trick.title}
                               </span>
                               {!isLifetimeOrAdmin && trick.is_free && (
-                                <span className="mt-1 block text-[11px] font-medium text-emerald-400">
+                                <span className="mt-1 block text-xs font-medium text-emerald-400">
                                   Free preview
                                 </span>
                               )}

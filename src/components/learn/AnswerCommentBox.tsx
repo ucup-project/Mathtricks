@@ -60,7 +60,7 @@ export function AnswerCommentBox({ trick, showShareButton = true }: AnswerCommen
       ? 'border-emerald-500 ring-2 ring-emerald-500/40 bg-emerald-500/[0.06]'
       : status === 'wrong'
         ? 'border-rose-500 ring-2 ring-rose-500/40 bg-rose-500/[0.06]'
-        : 'border-zinc-800 bg-[#111217] focus-within:border-zinc-600';
+        : 'border-zinc-800 bg-[#111217]/75 backdrop-blur-sm focus-within:border-zinc-600';
 
   return (
     <section aria-label="Answer check box" className="mt-6">
@@ -82,14 +82,14 @@ export function AnswerCommentBox({ trick, showShareButton = true }: AnswerCommen
           placeholder="Type your answer here..."
           aria-label="Type your answer here"
           data-testid="answer-comment-input"
-          className="min-w-0 flex-1 bg-transparent py-2 text-sm sm:text-[15px] text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2 text-[15px] sm:text-base text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
         />
 
         <button
           type="submit"
           disabled={!answerText.trim()}
           data-testid="answer-comment-submit"
-          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors shrink-0 disabled:opacity-45 disabled:cursor-not-allowed ${
+          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] sm:text-[15px] font-bold transition-colors shrink-0 disabled:opacity-45 disabled:cursor-not-allowed ${
             status === 'correct'
               ? 'bg-emerald-500 text-zinc-950 hover:bg-emerald-400'
               : status === 'wrong'
@@ -107,7 +107,7 @@ export function AnswerCommentBox({ trick, showShareButton = true }: AnswerCommen
           <p
             role="status"
             data-testid="answer-feedback"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-400"
+            className="inline-flex items-center gap-1.5 text-[13px] sm:text-[15px] font-semibold text-emerald-400"
           >
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>Correct! Nice work!</span>
@@ -118,7 +118,7 @@ export function AnswerCommentBox({ trick, showShareButton = true }: AnswerCommen
               type="button"
               onClick={() => void handleShareProgress()}
               data-testid="share-referral-btn"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111217] px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-emerald-500/40 hover:text-emerald-300 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111217]/75 backdrop-blur-sm px-3 py-1.5 text-[13px] font-medium text-zinc-300 hover:border-emerald-500/40 hover:text-emerald-300 transition-colors whitespace-nowrap"
             >
               {shareCopied ? (
                 <>
@@ -140,7 +140,7 @@ export function AnswerCommentBox({ trick, showShareButton = true }: AnswerCommen
         <p
           role="status"
           data-testid="answer-feedback"
-          className="mt-2.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-rose-400"
+          className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] sm:text-[15px] font-semibold text-rose-400"
         >
           <XCircle className="h-4 w-4 shrink-0" />
           <span>Not quite right — give it another try!</span>
@@ -151,7 +151,7 @@ export function AnswerCommentBox({ trick, showShareButton = true }: AnswerCommen
         <p
           role="status"
           data-testid="answer-feedback"
-          className="mt-2.5 text-xs text-amber-300"
+          className="mt-2.5 text-[13px] text-amber-300"
         >
           An answer key has not been configured for this video yet.
         </p>
