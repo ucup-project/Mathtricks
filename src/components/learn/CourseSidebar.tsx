@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import {
-  CheckCircle2,
+  Check,
   ChevronDown,
   Lock,
-  Play,
   Search,
   X,
 } from 'lucide-react';
@@ -39,12 +38,12 @@ export function CourseSidebar({
   const filterTabs: { id: TrickFilterMode; label: string }[] = isLifetimeOrAdmin
     ? [
         { id: 'all', label: 'All' },
-        { id: 'completed', label: 'Done' },
+        { id: 'completed', label: 'Completed' },
       ]
     : [
         { id: 'all', label: 'All' },
         { id: 'free', label: 'Free' },
-        { id: 'completed', label: 'Done' },
+        { id: 'completed', label: 'Completed' },
       ];
 
   const orderedCategories = sortCategories(categories);
@@ -65,17 +64,17 @@ export function CourseSidebar({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#111217]">
-      {/* Search & Filter Controls */}
-      <div className="border-b border-zinc-800 p-4 space-y-3 shrink-0">
+      {/* Search & filter */}
+      <div className="shrink-0 space-y-3 border-b border-zinc-800 p-4">
         <div className="flex items-center justify-between lg:hidden">
-          <span className="text-sm font-bold text-zinc-100">Modules &amp; Tricks</span>
+          <span className="text-sm font-semibold text-zinc-100">Curriculum</span>
           <button
             type="button"
             onClick={onCloseMobile}
             aria-label="Close modules list"
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 transition-colors"
+            className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
@@ -88,18 +87,16 @@ export function CourseSidebar({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search math tricks..."
-            aria-label="Search math tricks"
+            placeholder="Search lessons"
+            aria-label="Search lessons"
             className="w-full rounded-lg border border-zinc-800 bg-[#09090B] py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500/60 focus:outline-none"
           />
         </div>
 
         <div
           role="tablist"
-          aria-label="Filter tricks list"
-          className={`grid gap-1 rounded-lg bg-[#09090B] p-1 border border-zinc-800/80 ${
-            filterTabs.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
-          }`}
+          aria-label="Filter lessons"
+          className="flex items-center gap-5 border-b border-zinc-800"
         >
           {filterTabs.map((tab) => {
             const active = filterMode === tab.id;
@@ -110,10 +107,10 @@ export function CourseSidebar({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setFilterMode(tab.id)}
-                className={`rounded-md py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`-mb-px whitespace-nowrap border-b-2 pb-2 text-xs font-medium transition-colors ${
                   active
-                    ? 'bg-zinc-800 text-zinc-100'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'border-emerald-500 text-zinc-100'
+                    : 'border-transparent text-zinc-500 hover:text-zinc-300'
                 }`}
               >
                 {tab.label}
@@ -123,17 +120,17 @@ export function CourseSidebar({
         </div>
       </div>
 
-      {/* Category Accordions */}
-      <div className="flex-1 overflow-y-auto p-3 pb-20 space-y-2">
+      {/* Modules */}
+      <div className="flex-1 overflow-y-auto pb-20">
         {filteredTricks.length === 0 ? (
-          <div className="rounded-xl border border-zinc-800 bg-[#09090B] p-6 text-center">
-            <p className="text-sm font-medium text-zinc-300">No matching tricks</p>
+          <div className="p-6 text-center">
+            <p className="text-sm font-medium text-zinc-300">No matching lessons</p>
             <p className="mt-1 text-xs text-zinc-500">
               {filterMode === 'completed'
-                ? 'You have not marked any tricks as completed yet.'
+                ? 'You have not completed any lessons yet.'
                 : filterMode === 'free'
-                  ? 'There are no free preview tricks available right now.'
-                  : 'Try another search keyword or switch to the All filter.'}
+                  ? 'There are no free preview lessons available right now.'
+                  : 'Try another search term or switch to the All filter.'}
             </p>
             {(query || filterMode !== 'all') && (
               <button
@@ -142,9 +139,9 @@ export function CourseSidebar({
                   setQuery('');
                   setFilterMode('all');
                 }}
-                className="mt-3 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800 transition-colors"
+                className="mt-3 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800"
               >
-                Reset Filters
+                Reset filters
               </button>
             )}
           </div>
@@ -156,97 +153,90 @@ export function CourseSidebar({
 
             if (catTricks.length === 0) return null;
 
+            const allCatTricks = tricks.filter((t) => t.category_id === category.id);
+            const doneInCat = allCatTricks.filter((t) => completedTrickIds.has(t.id)).length;
             const isOpen = query.trim().length > 0 || Boolean(expandedCatIds[category.id]);
 
             return (
-              <div
-                key={category.id}
-                className="rounded-xl border border-zinc-800/80 bg-[#09090B]/60 overflow-hidden"
-              >
+              <div key={category.id} className="border-b border-zinc-800">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggleCategory(category.id)}
-                  className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left hover:bg-zinc-800/40 transition-colors"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-zinc-800/40"
                 >
                   <div className="min-w-0">
-                    <span className="block text-xs font-bold text-zinc-200 truncate">
+                    <span className="block truncate text-[13px] font-semibold text-zinc-100">
                       {category.name}
                     </span>
-                    <span className="text-[11px] text-zinc-500 tabular-nums">
-                      {catTricks.length} {catTricks.length === 1 ? 'trick' : 'tricks'}
+                    <span className="mt-0.5 block font-mono text-[11px] tabular-nums text-zinc-500">
+                      {doneInCat} / {allCatTricks.length} complete
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-4 w-4 text-zinc-500 shrink-0 transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-zinc-300' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-zinc-800/70 p-1.5 space-y-1">
+                  <ul className="pb-2">
                     {catTricks.map((trick) => {
                       const isActive = trick.id === activeTrickId;
                       const isDone = completedTrickIds.has(trick.id);
                       const unlocked = canAccessTrick(trick, user);
 
                       return (
-                        <button
-                          key={trick.id}
-                          type="button"
-                          onClick={() => handleSelect(trick.id)}
-                          aria-current={isActive ? 'page' : undefined}
-                          className={`group flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2.5 text-left transition-colors ${
-                            isActive
-                              ? 'bg-emerald-500/12 text-zinc-100 ring-1 ring-inset ring-emerald-500/35'
-                              : 'text-zinc-300 hover:bg-zinc-800/60 hover:text-zinc-100'
-                          }`}
-                        >
-                          <span className="mt-0.5 shrink-0">
-                            {isDone ? (
-                              <CheckCircle2
-                                aria-label="Completed"
-                                className="h-4 w-4 text-emerald-400"
-                              />
-                            ) : !unlocked ? (
-                              <Lock
-                                aria-label="Locked"
-                                className="h-4 w-4 text-zinc-500"
-                              />
-                            ) : (
-                              <Play
-                                aria-label="Unlocked"
-                                className={`h-4 w-4 ${
-                                  isActive ? 'text-emerald-400' : 'text-zinc-400 group-hover:text-zinc-200'
-                                }`}
-                              />
-                            )}
-                          </span>
-
-                          <span className="min-w-0 flex-1">
-                            <span
-                              className={`block text-[13px] font-medium leading-snug ${
-                                isActive ? 'text-white' : 'text-zinc-200'
-                              }`}
-                            >
-                              {trick.title}
+                        <li key={trick.id}>
+                          <button
+                            type="button"
+                            onClick={() => handleSelect(trick.id)}
+                            aria-current={isActive ? 'page' : undefined}
+                            className={`group flex w-full items-start gap-3 border-l-2 py-2.5 pl-[14px] pr-4 text-left transition-colors ${
+                              isActive
+                                ? 'border-emerald-500 bg-zinc-800/50'
+                                : 'border-transparent hover:bg-zinc-800/30'
+                            }`}
+                          >
+                            <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
+                              {isDone ? (
+                                <Check aria-label="Completed" className="h-4 w-4 text-emerald-400" />
+                              ) : !unlocked ? (
+                                <Lock aria-label="Locked" className="h-3.5 w-3.5 text-zinc-600" />
+                              ) : (
+                                <span
+                                  aria-label="Not completed"
+                                  className={`h-2 w-2 rounded-full border ${
+                                    isActive ? 'border-emerald-400' : 'border-zinc-600'
+                                  }`}
+                                />
+                              )}
                             </span>
-                            {(isDone || (!isLifetimeOrAdmin && trick.is_free)) && (
-                              <span className="mt-1 flex items-center gap-2 text-[11px]">
-                                {isDone && (
-                                  <span className="font-medium text-emerald-400/90">Done</span>
-                                )}
-                                {!isLifetimeOrAdmin && trick.is_free && (
-                                  <span className="font-semibold text-emerald-400">Free</span>
-                                )}
+
+                            <span className="min-w-0 flex-1">
+                              <span
+                                className={`block text-[13px] leading-snug ${
+                                  isActive
+                                    ? 'font-medium text-zinc-100'
+                                    : unlocked
+                                      ? 'text-zinc-300 group-hover:text-zinc-100'
+                                      : 'text-zinc-500'
+                                }`}
+                              >
+                                {trick.title}
                               </span>
-                            )}
-                          </span>
-                        </button>
+                              {!isLifetimeOrAdmin && trick.is_free && (
+                                <span className="mt-1 block text-[11px] font-medium text-emerald-400">
+                                  Free preview
+                                </span>
+                              )}
+                            </span>
+                          </button>
+                        </li>
                       );
                     })}
-                  </div>
+                  </ul>
                 )}
               </div>
             );
@@ -258,27 +248,27 @@ export function CourseSidebar({
 
   return (
     <>
-      {/* Desktop Independent Scroll Sidebar */}
+      {/* Desktop sidebar */}
       <aside
-        aria-label="Math modules and tricks list"
-        className="hidden lg:block w-80 xl:w-[340px] shrink-0 border-r border-zinc-800 h-[calc(100vh-4rem)] sticky top-16"
+        aria-label="Modules and lessons"
+        className="sticky top-16 hidden h-[calc(100vh-4rem)] w-80 shrink-0 border-r border-zinc-800 lg:block xl:w-[340px]"
       >
         {sidebarContent}
       </aside>
 
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
+        <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             className="fixed inset-0 bg-black/75 backdrop-blur-xs"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
           <aside
-            aria-label="Math modules and tricks list"
-            className="relative z-10 flex w-[85vw] max-w-sm h-full border-r border-zinc-800 shadow-2xl"
+            aria-label="Modules and lessons"
+            className="relative z-10 flex h-full w-[85vw] max-w-sm border-r border-zinc-800 shadow-2xl"
           >
-            <div className="w-full h-full">{sidebarContent}</div>
+            <div className="h-full w-full">{sidebarContent}</div>
           </aside>
         </div>
       )}
