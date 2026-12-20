@@ -136,10 +136,13 @@ export function LandingPage() {
           <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-24">
             <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
               <h1
-                className="text-[28px] sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-100 leading-[1.14]"
+                className="w-[min(calc(100vw-2rem),68rem)] max-w-none text-[clamp(1.75rem,4.2vw,3rem)] font-extrabold tracking-tight text-zinc-100 leading-[1.14]"
                 style={{ textWrap: 'balance' }}
               >
-                Master 100+ Fast <span className="text-emerald-400">Math Tricks</span> Without Reading Thick, Boring Textbooks
+                <span className="block sm:whitespace-nowrap">
+                  Master 100+ Fast <span className="text-emerald-400">Math Tricks</span>
+                </span>
+                <span className="block sm:whitespace-nowrap">Without Reading Thick, Boring Textbooks</span>
               </h1>
 
               <p className="mt-4 sm:mt-5 text-[15px] sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
