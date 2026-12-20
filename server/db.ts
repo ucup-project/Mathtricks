@@ -33,8 +33,12 @@ const globalMongo = globalThis as typeof globalThis & {
   __mtMongoInitialized?: Promise<void>;
 };
 
+function cleanEnv(name: string): string {
+  return (process.env[name] || '').trim().replace(/^["']|["']$/g, '').trim();
+}
+
 export function getMongoUri(): string {
-  return (process.env['MONGODB_URI'] || '').trim();
+  return cleanEnv('MONGODB_URI');
 }
 
 export function isMongoConfigured(): boolean {
@@ -43,7 +47,7 @@ export function isMongoConfigured(): boolean {
 }
 
 export function getMongoDbName(): string {
-  const configured = (process.env['MONGODB_DB_NAME'] || '').trim();
+  const configured = cleanEnv('MONGODB_DB_NAME');
   if (configured) return configured;
 
   const uri = getMongoUri();
@@ -65,7 +69,8 @@ async function getClient(): Promise<MongoClient> {
   if (!globalMongo.__mtMongoClientPromise) {
     const client = new MongoClient(getMongoUri(), {
       maxPoolSize: 10,
-      serverSelectionTimeoutMS: 8000,
+      serverSelectionTimeoutMS: 4500,
+      connectTimeoutMS: 4500,
     });
     globalMongo.__mtMongoClientPromise = client.connect().catch((err) => {
       globalMongo.__mtMongoClientPromise = undefined;

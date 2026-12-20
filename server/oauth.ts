@@ -13,25 +13,37 @@ const usedJtis = (globalOAuth.__mtOAuthUsedJtis ??= new Map());
 export const STATE_COOKIE_NAME = 'oauth_state_nonce';
 export const SESSION_COOKIE_NAME = 'mt_session';
 
+function isPlaceholderUrl(raw: string): boolean {
+  const upper = raw.toUpperCase();
+  return (
+    upper.includes('ISI-DOMAIN') ||
+    upper.includes('YOUR_') ||
+    upper.includes('YOUR-') ||
+    upper.includes('<') ||
+    upper.includes('>') ||
+    upper.includes('EXAMPLE.COM')
+  );
+}
+
 export function getAppUrl(req?: {
   headers?: Record<string, string | string[] | undefined>;
   secure?: boolean;
 }): string {
-  const configured = (process.env['APP_URL'] || '').trim();
-  if (configured && /^https?:\/\//i.test(configured)) {
-    return configured.replace(/\/+$/, '');
-  }
-
   if (req?.headers) {
     const fwdHost = req.headers['x-forwarded-host'] || req.headers['host'];
     const fwdProto = req.headers['x-forwarded-proto'];
-    const host = Array.isArray(fwdHost) ? fwdHost[0] : fwdHost;
-    const proto = Array.isArray(fwdProto)
-      ? fwdProto[0]
-      : fwdProto || (req.secure ? 'https' : 'http');
-    if (host) {
+    const rawHost = Array.isArray(fwdHost) ? fwdHost[0] : fwdHost;
+    const rawProto = Array.isArray(fwdProto) ? fwdProto[0] : fwdProto;
+    const host = rawHost ? rawHost.split(',')[0].trim() : '';
+    const proto = rawProto ? rawProto.split(',')[0].trim() : req.secure ? 'https' : 'http';
+    if (host && !host.startsWith('0.0.0.0')) {
       return `${proto}://${host}`.replace(/\/+$/, '');
     }
+  }
+
+  const configured = (process.env['APP_URL'] || '').trim();
+  if (configured && /^https?:\/\//i.test(configured) && !isPlaceholderUrl(configured)) {
+    return configured.replace(/\/+$/, '');
   }
 
   return 'http://localhost:3000';

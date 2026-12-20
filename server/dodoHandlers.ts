@@ -26,20 +26,27 @@ function roundUsd(value: number): number {
 }
 
 function getBaseUrl(req: { headers?: Record<string, string | string[] | undefined> }): string {
-  const appUrl = (process.env['APP_URL'] || '').trim();
-  if (appUrl && /^https?:\/\//i.test(appUrl)) {
-    return appUrl.replace(/\/+$/, '');
-  }
   const originHeader = req.headers?.['origin'];
   if (typeof originHeader === 'string' && /^https?:\/\//i.test(originHeader)) {
     return originHeader.replace(/\/+$/, '');
   }
   const hostHeader = req.headers?.['x-forwarded-host'] || req.headers?.['host'];
   const protoHeader = req.headers?.['x-forwarded-proto'] || 'https';
-  const host = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader;
-  const proto = Array.isArray(protoHeader) ? protoHeader[0] : protoHeader;
-  if (host) {
+  const rawHost = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader;
+  const rawProto = Array.isArray(protoHeader) ? protoHeader[0] : protoHeader;
+  const host = rawHost ? rawHost.split(',')[0].trim() : '';
+  const proto = rawProto ? rawProto.split(',')[0].trim() : 'https';
+  if (host && !host.startsWith('0.0.0.0')) {
     return `${proto}://${host}`.replace(/\/+$/, '');
+  }
+  const appUrl = (process.env['APP_URL'] || '').trim();
+  if (
+    appUrl &&
+    /^https?:\/\//i.test(appUrl) &&
+    !appUrl.toUpperCase().includes('ISI-DOMAIN') &&
+    !appUrl.toUpperCase().includes('YOUR_')
+  ) {
+    return appUrl.replace(/\/+$/, '');
   }
   return 'http://localhost:3000';
 }

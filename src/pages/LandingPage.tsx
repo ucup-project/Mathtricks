@@ -83,11 +83,7 @@ export function LandingPage() {
     return counts;
   }, [orderedTricks]);
 
-  if (loading) {
-    return <div className="min-h-screen bg-[#09090B]" aria-busy="true" />;
-  }
-
-  if (user) {
+  if (!loading && user) {
     return <Navigate to="/learn" replace />;
   }
 

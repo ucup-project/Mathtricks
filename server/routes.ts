@@ -161,6 +161,10 @@ function stripMongoId<T extends Record<string, unknown>>(doc: T): Omit<T, '_id'>
   return copy;
 }
 
+function cleanEnv(name: string): string {
+  return (process.env[name] || '').trim().replace(/^["']|["']$/g, '').trim();
+}
+
 export function registerApiRoutes(app: Express): void {
   app.use('/api', enforceCsrf);
 
@@ -171,17 +175,16 @@ export function registerApiRoutes(app: Express): void {
     res.json({
       ok: true,
       dbConfigured: isMongoConfigured(),
+      googleOAuthEnabled: Boolean(cleanEnv('GOOGLE_CLIENT_ID') && cleanEnv('GOOGLE_CLIENT_SECRET')),
     });
   });
 
   app.get('/api/bootstrap', async (req, res) => {
     const googleOAuthEnabled = Boolean(
-      (process.env['GOOGLE_CLIENT_ID'] || '').trim() &&
-        (process.env['GOOGLE_CLIENT_SECRET'] || '').trim()
+      cleanEnv('GOOGLE_CLIENT_ID') && cleanEnv('GOOGLE_CLIENT_SECRET')
     );
     const dodoPaymentsEnabled = Boolean(
-      (process.env['DODO_PAYMENTS_API_KEY'] || '').trim() &&
-        (process.env['DODO_PAYMENTS_PRODUCT_ID'] || '').trim()
+      cleanEnv('DODO_PAYMENTS_API_KEY') && cleanEnv('DODO_PAYMENTS_PRODUCT_ID')
     );
 
     const lifetimeFallback = Number(process.env['VITE_LIFETIME_PRICE']) || 9;
@@ -428,8 +431,8 @@ export function registerApiRoutes(app: Express): void {
       return;
     }
 
-    const clientId = (process.env['GOOGLE_CLIENT_ID'] || '').trim();
-    const clientSecret = (process.env['GOOGLE_CLIENT_SECRET'] || '').trim();
+    const clientId = cleanEnv('GOOGLE_CLIENT_ID');
+    const clientSecret = cleanEnv('GOOGLE_CLIENT_SECRET');
     if (!clientId || !clientSecret) {
       res.status(503).json({
         error:
@@ -489,8 +492,8 @@ export function registerApiRoutes(app: Express): void {
         },
         body: new URLSearchParams({
           grant_type: 'authorization_code',
-          client_id: (process.env['GOOGLE_CLIENT_ID'] || '').trim(),
-          client_secret: (process.env['GOOGLE_CLIENT_SECRET'] || '').trim(),
+          client_id: cleanEnv('GOOGLE_CLIENT_ID'),
+          client_secret: cleanEnv('GOOGLE_CLIENT_SECRET'),
           code,
           redirect_uri: getRedirectUri('/auth/callback', req),
         }),
@@ -502,7 +505,9 @@ export function registerApiRoutes(app: Express): void {
         error_description?: string;
       };
       if (!tokenResp.ok || !tokenData.access_token) {
-        throw new Error(tokenData.error_description || tokenData.error || 'Token exchange failed');
+        throw new Error(
+          `OAUTH_TOKEN_ERROR:${tokenData.error || 'unknown'}:${tokenData.error_description || 'Token exchange failed'}`
+        );
       }
 
       const userInfoResp = await fetch(GOOGLE_USERINFO_URL, {
@@ -520,7 +525,7 @@ export function registerApiRoutes(app: Express): void {
 
       const email = asSafeString(googleUser.email, 254).toLowerCase();
       if (!userInfoResp.ok || !email || !googleUser.email_verified) {
-        throw new Error('Unable to verify Google account email');
+        throw new Error('OAUTH_USERINFO_ERROR:Unable to verify Google account email');
       }
 
       const cols = await getCollections();
@@ -571,10 +576,25 @@ export function registerApiRoutes(app: Express): void {
       res.type('html').send(renderOAuthCallbackHtml(true));
     } catch (err) {
       console.error('Google OAuth callback error:', err);
+      const rawMsg = err instanceof Error ? err.message : '';
+      let safeReason = 'Google sign-in could not be completed.';
+      if (rawMsg.startsWith('OAUTH_TOKEN_ERROR:')) {
+        const [, codePart, descPart] = rawMsg.split(':');
+        safeReason = `Google OAuth token error (${codePart}): ${descPart || 'Check GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.'}`;
+      } else if (rawMsg.startsWith('OAUTH_USERINFO_ERROR:')) {
+        safeReason = rawMsg.replace('OAUTH_USERINFO_ERROR:', '');
+      } else if (
+        /mongo|topology|server selection|authentication failed|enotfound|etimedout|econnrefused|uri/i.test(
+          rawMsg
+        )
+      ) {
+        safeReason =
+          'Database connection failed. Check MONGODB_URI and MongoDB Atlas Network Access (allow 0.0.0.0/0).';
+      }
       res
         .status(500)
         .type('html')
-        .send(renderOAuthCallbackHtml(false, 'Google sign-in could not be completed.'));
+        .send(renderOAuthCallbackHtml(false, safeReason));
     }
   });
 
